@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versioni del sito</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    background: #f4f4f4;
+    color: #222;
+    margin: 0;
+    padding: 2rem 1rem;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  h1 {
+    margin-bottom: 0.25rem;
+  }
+  p.sub {
+    margin-top: 0;
+    color: #666;
+  }
+  #lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  #lista a {
+    display: block;
+    padding: 1.25rem 1rem;
+    background: #fff;
+    border: 2px solid #222;
+    border-radius: 8px;
+    color: #222;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+  #lista a:hover,
+  #lista a:focus {
+    background: #222;
+    color: #fff;
+  }
+  #stato {
+    margin-top: 2rem;
+    color: #666;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Versioni del sito</h1>
+  <p class="sub">Scegli una versione.</p>
+  <div id="lista"></div>
+  <p id="stato">Caricamento...</p>
+</main>
+
+<script>
+  // Cartelle da non mostrare (le cartelle che iniziano con "." sono già escluse)
+  var ESCLUDI = ["assets", "img", "images", "css", "js"];
+
+  // Se il rilevamento automatico non funziona (es. dominio personalizzato),
+  // scrivi qui i valori a mano, ad esempio: "ltocca" e "nome-repo"
+  var OWNER = "";
+  var REPO = "";
+
+  function rilevaRepo() {
+    var host = location.hostname;
+    if (!OWNER) OWNER = host.split(".")[0];
+    if (!REPO) {
+      var parti = location.pathname.split("/").filter(Boolean);
+      var primo = parti[0];
+      if (primo && primo.indexOf(".") === -1) {
+        REPO = primo;           // repo di progetto: utente.github.io/nome-repo/
+      } else {
+        REPO = host;            // repo utente: utente.github.io
+      }
+    }
+  }
+
+  function mostraErrore(testo) {
+    document.getElementById("stato").textContent = testo;
+  }
+
+  rilevaRepo();
+
+  var url = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
+
+  fetch(url)
+    .then(function (r) {
+      if (!r.ok) throw new Error("Errore " + r.status);
+      return r.json();
+    })
+    .then(function (voci) {
+      var cartelle = voci.filter(function (v) {
+        return v.type === "dir" &&
+               v.name.charAt(0) !== "." &&
+               ESCLUDI.indexOf(v.name.toLowerCase()) === -1;
+      });
+
+      if (cartelle.length === 0) {
+        mostraErrore("Nessuna cartella trovata.");
+        return;
+      }
+
+      var lista = document.getElementById("lista");
+      cartelle.forEach(function (c) {
+        var a = document.createElement("a");
+        a.href = c.name + "/";
+        a.textContent = c.name;
+        lista.appendChild(a);
+      });
+      document.getElementById("stato").textContent = "";
+    })
+    .catch(function (e) {
+      mostraErrore("Impossibile leggere le cartelle (" + e.message + "). Controlla OWNER e REPO nello script.");
+    });
+</script>
+</body>
+</html>
