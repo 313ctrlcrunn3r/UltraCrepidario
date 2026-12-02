@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beige &amp; Ivory Swatch Gallery &mdash; 24 Pantone Papers</title>
+<style>
+  :root {
+    --ink: #1c1c1c;
+    --muted: #6f6c68;
+    --paper: #f4f2ef;
+    --line: #e3e0db;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.5;
+    padding: clamp(1rem, 4vw, 3rem);
+  }
+  .wrap { max-width: 75rem; margin: 0 auto; }
+
+  header.top { margin-bottom: clamp(1.5rem, 5vw, 3rem); }
+  .kicker {
+    font-size: clamp(0.7rem, 2vw, 0.8rem);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-size: clamp(1.5rem, 5.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 0.9rem;
+  }
+  .source-line {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    color: var(--muted);
+    max-width: 46rem;
+  }
+  .source-chip {
+    display: inline-block;
+    width: 1.4em;
+    height: 1.4em;
+    border-radius: 0.25em;
+    background: #E6DED4;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    flex: none;
+    margin-top: 0.15em;
+  }
+  .source-line strong { color: var(--ink); }
+  .source-line code {
+    font-family: "SF Mono", Consolas, Menlo, monospace;
+    font-size: 0.9em;
+  }
+
+  .grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+    gap: clamp(0.9rem, 3vw, 1.5rem);
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 0.4rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 6px 18px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+  }
+  .swatch {
+    aspect-ratio: 4 / 2.6;
+    background: var(--swatch);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 0.6rem;
+  }
+  .badge {
+    background: var(--ink);
+    color: #ffffff;
+    font-size: clamp(0.55rem, 1.8vw, 0.65rem);
+    letter-spacing: 0.14em;
+    padding: 0.28em 0.7em;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .card-body { padding: 0.85rem 1rem 1rem; }
+  .card-title {
+    font-weight: 700;
+    font-size: clamp(0.95rem, 2.8vw, 1.1rem);
+    line-height: 1.25;
+  }
+  .card-title .suffix { font-weight: 400; color: var(--muted); }
+  .caption {
+    color: var(--muted);
+    font-size: clamp(0.72rem, 2vw, 0.82rem);
+    margin: 0.3rem 0 0.7rem;
+    min-height: 2em;
+  }
+  .specs {
+    display: grid;
+    gap: 0.25rem;
+    border-top: 1px solid var(--line);
+    padding-top: 0.6rem;
+    margin-top: auto;
+  }
+  .specs div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: clamp(0.72rem, 2vw, 0.8rem);
+  }
+  .specs dt { color: var(--muted); letter-spacing: 0.08em; font-size: 0.85em; }
+  .specs dd { font-family: "SF Mono", Consolas, Menlo, monospace; font-size: 0.85em; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+    margin-top: clamp(2rem, 6vw, 3.5rem);
+    color: var(--muted);
+    font-size: clamp(0.72rem, 2vw, 0.8rem);
+    max-width: 50rem;
+  }
+  footer p { margin-bottom: 0.5rem; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <p class="kicker">Swatch Gallery &middot; Pantone Papers</p>
+      <h1>The Beige &amp; Ivory Spectrum</h1>
+      <p class="source-line">
+        <span class="source-chip" aria-hidden="true"></span>
+        <span>24 Pantone beiges, ivories and greiges, sorted light to dark &mdash; candidates
+        for the basis color of an online magazine. <strong>PANTONE Warm Gray 1 C</strong>
+        is the exact match for the source color <code>#E6DED4</code>.</span>
+      </p>
+    </header>
+
+    <ul class="grid">
+      <li class="card" style="--swatch:#f0eee4; --swatch-rgb:240, 238, 228">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">11-4300 <span class="suffix">TCX</span></p>
+          <p class="caption">Marshmallow — near-white with the faintest warm cast.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#F0EEE4</dd></div>
+            <div><dt>RGB</dt><dd>240, 238, 228</dd></div>
+            <div><dt>CMYK</dt><dd>0, 1, 5, 6</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#f3e3ce; --swatch-rgb:243, 227, 206">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">9184 <span class="suffix">C</span></p>
+          <p class="caption">Creamy ivory; the palest of the C-series creams.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#F3E3CE</dd></div>
+            <div><dt>RGB</dt><dd>243, 227, 206</dd></div>
+            <div><dt>CMYK</dt><dd>0, 7, 15, 5</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#e6ded4; --swatch-rgb:230, 222, 212">
+        <div class="swatch"><span class="badge">SOURCE MATCH</span></div>
+        <div class="card-body">
+          <p class="card-title">Warm Gray 1 <span class="suffix">C</span></p>
+          <p class="caption">Soft warm greige — the exact match for #E6DED4.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#E6DED4</dd></div>
+            <div><dt>RGB</dt><dd>230, 222, 212</dd></div>
+            <div><dt>CMYK</dt><dd>0, 3, 8, 10</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#e6dac4; --swatch-rgb:230, 218, 196">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">12-0703 <span class="suffix">TPX</span></p>
+          <p class="caption">Seed Pearl — textile ivory; specify for fabrics and finishes.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#E6DAC4</dd></div>
+            <div><dt>RGB</dt><dd>230, 218, 196</dd></div>
+            <div><dt>CMYK</dt><dd>0, 5, 15, 10</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#e4d5d3; --swatch-rgb:228, 213, 211">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">7604 <span class="suffix">C</span></p>
+          <p class="caption">Pale ash gray with a hint of blush.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#E4D5D3</dd></div>
+            <div><dt>RGB</dt><dd>228, 213, 211</dd></div>
+            <div><dt>CMYK</dt><dd>0, 7, 7, 11</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#e5d7c5; --swatch-rgb:229, 215, 197">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">9183 <span class="suffix">C</span></p>
+          <p class="caption">Soft cream-beige, faintly yellow.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#E5D7C5</dd></div>
+            <div><dt>RGB</dt><dd>229, 215, 197</dd></div>
+            <div><dt>CMYK</dt><dd>0, 6, 14, 10</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#e2d9c2; --swatch-rgb:226, 217, 194">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">9162 <span class="suffix">C</span></p>
+          <p class="caption">Warm light beige, a touch more yellow than the source.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#E2D9C2</dd></div>
+            <div><dt>RGB</dt><dd>226, 217, 194</dd></div>
+            <div><dt>CMYK</dt><dd>0, 4, 14, 11</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#e0d5c6; --swatch-rgb:224, 213, 198">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">12-0304 <span class="suffix">TCX</span></p>
+          <p class="caption">Whitecap Gray — pale greige, gray leaning.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#E0D5C6</dd></div>
+            <div><dt>RGB</dt><dd>224, 213, 198</dd></div>
+            <div><dt>CMYK</dt><dd>0, 5, 12, 12</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#ddd5c7; --swatch-rgb:221, 213, 199">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">13-0905 <span class="suffix">TCX</span></p>
+          <p class="caption">Birch — quiet warm neutral, bark-meets-paper.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#DDD5C7</dd></div>
+            <div><dt>RGB</dt><dd>221, 213, 199</dd></div>
+            <div><dt>CMYK</dt><dd>0, 4, 10, 13</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#dfd1bb; --swatch-rgb:223, 209, 187">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">12-0605 <span class="suffix">TCX</span></p>
+          <p class="caption">Angora — golden ivory with a knitted softness.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#DFD1BB</dd></div>
+            <div><dt>RGB</dt><dd>223, 209, 187</dd></div>
+            <div><dt>CMYK</dt><dd>0, 6, 16, 13</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#d6d2c4; --swatch-rgb:214, 210, 196">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">7527 <span class="suffix">C</span></p>
+          <p class="caption">Oatmeal greige; good for contrast against the source color.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#D6D2C4</dd></div>
+            <div><dt>RGB</dt><dd>214, 210, 196</dd></div>
+            <div><dt>CMYK</dt><dd>0, 2, 8, 16</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#e0d1a7; --swatch-rgb:224, 209, 167">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">7500 <span class="suffix">C</span></p>
+          <p class="caption">Light wheat beige.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#E0D1A7</dd></div>
+            <div><dt>RGB</dt><dd>224, 209, 167</dd></div>
+            <div><dt>CMYK</dt><dd>0, 7, 25, 12</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#decdbf; --swatch-rgb:222, 205, 191">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">13-1106 <span class="suffix">TCX</span></p>
+          <p class="caption">Sand Dollar — weathered beach beige.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#DECDBF</dd></div>
+            <div><dt>RGB</dt><dd>222, 205, 191</dd></div>
+            <div><dt>CMYK</dt><dd>0, 8, 14, 13</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#d8cfb9; --swatch-rgb:216, 207, 185">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">9163 <span class="suffix">C</span></p>
+          <p class="caption">Muted sand-beige.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#D8CFB9</dd></div>
+            <div><dt>RGB</dt><dd>216, 207, 185</dd></div>
+            <div><dt>CMYK</dt><dd>0, 4, 14, 15</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#ddcba4; --swatch-rgb:221, 203, 164">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">468 <span class="suffix">C</span></p>
+          <p class="caption">Warm sand beige.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#DDCBA4</dd></div>
+            <div><dt>RGB</dt><dd>221, 203, 164</dd></div>
+            <div><dt>CMYK</dt><dd>0, 8, 26, 13</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#d1ccbd; --swatch-rgb:209, 204, 189">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">7534 <span class="suffix">C</span></p>
+          <p class="caption">Stone greige, one shade deeper.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#D1CCBD</dd></div>
+            <div><dt>RGB</dt><dd>209, 204, 189</dd></div>
+            <div><dt>CMYK</dt><dd>0, 2, 10, 18</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#dac79e; --swatch-rgb:218, 199, 158">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">7501 <span class="suffix">C</span></p>
+          <p class="caption">Golden-tan beige, brighter than it is deep.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#DAC79E</dd></div>
+            <div><dt>RGB</dt><dd>218, 199, 158</dd></div>
+            <div><dt>CMYK</dt><dd>0, 9, 28, 15</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#cbc4bd; --swatch-rgb:203, 196, 189">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">Warm Gray 2 <span class="suffix">C</span></p>
+          <p class="caption">The source color's nearest warm-gray neighbor.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#CBC4BD</dd></div>
+            <div><dt>RGB</dt><dd>203, 196, 189</dd></div>
+            <div><dt>CMYK</dt><dd>0, 3, 7, 20</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#d5ba98; --swatch-rgb:213, 186, 152">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">14-1118 <span class="suffix">TCX</span></p>
+          <p class="caption">Beige — the name of the shade itself; true mid beige.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#D5BA98</dd></div>
+            <div><dt>RGB</dt><dd>213, 186, 152</dd></div>
+            <div><dt>CMYK</dt><dd>0, 13, 29, 16</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#d6bb8e; --swatch-rgb:214, 187, 142">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">467 <span class="suffix">C</span></p>
+          <p class="caption">Deep sand; the tan end of the spectrum.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#D6BB8E</dd></div>
+            <div><dt>RGB</dt><dd>214, 187, 142</dd></div>
+            <div><dt>CMYK</dt><dd>0, 13, 34, 16</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#c0b7b0; --swatch-rgb:192, 183, 176">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">Warm Gray 3 <span class="suffix">C</span></p>
+          <p class="caption">Mid warm gray; drier and deeper.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#C0B7B0</dd></div>
+            <div><dt>RGB</dt><dd>192, 183, 176</dd></div>
+            <div><dt>CMYK</dt><dd>0, 5, 8, 25</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#c3b79d; --swatch-rgb:195, 183, 157">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">7535 <span class="suffix">C</span></p>
+          <p class="caption">Parchment beige; crème white's deeper cousin.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#C3B79D</dd></div>
+            <div><dt>RGB</dt><dd>195, 183, 157</dd></div>
+            <div><dt>CMYK</dt><dd>0, 6, 19, 24</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#b6ada5; --swatch-rgb:182, 173, 165">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">Warm Gray 4 <span class="suffix">C</span></p>
+          <p class="caption">Deep warm gray; for footers and borders.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#B6ADA5</dd></div>
+            <div><dt>RGB</dt><dd>182, 173, 165</dd></div>
+            <div><dt>CMYK</dt><dd>0, 5, 9, 29</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="card" style="--swatch:#aaa089; --swatch-rgb:170, 160, 137">
+        <div class="swatch"></div>
+        <div class="card-body">
+          <p class="card-title">7536 <span class="suffix">C</span></p>
+          <p class="caption">Khaki-beige; the deepest paper in the set.</p>
+          <dl class="specs">
+            <div><dt>HEX</dt><dd>#AAA089</dd></div>
+            <div><dt>RGB</dt><dd>170, 160, 137</dd></div>
+            <div><dt>CMYK</dt><dd>0, 6, 19, 33</dd></div>
+          </dl>
+        </div>
+      </li>
+    </ul>
+
+    <footer>
+      <p>C = coated print ink; TPX / TCX = Fashion, Home + Interiors (textiles and finishes).
+      CMYK values are converted from the listed RGB values and shift with stock and press;
+      proof against a physical Pantone chip before production.</p>
+      <p>HEX/RGB values follow published Pantone conversions (Pantone Color Finder references);
+      Warm Gray 1 C also appears in the
+      <a href="https://www.hgtc.edu/about_hgtc/administrativedepartments/marketing/brand-guidelines.html">HGTC
+      brand guidelines</a>, which list it as identical, #E6DED4.
+      PANTONE&reg; and other Pantone trademarks are the property of Pantone LLC.</p>
+    </footer>
+  </div>
+</body>
+</html>
