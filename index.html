@@ -23,13 +23,25 @@
     margin-top: 0;
     color: #666;
   }
-  #lista {
+  h2.sezione-titolo {
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #666;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 0.5rem;
+  }
+  #lista,
+  #lista-strumenti {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     gap: 1rem;
-    margin-top: 2rem;
+    margin-top: 1rem;
   }
-  #lista a {
+  #lista a,
+  #lista-strumenti a {
     display: block;
     padding: 1.25rem 1rem;
     background: #fff;
@@ -42,9 +54,34 @@
     text-transform: capitalize;
   }
   #lista a:hover,
-  #lista a:focus {
+  #lista a:focus,
+  #lista-strumenti a:hover,
+  #lista-strumenti a:focus {
     background: #222;
     color: #fff;
+  }
+  #strumenti-futuri {
+    margin-top: 3rem;
+    padding: 1.25rem 1.5rem;
+    background: #fff;
+    border: 1px dashed #999;
+    border-radius: 8px;
+  }
+  #strumenti-futuri h2 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #666;
+  }
+  #strumenti-futuri ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: #444;
+  }
+  #strumenti-futuri li {
+    margin: 0.35rem 0;
   }
   #stato {
     margin-top: 2rem;
@@ -57,37 +94,46 @@
   <h1>Versioni del sito</h1>
   <p class="sub">Scegli una versione.</p>
   <div id="lista"></div>
+
+  <h2 class="sezione-titolo" id="titolo-strumenti">Strumenti</h2>
+  <div id="lista-strumenti"></div>
+
   <p id="stato">Caricamento...</p>
+
+  <section id="strumenti-futuri" aria-labelledby="futuri-titolo">
+    <h2 id="futuri-titolo">Altri strumenti possibili</h2>
+    <ul>
+      <li>Verificatore di contrasto WCAG per le coppie colore della rivista</li>
+      <li>Anteprima della scala tipografica (modular scale) con i font in uso</li>
+      <li>Tester di abbinamenti serif/sans per testata e corpo del testo</li>
+      <li>Anteprima della griglia editoriale a 12 colonne</li>
+      <li>Laboratorio di trattamento fotografico: grana, desaturazione, toni caldi</li>
+      <li>Generatore di palette a partire da un colore sorgente (es. #E6DED4)</li>
+    </ul>
+  </section>
 </main>
 
 <script>
   // Cartelle da non mostrare (le cartelle che iniziano con "." sono già escluse)
-  var ESCLUDI = ["assets", "img", "images", "css", "js"];
+  var ESCLUDI = ["assets", "img", "images", "css", "js", "zona_old_test1", "zona_old_test2"];
 
-  // Se il rilevamento automatico non funziona (es. dominio personalizzato),
-  // scrivi qui i valori a mano, ad esempio: "ltocca" e "nome-repo"
-  var OWNER = "";
-  var REPO = "";
+  // Cartelle che sono strumenti di lavoro, non versioni del sito
+  var STRUMENTI = ["colori", "riferimento_colori"];
 
-  function rilevaRepo() {
-    var host = location.hostname;
-    if (!OWNER) OWNER = host.split(".")[0];
-    if (!REPO) {
-      var parti = location.pathname.split("/").filter(Boolean);
-      var primo = parti[0];
-      if (primo && primo.indexOf(".") === -1) {
-        REPO = primo;           // repo di progetto: utente.github.io/nome-repo/
-      } else {
-        REPO = host;            // repo utente: utente.github.io
-      }
-    }
-  }
+  // Valori fissi del repository. Per riusare la pagina altrove, cambiare qui.
+  var OWNER = "313ctrlcrunn3r";
+  var REPO = "UltraCrepidario";
 
   function mostraErrore(testo) {
     document.getElementById("stato").textContent = testo;
   }
 
-  rilevaRepo();
+  function creaLink(contenitore, c) {
+    var a = document.createElement("a");
+    a.href = c.name + "/";
+    a.textContent = c.name;
+    contenitore.appendChild(a);
+  }
 
   var url = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
 
@@ -108,13 +154,26 @@
         return;
       }
 
-      var lista = document.getElementById("lista");
+      var versioni = [];
+      var strumenti = [];
       cartelle.forEach(function (c) {
-        var a = document.createElement("a");
-        a.href = c.name + "/";
-        a.textContent = c.name;
-        lista.appendChild(a);
+        if (STRUMENTI.indexOf(c.name.toLowerCase()) !== -1) {
+          strumenti.push(c);
+        } else {
+          versioni.push(c);
+        }
       });
+
+      var lista = document.getElementById("lista");
+      versioni.forEach(function (c) { creaLink(lista, c); });
+
+      var listaStrumenti = document.getElementById("lista-strumenti");
+      strumenti.forEach(function (c) { creaLink(listaStrumenti, c); });
+      if (strumenti.length === 0) {
+        listaStrumenti.style.display = "none";
+        document.getElementById("titolo-strumenti").style.display = "none";
+      }
+
       document.getElementById("stato").textContent = "";
     })
     .catch(function (e) {
