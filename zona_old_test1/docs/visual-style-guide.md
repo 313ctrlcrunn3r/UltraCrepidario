@@ -1,0 +1,432 @@
+# Soglia — Visual Style Guide
+
+*Guida visiva rapida per la rivista letteraria e politica*
+
+---
+
+## Quick Reference
+
+### Color Palette
+
+```
+PAPER BACKGROUND
+├── Primary:   #f8f5f0  (Warm off-white)
+└── Texture:   Subtle noise overlay (2-3% opacity)
+
+INK (Text)
+├── Primary:   #1a1a1a  (Deep black)
+├── 80%:       #4a4a4a  (Dark gray)
+└── 50%:       #8a8a8a  (Medium gray)
+
+ACCENT (Soglia Red)
+├── Primary:   #8b2635  (Deep burgundy)
+├── Light:     #a54857  (Hover state)
+└── Dark:      #6b1e2a  (Active state)
+
+NEUTRALS
+├── Warm Gray: #e8e0d5  (Borders, dividers)
+└── Deep Brown: #3a2e28 (Dark accents)
+```
+
+**Visual Swatches:**
+
+| Color | Hex | Usage |
+|-------|-----|-------|
+| ![#f8f5f0](https://via.placeholder.com/50/f8f5f0/000000?text=+) `#f8f5f0` | Background |
+| ![#1a1a1a](https://via.placeholder.com/50/1a1a1a/ffffff?text=+) `#1a1a1a` | Primary Text |
+| ![#8b2635](https://via.placeholder.com/50/8b2635/ffffff?text=+) `#8b2635` | Accent |
+| ![#e8e0d5](https://via.placeholder.com/50/e8e0d5/000000?text=+) `#e8e0d5` | Borders |
+
+---
+
+## Typography Scale
+
+### Font Families
+```
+Serif (Body & Headlines):
+├── Primary: EB Garamond
+└── Fallback: Georgia, Times New Roman
+
+Sans-Serif (UI Only):
+├── Primary: Source Sans 3
+└── Fallback: Helvetica, Arial
+```
+
+### Type Scale (Modular Scale: 1.250 Major Third)
+
+```
+Masthead:        3rem - 8rem     (clamp)
+Section Title:   1.5rem - 2.5rem (clamp)
+Article Title:   1.75rem - 3rem  (clamp)
+H1:              2.5rem - 5rem   (clamp)
+H2:              2rem - 4rem    (clamp)
+H3:              1.75rem - 3rem (clamp)
+Body:            16px - 18px     (clamp)
+Poetry:          1.1rem - 1.3rem (clamp)
+UI Text:         0.875rem - 1rem (clamp)
+Meta:            0.75rem - 0.875rem
+```
+
+### Line Heights
+```
+Body Copy:       1.65
+Poetry:          1.8
+Headlines:       1.1 - 1.15
+Pull Quotes:     1.3
+UI Text:         1.5
+```
+
+### Letter Spacing
+```
+Body Copy:       0.01em
+Headlines:       -0.01em to -0.02em
+UI Text:         0.05em (uppercase)
+Meta:            0.02em
+```
+
+---
+
+## Layout Grid
+
+### Breakpoints
+```
+Mobile:      < 640px
+Tablet:      640px - 768px
+Desktop S:   768px - 1024px
+Desktop M:   1024px - 1280px
+Desktop L:   > 1280px
+```
+
+### Container
+```
+Max Width:      1200px
+Desktop Margin: 60px
+Mobile Margin:  20px
+Gutter:         40px (desktop), 20px (mobile)
+```
+
+### Column Grid
+```
+Desktop:       12-column asymmetric grid
+Tablet:        2-column for article lists
+Mobile:        Single column, full-width
+```
+
+### Optimal Measure
+```
+Body Text:     ~65 characters per line
+Poetry:        ~50 characters per line (centered)
+```
+
+---
+
+## Component Anatomy
+
+### Masthead
+```
++--------------------------------------------------+
+|                                                  |
+|  SOGLIA                                          |
+|  -----------------------                         |
+|  Politica  Prosa  Poesia  Archivio  Info          |
+|                                                  |
++--------------------------------------------------+
+└─ Sticky on scroll (desktop)
+└─ Collapses to hamburger (mobile)
+└─ Wordmark: EB Garamond Bold, custom kerning
+└─ Nav: Source Sans 3, uppercase, 0.05em tracking
+```
+
+### Hero Feature
+```
++--------------------------------------------------+
+|                                                  |
+|  [Featured Image - Optional, 50-60% width]       |
+|                                                  |
+|  CATEGORY                                        |
+|  ┌─────────────────────────────────────────────┐ |
+|  │  Massive Serif Headline (4-5rem)            │ |
+|  │  By Author Name (italic)                    │ |
+|  │  Date · Reading Time                         │ |
+|  └─────────────────────────────────────────────┘ |
+|                                                  |
+|  Standfirst / Excerpt (larger body)            |
+|                                                  |
+|  [Read More →]                                   |
+|                                                  |
++--------------------------------------------------+
+└─ Min-height: 100vh - nav height
+└─ Image: Observational, melancholic, film-like
+└─ Category: Accent color (#8b2635)
+```
+
+### Article Card
+```
++--------------------------------------------------+
+|  [Image 4:3 or 16:9]                             |
+|  ┌─────────────────────────────────────────────┐ |
+|  │  Category (accent color)                    │ |
+|  │  H3 Title (1.75-3rem)                       │ |
+|  │  Author (italic)                            │ |
+|  │  Excerpt...                                │ |
+|  │  Date · Reading Time                        │ |
+|  │  [Read →]                                  │ |
+|  └─────────────────────────────────────────────┘ |
++--------------------------------------------------+
+└─ Image: Thin warm gray border (1px #e8e0d5)
+└─ Read link: Accent color, uppercase
+└─ Hover: Underline grows from center
+```
+
+### Poetry Block
+```
++--------------------------------------------------+
+|                                                  |
+|  POESIA                                          |
+|  ─────────────────────────────────────────────  |
+|                                                  |
+|  [Poem Title in Italic]                          |
+|  by Poet Name (italic)                           |
+|                                                  |
+|  Verse line one                                  |
+|  Verse line two                                   |
+|                                                  |
+|  [Stanza break: 1.5em margin]                   |
+|                                                  |
++--------------------------------------------------+
+└─ Max-width: 50ch
+└─ Centered in container
+└─ Font: EB Garamond, 1.1-1.3rem, 1.8 line-height
+└─ First line can be accent-colored for emphasis
+```
+
+### Pull Quote
+```
++--------------------------------------------------+
+|                                                  |
+|  ┌─────────────────────────────────────────────┐ |
+|  │  “Significant passage that deserves           │ |
+|  │   special attention and contemplation.”      │ │
+|  │                                              │ │
+|  │  — Author Name                               │ │
+|  └─────────────────────────────────────────────┘ |
+|                                                  |
++--------------------------------------------------+
+└─ Left border: 2px solid #8b2635
+└─ Font: EB Garamond Italic, 1.5-2.5rem
+└─ Attribution: Source Sans 3, 0.875rem, #8a8a8a
+```
+
+### Section Header
+```
++--------------------------------------------------+
+|                                                  |
+|  ─────────────────── POLITICA ─────────────────── |
+|                                                  |
++--------------------------------------------------+
+└─ Divider lines: 1px solid #e8e0d5
+└─ Title: EB Garamond, 1.5-2.5rem, accent color
+└─ Letter-spacing: 0.1em
+└─ Margin-bottom: 3rem (xl)
+```
+
+### Footer
+```
++--------------------------------------------------+
+|                                                  |
+|  SOGLIA              Archivio  Collabora  Info    |
+|  Rivista letteraria e politica                   |
+|                                                  |
++--------------------------------------------------+
+└─ Top border: 1px solid #e8e0d5
+└─ Wordmark: Same as masthead
+└─ Tagline: Italic, #8a8a8a
+└─ Links: Uppercase, #8a8a8a, hover to #8b2635
+```
+
+---
+
+## Photography Guidelines
+
+### Style
+- **Genre**: Observational documentary, industrial-poetic
+- **Mood**: Melancholic, contemplative, authentic
+- **Composition**: Rule of thirds, negative space, candid moments
+
+### Treatment
+- **Color**: Desaturated, warm undertones
+- **Contrast**: Medium, not harsh
+- **Grain**: Film-like, subtle
+- **Borders**: Thin warm gray (1px #e8e0d5)
+
+### Aspect Ratios
+- **Hero**: 16:9 or 3:2
+- **Article Cards**: 4:3 or 16:9
+- **Full-bleed**: Any, but maintain consistency within section
+
+### Subject Matter
+- Industrial landscapes (abandoned factories, docks)
+- Urban scenes (empty streets, architectural details)
+- Portraits (candid, thoughtful expressions)
+- Nature (overcast skies, barren trees, water)
+
+### Avoid
+- Bright, saturated colors
+- Stock photography aesthetic
+- Staged or posed shots
+- Busy, cluttered compositions
+
+---
+
+## Iconography & Graphics
+
+### Principles
+- **Minimal**: Use sparingly
+- **Subtle**: Should not compete with typography
+- **Consistent**: Match the warm, analog aesthetic
+
+### Allowed Elements
+- Thin dividing lines (1px)
+- Subtle texture overlays
+- Custom wordmark (optional)
+
+### Avoid
+- Icons (use text labels instead)
+- Illustrations
+- Decorative patterns
+- Gradients
+- Shadows
+
+---
+
+## Animation Guidelines
+
+### Principles
+- **Subtle**: Barely noticeable, enhances readability
+- **Purposeful**: Serves navigation or content hierarchy
+- **Performance**: Only animate `transform` and `opacity`
+
+### Specific Animations
+
+| Element | Animation | Duration | Trigger |
+|---------|-----------|----------|---------|
+| Page Load | Fade in | 0.5s | On load |
+| Section Header | Slide up + fade | 0.6s | Intersection Observer |
+| Article Card | Slide up + fade | 0.6s (staggered) | Intersection Observer |
+| Link Underline | Grow from center | 0.2s | Hover |
+| Mobile Drawer | Slide from left | 0.3s | Click |
+| Image Load | Fade in + scale | 0.4s | Load |
+
+### Staggering
+- Article cards: 0.1s delay per card (max 0.6s)
+- Poetry blocks: 0.1s delay per block
+
+### Reduced Motion
+- Respect `prefers-reduced-motion`
+- All animations disabled when reduced motion preferred
+
+---
+
+## Accessibility Checklist
+
+### Typography
+- [ ] Minimum body size: 16px
+- [ ] Line height: Minimum 1.5
+- [ ] Contrast: AA minimum (4.5:1)
+
+### Color
+- [ ] Ink on Paper: 15:1 ✓
+- [ ] Red on Paper: 6.5:1 ✓
+- [ ] Red on Ink: 4.8:1 ✓
+
+### Navigation
+- [ ] Keyboard accessible
+- [ ] Focus states visible (2px red outline)
+- [ ] Skip to content link (hidden but accessible)
+
+### Structure
+- [ ] Semantic HTML (header, nav, main, section, article, footer)
+- [ ] Proper heading hierarchy
+- [ ] ARIA labels where needed
+
+---
+
+## Brand Assets
+
+### Wordmark
+```
+Primary:    "SOGLIA" in EB Garamond Bold
+Subtitle:   "Rivista letteraria e politica" (optional)
+Clear Space: 0.5x width on all sides
+Minimum Size: 24px for readability
+```
+
+### Logo Variations
+1. **Full**: Wordmark + subtitle
+2. **Short**: Wordmark only
+3. **Icon**: Custom threshold/doorway symbol (optional, for social media)
+
+### Color Usage
+- **Primary**: Black (#1a1a1a) on paper (#f8f5f0)
+- **Accent**: Red (#8b2635) for emphasis
+- **Reverse**: Paper on black (for dark mode, if implemented)
+
+---
+
+## File Organization
+
+```
+soglia/
+├── index.html                    # Main HTML file
+├── css/
+│   ├── main.css                 # Primary styles
+│   ├── typography.css           # Type-specific rules
+│   ├── layout.css               # Grid and layout
+│   ├── components.css           # Reusable components
+│   └── animations.css           # Motion and transitions
+├── js/
+│   └── main.js                  # Navigation and interactions
+├── images/
+│   ├── hero-feature.jpg        # Hero images
+│   ├── article-*.jpg            # Article images
+│   └── noise.png                # Paper texture
+└── fonts/
+    └── (self-hosted if needed)
+```
+
+---
+
+## Quality Assurance Checklist
+
+### Before Launch
+- [ ] All fonts loaded (preload EB Garamond, Source Sans 3)
+- [ ] Images optimized (WebP with JPEG fallback)
+- [ ] Lazy loading implemented
+- [ ] Critical CSS inlined
+- [ ] JavaScript deferred
+- [ ] Responsive at all breakpoints
+- [ ] Print stylesheet tested
+- [ ] Accessibility audit passed
+- [ ] Performance: Lighthouse score > 90
+- [ ] Cross-browser tested (Chrome, Firefox, Safari, Edge)
+
+### Content Review
+- [ ] All articles have proper metadata
+- [ ] Poetry formatting preserved
+- [ ] Images have descriptive alt text
+- [ ] Links have meaningful text
+- [ ] Reading times calculated accurately
+
+---
+
+## Version History
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.0 | 2024 | Initial style guide for Classic Mid-Century direction |
+
+---
+
+*Document maintained by: Design Team*  
+*Last Updated: 2024*  
+*Next Review: Q1 2025*

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soglia — Rivista di Politica, Prosa e Poesia</title>
+  <meta name="description" content="Soglia è una rivista indipendente italiana di riflessione politica, critica letteraria e poesia contemporanea.">
+  
+  <!-- Typography Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  
+  <!-- Custom Editorial Stylesheet -->
+  <link rel="stylesheet" href="css/soglia.css">
+</head>
+<body>
+
+  <!-- Skip Link for Accessibility -->
+  <a class="skip-link" href="#main-content">Salta al contenuto principale</a>
+
+  <!-- Header Section -->
+  <header class="site-header py-4" role="banner">
+    <div class="container-xl">
+      <!-- Top Navigation & Branding -->
+      <div class="row align-items-center mb-3">
+        <div class="col-6 col-md-4">
+          <span class="meta-date">N. 14 — Primavera 2026</span>
+        </div>
+        <div class="col-12 col-md-4 text-center order-first order-md-0 mb-3 mb-md-0">
+          <a href="index.html" class="d-inline-block text-decoration-none">
+            <h1 class="site-title mb-1">Soglia</h1>
+          </a>
+          <div class="site-subtitle">Politica · Prosa · Poesia</div>
+        </div>
+        <div class="col-6 col-md-4 text-end">
+          <button class="btn btn-link text-decoration-none p-0 text-dark font-sans" type="button" data-bs-toggle="offcanvas" data-bs-target="#navDrawer" aria-controls="navDrawer" aria-label="Apri menu di navigazione">
+            <span class="fs-6 text-uppercase fw-semibold tracking-wider">Menu ☰</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Editorial Categories -->
+      <nav class="d-none d-md-flex justify-content-center gap-5 pt-3 border-top border-subtle" aria-label="Navigazione principale">
+        <a href="#politica" class="nav-link-editorial active">Politica</a>
+        <a href="#prosa" class="nav-link-editorial">Prosa</a>
+        <a href="#poesia" class="nav-link-editorial">Poesia</a>
+        <a href="#archivio" class="nav-link-editorial">Archivio</a>
+        <a href="#info" class="nav-link-editorial">Colofon</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile & Extended Navigation Drawer -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="navDrawer" aria-labelledby="navDrawerLabel">
+    <div class="offcanvas-header pt-4 px-4">
+      <h2 class="offcanvas-title font-sans meta-label" id="navDrawerLabel">Soglia — Indice</h2>
+      <button type="button" class="btn-close-custom" data-bs-dismiss="offcanvas" aria-label="Chiudi menu">✕</button>
+    </div>
+    <div class="offcanvas-body p-4 d-flex flex-column justify-content-between">
+      <nav class="d-flex flex-column gap-3 fs-5" aria-label="Navigazione secondaria">
+        <a href="index.html" class="text-decoration-none py-1 fw-medium text-crimson">Home</a>
+        <a href="#politica" class="text-decoration-none py-1 border-bottom border-subtle">Politica</a>
+        <a href="#prosa" class="text-decoration-none py-1 border-bottom border-subtle">Prosa</a>
+        <a href="#poesia" class="text-decoration-none py-1 border-bottom border-subtle">Poesia</a>
+        <a href="#archivio" class="text-decoration-none py-1 border-bottom border-subtle">Archivio storico</a>
+        <a href="#info" class="text-decoration-none py-1 border-bottom border-subtle">Manifesto e Colofon</a>
+      </nav>
+      <div class="pt-4 border-top">
+        <p class="font-sans text-muted small mb-1">Soglia — Rivista trimestrale</p>
+        <p class="font-sans text-muted small mb-0">Direzione e redazione: Milano / Roma</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Body -->
+  <main id="main-content" class="pt-5" role="main">
+    <div class="container-xl">
+
+      <!-- Printed Opening Spread (Hero) -->
+      <section class="hero-spread mb-5" aria-labelledby="hero-heading">
+        <div class="row gx-lg-5 align-items-center">
+          <div class="col-lg-7 mb-4 mb-lg-0">
+            <div class="hero-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1518173946687-a4c8a383392e?auto=format&fit=crop&w=1400&q=80" alt="Paesaggio industriale nebbioso lungo la pianura padana al tramonto" width="1400" height="900" loading="eager">
+            </div>
+            <p class="caption-text">Pianura Padana, marzo 2026. Fotografia di Marco Bellocchio.</p>
+          </div>
+          <div class="col-lg-5">
+            <article class="editorial-card">
+              <div>
+                <span class="meta-label">Politica · In Primo Piano</span>
+                <h2 id="hero-heading" class="hero-title mt-2 mb-3">
+                  <a href="articolo.html">Le rovine del consenso e il vuoto della provincia d'Europa</a>
+                </h2>
+                <p class="hero-standfirst mb-4">
+                  Tra disgregazione dei margini e nuove forme di astensionismo strutturale: un’indagine nei territori dimenticati dalla trasformazione industriale italiana.
+                </p>
+              </div>
+              <div>
+                <div class="meta-author">di Lorenzo Giusti</div>
+                <div class="meta-date mt-1">12 Aprile 2026 — 18 min di lettura</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- In Evidenza: Asymmetric Editorial Layout -->
+      <section class="in-evidenza-section pb-5 mb-5" aria-labelledby="evidenza-heading">
+        <div class="section-header-editorial">
+          <h2 id="evidenza-heading" class="section-header-title">In Evidenza</h2>
+        </div>
+
+        <div class="row gx-lg-5">
+          <!-- Col 1: Medium Lead Article (5 cols) -->
+          <div class="col-lg-5 border-column-right">
+            <article class="editorial-card">
+              <div>
+                <span class="meta-label">Prosa &amp; Critica</span>
+                <h3 class="editorial-card-title">
+                  <a href="articolo.html">Nostalgia delle cose non accadute: la prosa di Natalia Ginzburg</a>
+                </h3>
+                <p class="editorial-excerpt mb-4">
+                  Rileggere oggi il lessico famigliare significa ritrovare una sintassi del silenzio che la contemporaneità ha smarrito. Una riflessione sul peso politico dei dettagli domestici.
+                </p>
+              </div>
+              <div class="pt-3 border-top border-subtle">
+                <span class="meta-author">di Elena Ferrante-Sarti</span>
+                <div class="meta-date mt-1">8 Aprile 2026</div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Col 2: Stacked Briefs + Poetry Spotlight (4 cols) -->
+          <div class="col-lg-4 border-column-right">
+            <article class="border-row-bottom">
+              <span class="meta-label">Politica</span>
+              <h3 class="editorial-card-title-sm">
+                <a href="articolo.html">La fine dell'illusione tecnocratica nel Mediterraneo</a>
+              </h3>
+              <p class="editorial-excerpt mb-2">
+                Le crisi energetiche e il fallimento dei patti di stabilità continentali.
+              </p>
+              <span class="meta-author small">di Matteo Cavallari</span>
+            </article>
+
+            <article>
+              <span class="meta-label">Saggio</span>
+              <h3 class="editorial-card-title-sm">
+                <a href="articolo.html">Sul concetto di soglia nella filosofia italiana del Novecento</a>
+              </h3>
+              <p class="editorial-excerpt mb-2">
+                Da Giorgio Agamben a Massimo Cacciari: il confine come luogo di fondazione.
+              </p>
+              <span class="meta-author small">di Giulia Mastrantoni</span>
+            </article>
+          </div>
+
+          <!-- Col 3: Dedicated Poetry Column (3 cols) -->
+          <div class="col-lg-3">
+            <section class="poetry-column" aria-label="Sezione Poesia">
+              <span class="meta-label">Poesia del Mese</span>
+              <h3 class="editorial-card-title-sm mt-2">Dalla serie «Nel fango del Po»</h3>
+              
+              <div class="poetry-preview-block">
+                <div class="poetry-text">Restano le pietre
+calcine lungo le argini asciutte,
+un rumore di ferraglia spezzata
+che la sera ricopre di nebbia.
+
+Qui la terra non chiede perdono.</div>
+              </div>
+              
+              <div class="mt-3">
+                <div class="meta-author">di Valerio Magrelli</div>
+                <div class="meta-date mt-1">Inedito per Soglia</div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Archivi & Indagini (3 Columns Equal Baseline) -->
+      <section class="pb-4" aria-labelledby="saggi-heading">
+        <div class="section-header-editorial">
+          <h2 id="saggi-heading" class="section-header-title">Saggi &amp; Inchieste</h2>
+        </div>
+
+        <div class="row gx-lg-5 gy-4">
+          <div class="col-md-4">
+            <article class="editorial-card">
+              <span class="meta-label">Lavoro</span>
+              <h3 class="editorial-card-title-sm mt-2">
+                <a href="articolo.html">La solitudine della catena di montaggio digitale</a>
+              </h3>
+              <p class="editorial-excerpt">
+                Un viaggio tra i magazzini automatizzati della pianura padana e i lavoratori dell'algoritmo.
+              </p>
+              <div class="meta-author small mt-auto pt-3">di Andrea Bizzarri</div>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="editorial-card">
+              <span class="meta-label">Letteratura</span>
+              <h3 class="editorial-card-title-sm mt-2">
+                <a href="articolo.html">Fortini e Pasolini: il carteggio ritrovato sull'impegno</a>
+              </h3>
+              <p class="editorial-excerpt">
+                Le lettere inedite tra il 1968 e il 1974 rivelano uno scontro etico che parla al presente.
+              </p>
+              <div class="meta-author small mt-auto pt-3">di Silvia De Sanctis</div>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="editorial-card">
+              <span class="meta-label">Ecologia</span>
+              <h3 class="editorial-card-title-sm mt-2">
+                <a href="articolo.html">Dove il fiume si secca: antropocene e memorie contadine</a>
+              </h3>
+              <p class="editorial-excerpt">
+                Come i mutamenti climatici stanno riscritturando il paesaggio mitico delle province padane.
+              </p>
+              <div class="meta-author small mt-auto pt-3">di Corrado Stajano</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container-xl">
+      <div class="row gy-4">
+        <div class="col-md-5">
+          <div class="site-title fs-2 mb-2">Soglia</div>
+          <p class="footer-legal-text pe-md-4">
+            Rivista indipendente di politica, prosa e poesia. Registrata presso il Tribunale di Milano n. 402/2024. Pubblicazione trimestrale priva di finanziamenti pubblici e commerciali.
+          </p>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="footer-col-title">Sezioni</div>
+          <ul class="footer-nav-list">
+            <li><a href="#politica">Politica &amp; Società</a></li>
+            <li><a href="#prosa">Prosa &amp; Critica</a></li>
+            <li><a href="#poesia">Poesia contemporanea</a></li>
+            <li><a href="#archivio">Archivio numeri passati</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="footer-col-title">Redazione</div>
+          <p class="footer-legal-text mb-2">
+            Per invio manoscritti e proposte editoriali:<br>
+            <span class="text-dark font-sans">redazione@sogliarivista.it</span>
+          </p>
+          <p class="footer-legal-text">
+            © 2026 Soglia Rivista. Tutti i diritti riservati ai singoli autori.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JavaScript Bundle (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/soglia.js"></script>
+</body>
+</html>

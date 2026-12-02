@@ -1,0 +1,126 @@
+/* Soglia — stile. Bootstrap 5 fornisce reboot, container e utilità; qui solo ciò che serve. */
+:root {
+  --paper: #f3f0e9; --ink: #211f1c; --accent: #8b2635;
+  --soft: color-mix(in srgb, var(--ink) 70%, var(--paper));   /* testo secondario */
+  --rule: color-mix(in srgb, var(--ink) 22%, var(--paper));   /* filetti */
+  --tint: color-mix(in srgb, var(--ink) 10%, var(--paper));   /* fondo immagini */
+  --serif: "Newsreader", "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --sans: var(--bs-font-sans-serif);
+  --bs-body-bg: var(--paper); --bs-body-color: var(--ink);
+  --bs-body-font-family: var(--serif); --bs-body-font-size: 1.125rem; --bs-body-line-height: 1.6;
+  --bs-link-color-rgb: 33, 31, 28; --bs-link-hover-color-rgb: 139, 38, 53;
+  --bs-gutter-x: 2rem;
+}
+body { font-optical-sizing: auto; }
+a { text-decoration: none; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-weight: 500; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; margin: 0; }
+ul { list-style: none; padding: 0; margin: 0; }
+
+.meta, .kicker { font-family: var(--sans); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.meta { color: var(--soft); }
+.kicker { color: var(--accent); font-weight: 600; margin: 0 0 .6rem; }
+.standfirst { font-size: 1.25rem; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+.byline { font-family: var(--sans); font-size: .8125rem; color: var(--soft); margin: 0; }
+.byline strong { color: var(--ink); font-weight: 600; }
+
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 20; padding: .6rem 1rem; background: var(--ink); color: var(--paper); font-family: var(--sans); }
+.skip:focus { top: 1rem; color: var(--paper); }
+
+/* Foto: dimensioni sempre dichiarate nell'HTML (width/height) per evitare spostamenti */
+.foto { margin: 0; }
+.foto img { display: block; width: 100%; height: auto; object-fit: cover; background: var(--tint); filter: saturate(.8); } /* togliere filter per i colori originali */
+.foto figcaption { font: .75rem/1.4 var(--sans); color: var(--soft); padding-top: .5rem; }
+
+/* Testata */
+.testata { border-bottom: 1px solid var(--ink); }
+.testata__meta { padding: 1rem 0 0; margin: 0; }
+.testata__bar { display: flex; justify-content: space-between; align-items: center; padding: .9rem 0; }
+.testata__logo { font-size: clamp(2.2rem, 6vw, 4.5rem); font-weight: 500; letter-spacing: -.02em; line-height: 1; color: var(--ink); }
+.menu-toggle { font: 600 .75rem var(--sans); letter-spacing: .12em; text-transform: uppercase; background: none; border: 0; border-bottom: 1px solid var(--ink); padding: .3rem 0; color: var(--ink); }
+.sezioni ul { display: flex; justify-content: center; gap: 2.5rem; padding: .75rem 0; border-top: 1px solid var(--rule); }
+.sezioni a { font: 600 .78rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+@media (min-width: 992px) { .testata__bar { justify-content: center; padding: .4rem 0 1.1rem; } }
+
+/* Menu mobile (<dialog>) */
+.drawer { margin: 0; padding: 0; border: 0; inset: 0 auto 0 0; width: min(22rem, 88vw); max-width: none; height: 100dvh; max-height: none; background: var(--paper); color: var(--ink); transform: translateX(-100%); }
+.drawer[open] { transform: none; }
+.drawer::backdrop { background: rgb(33 31 28 / .5); }
+.drawer__inner { height: 100%; padding: 1.25rem 1.75rem 2rem; display: flex; flex-direction: column; gap: 2rem; overflow-y: auto; }
+.drawer__close { align-self: flex-end; font: 600 .75rem var(--sans); letter-spacing: .12em; text-transform: uppercase; background: none; border: 0; border-bottom: 1px solid var(--ink); padding: .3rem 0; color: var(--ink); }
+.drawer li { border-top: 1px solid var(--rule); }
+.drawer li a { display: block; padding: .8rem 0; font-size: 2rem; line-height: 1.1; }
+.drawer .meta { margin-top: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .drawer { transition: transform .28s ease, overlay .28s allow-discrete, display .28s allow-discrete; }
+  @starting-style { .drawer[open] { transform: translateX(-100%); } }
+}
+html:has(.drawer[open]) { overflow: hidden; }
+
+/* Apertura: pagina doppia */
+.spread { display: grid; gap: 1.5rem; padding: 1.5rem 0 3.5rem; }
+.spread .foto img { aspect-ratio: 4 / 3; }
+.spread h1 { font-size: clamp(2.3rem, 5.2vw, 4.25rem); margin-bottom: 1rem; }
+@media (min-width: 992px) {
+  .spread { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0; align-items: end; padding: 2.5rem 0 4.5rem; }
+  .spread .foto img { aspect-ratio: 6 / 7; }
+  .spread__testo { position: relative; margin-left: -5rem; padding: 2.5rem 0 0 2.5rem; background: var(--paper); }
+}
+
+/* In evidenza: tavola asimmetrica a tre colonne (4 / 5 / 3) con scarti verticali */
+.sezione-label { display: flex; justify-content: space-between; border-top: 1px solid var(--ink); padding-top: .6rem; margin-bottom: 2rem; }
+.tavola { display: grid; gap: 3rem; padding-bottom: 4rem; }
+.tavola h3 a { color: inherit; }
+.tavola p { margin: .8rem 0 0; }
+.t-a h3 { font-size: 1.9rem; margin-top: 1rem; }
+.t-b h3 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+.t-d h3 { font-size: 1.5rem; margin-top: 1rem; }
+.t-c h3 { font-size: 1.4rem; margin-bottom: 1.25rem; }
+@media (min-width: 992px) {
+  .tavola { grid-template-columns: repeat(12, 1fr); column-gap: 2rem; row-gap: 3.5rem; }
+  .t-a { grid-column: 1 / 5; grid-row: 1 / 3; }
+  .t-b { grid-column: 5 / 10; grid-row: 1; }
+  .t-d { grid-column: 5 / 10; grid-row: 2; margin-left: 3rem; }
+  .t-c { grid-column: 10 / 13; grid-row: 1 / 3; margin-top: 5rem; padding-left: 1.5rem; border-left: 1px solid var(--rule); }
+}
+
+/* Poesia: gli a capo del testo sono quelli dei versi */
+.poesia { white-space: pre-line; margin: 0 0 1.5em; line-height: 1.6; text-wrap: pretty; }
+.poeta { font: .8125rem var(--sans); color: var(--soft); }
+
+/* Elenco cronologico */
+.elenco li { display: grid; gap: .3rem 2rem; padding: 1.25rem 0; border-top: 1px solid var(--rule); }
+.elenco h3 { font-size: 1.5rem; }
+.elenco p { margin: .3rem 0 0; color: var(--soft); }
+@media (min-width: 768px) { .elenco li { grid-template-columns: 12rem 1fr; } }
+
+/* Articolo */
+.articolo { display: grid; grid-template-columns: minmax(0, 1fr); padding: 2.5rem 0 4rem; }
+.articolo__testata h1 { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 18ch; margin-bottom: 1.25rem; }
+.articolo__testata .standfirst { max-width: 40rem; margin: 0 0 1.25rem; }
+.articolo .foto { margin: 2rem 0 3rem; }
+.articolo .foto img { aspect-ratio: 16 / 9; }
+.corpo { font-size: 1.1875rem; line-height: 1.8; max-width: 66ch; }
+.corpo p { margin: 0 0 1.3em; }
+.corpo h2 { font-size: 1.65rem; margin: 2.2em 0 .7em; }
+.corpo p:first-of-type::first-letter { float: left; font-size: 4.9em; line-height: .78; font-weight: 500; padding: .06em .09em 0 0; color: var(--accent); }
+.corpo blockquote { margin: 2em 0; padding-left: 1.5rem; border-left: 2px solid var(--accent); font-size: 1.5rem; line-height: 1.4; font-style: italic; }
+.corpo .nota { font: .8125rem/1.5 var(--sans); color: var(--soft); border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 3rem; }
+.laterale { margin-top: 3rem; border-top: 1px solid var(--ink); padding-top: .8rem; }
+.laterale li { padding: .9rem 0; border-top: 1px solid var(--rule); }
+.laterale li:first-child { border-top: 0; }
+.laterale h3 { font-size: 1.1rem; line-height: 1.25; }
+@media (min-width: 992px) {
+  .articolo { grid-template-columns: minmax(0, 1fr) minmax(0, 66ch) 16rem minmax(0, 1fr); column-gap: 4.5rem; }
+  .articolo__testata, .articolo .foto { grid-column: 2 / 4; }
+  .corpo { grid-column: 2; grid-row: 3; }
+  .laterale { grid-column: 3; grid-row: 3; align-self: start; position: sticky; top: 1.5rem; margin-top: .5rem; }
+}
+
+/* Piede */
+.piede { border-top: 1px solid var(--ink); padding: 2rem 0 3rem; }
+.piede__logo { font-size: 1.75rem; margin: 0 0 .5rem; }
+.piede__nota { color: var(--soft); max-width: 34rem; }
+.piede__link { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1.25rem 0; }
+.piede__link a { color: var(--soft); }

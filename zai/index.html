@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soglia — politica, prosa, poesia</title>
+  <meta name="description" content="Soglia è una testata indipendente di politica, prosa e poesia. Anno II, numero 6, autunno 2026.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%23f3f0e9'/%3E%3Ctext%20x='16'%20y='23'%20font-family='Georgia,serif'%20font-size='20'%20text-anchor='middle'%20fill='%238b2635'%3ES%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/soglia.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#content">Salta al contenuto principale</a>
+
+  <!-- ==================================================================
+       Testata (in Hugo: partial header.html)
+       ================================================================== -->
+  <header class="site-header">
+    <div class="masthead container">
+      <h1 class="wordmark">Soglia</h1>
+      <p class="tagline">politica · prosa · poesia</p>
+    </div>
+
+    <div class="site-nav">
+      <div class="container site-nav__inner">
+        <p class="site-nav__issue meta d-none d-lg-block">Anno II · Numero 6 · Autunno 2026</p>
+
+        <!-- Sezioni: sostituire gli ancori con gli URL delle sezioni (Hugo) -->
+        <nav class="site-nav__links d-none d-lg-flex" aria-label="Sezioni del sito">
+          <a class="site-nav__link" href="#politica">Politica</a>
+          <a class="site-nav__link" href="#prosa">Prosa</a>
+          <a class="site-nav__link" href="#poesia">Poesia</a>
+        </nav>
+
+        <button class="burger d-lg-none" type="button" aria-controls="menu-mobile" aria-expanded="false" data-menu-toggle>
+          <span class="burger__label">Menu</span>
+          <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true" focusable="false">
+            <path d="M0 2.25h26M0 13.75h26" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+
+    <!-- ================================================================
+         Apertura: il pezzo di copertina, fotografìa e titolo integrati
+         (in Hugo: blocco del contenuto in evidenza principale)
+         ================================================================ -->
+    <section class="hero container" id="politica" aria-labelledby="hero-title">
+      <div class="row">
+        <figure class="hero__media col-lg-7">
+          <img src="img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale." width="1126" height="904">
+        </figure>
+
+        <div class="hero__text col-lg-5">
+          <p class="kicker">Politica · Numero 6</p>
+          <h2 class="hero__title" id="hero-title"><a href="articolo.html">La città conta i suoi vuoti</a></h2>
+          <p class="hero__standfirst">Negli uffici tecnici la chiamano «il vuoto»: una casa su dieci, nei quartieri dove siamo tornati, non ospita nessuno. Un sopralluogo tra le finestre spente della periferia, dove la crisi abitativa ha smesso di essere un'emergenza ed è diventata paesaggio.</p>
+          <p class="meta">di Fabiana Greco · <time datetime="2026-11-06">6 novembre 2026</time></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         In evidenza: composizione asimmetrica a tre colonne disassate,
+         più una nota fuori asse. La colonna di poesia è solo testo.
+         (in Hugo: ciclo sui pezzi contrassegnati come «in evidenza»)
+         ================================================================ -->
+    <section class="evidenza container" id="evidenza" aria-labelledby="evidenza-title">
+      <h2 class="section-title" id="evidenza-title">In evidenza</h2>
+
+      <div class="row evidenza__row">
+
+        <!-- Prosa -->
+        <article class="teaser teaser--prosa col-lg-5" id="prosa">
+          <p class="kicker">Prosa</p>
+          <figure class="teaser__media">
+            <img src="img/mare-inverno.jpg" alt="Mare invernale agitato, con gabbiani; la costa sparisce nella nebbia." width="800" height="1000">
+          </figure>
+          <h3 class="teaser__title"><a href="articolo.html">Il mare comincia a tre chilometri da qui</a></h3>
+          <p class="teaser__standfirst">Mio padre diceva che d'inverno il mare si sentiva anche da dentro casa: un rumore di fondo, come in corsia d'ospedale. Da allora tengo la radio accesa e non ascolto: aspetto.</p>
+          <p class="meta">di Marco Salvi</p>
+        </article>
+
+        <!-- Poesia: solo testo, senza fotografia -->
+        <article class="teaser teaser--poesia col-lg-3">
+          <p class="kicker">Poesia</p>
+          <h3 class="teaser__title">Niente di rotto</h3>
+          <!-- a capi significativi: non indentare il sorgente -->
+          <p class="poem poem--excerpt">Il pane sul tavolo, il coltello,
+la luce che non chiede.
+Fuori un'auto passa lenta
+come una frase che non finisce.</p>
+          <p class="meta">di Adele Morabito</p>
+          <p class="more-link"><a href="#poesia">la poesia intera</a></p>
+        </article>
+
+        <!-- Politica -->
+        <article class="teaser teaser--politica col-lg-4">
+          <p class="kicker">Politica</p>
+          <figure class="teaser__media">
+            <img src="img/mani-macchine.jpg" alt="Un sarto al lavoro alla macchina da cucire dentro una bottega, visto dalla vetrina, con passanti oltre il vetro." width="1200" height="900">
+          </figure>
+          <h3 class="teaser__title"><a href="articolo.html">Le mani e le macchine</a></h3>
+          <p class="teaser__standfirst">Consegnare il corpo a un ritmo: la catena di Napoli, la cella frigorifera di Piacenza, il magazzino automatico di Pescara. Tre turni, un solo lessico.</p>
+          <p class="meta">di Emilio Ferretti</p>
+        </article>
+      </div>
+
+      <div class="row">
+        <!-- Nota: striscia testuale fuori asse -->
+        <article class="teaser teaser--nota col-lg-6 offset-lg-2">
+          <p class="kicker">Politica · nota</p>
+          <h3 class="teaser__title"><a href="articolo.html">Tre modi di stare in fila</a></h3>
+          <p class="teaser__standfirst">La coda allo sportello, la lista d'attesa, la fila dal fornaio: un'indagine minima su una postura nazionale.</p>
+          <p class="meta">di Anna Sorgato</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Dai numeri scorsi: registro essenziale, senza immagini
+         (in Hugo: elenco degli ultimi pezzi pubblicati)
+         ================================================================ -->
+    <section class="registro-block container" aria-labelledby="registro-title">
+      <h2 class="section-title" id="registro-title">Dai numeri scorsi</h2>
+
+      <ol class="registro">
+        <li class="registro__item">
+          <p class="registro__date meta"><time datetime="2026-07-17">17 luglio 2026</time></p>
+          <p class="kicker kicker--bare">Politica</p>
+          <h3 class="registro__titolo"><a href="articolo.html">La collina non è più nostra</a></h3>
+          <p class="registro__autore meta">di Emilio Ferretti</p>
+        </li>
+        <li class="registro__item">
+          <p class="registro__date meta"><time datetime="2026-07-17">17 luglio 2026</time></p>
+          <p class="kicker kicker--bare">Prosa</p>
+          <h3 class="registro__titolo"><a href="articolo.html">Il prezzo dell'acqua</a></h3>
+          <p class="registro__autore meta">di Marco Salvi</p>
+        </li>
+        <li class="registro__item">
+          <p class="registro__date meta"><time datetime="2026-07-17">17 luglio 2026</time></p>
+          <p class="kicker kicker--bare">Poesia</p>
+          <h3 class="registro__titolo"><a href="articolo.html">Quattro poesie brevi</a></h3>
+          <p class="registro__autore meta">di Adele Morabito</p>
+        </li>
+        <li class="registro__item">
+          <p class="registro__date meta"><time datetime="2026-07-03">3 luglio 2026</time></p>
+          <p class="kicker kicker--bare">Politica</p>
+          <h3 class="registro__titolo"><a href="articolo.html">Vite di passaggio</a></h3>
+          <p class="registro__autore meta">di Anna Sorgato</p>
+        </li>
+        <li class="registro__item">
+          <p class="registro__date meta"><time datetime="2026-07-03">3 luglio 2026</time></p>
+          <p class="kicker kicker--bare">Prosa</p>
+          <h3 class="registro__titolo"><a href="articolo.html">La strada dei cantieri</a></h3>
+          <p class="registro__autore meta">di Selma Guadagni</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================================================================
+         Poesia: una poesia inedita, con i versi originali
+         (in Hugo: blocco del pezzo di poesia del numero)
+         ================================================================ -->
+    <section class="poesia-block container" id="poesia" aria-labelledby="poesia-title">
+      <h2 class="section-title" id="poesia-title">Poesia · inedita</h2>
+
+      <div class="poesia-block__inner">
+        <h3 class="poesia-block__title">Niente di rotto</h3>
+        <!-- a capi significativi: non indentare il sorgente -->
+        <p class="poem">Il pane sul tavolo, il coltello,
+la luce che non chiede.
+Fuori un'auto passa lenta
+come una frase che non finisce.
+
+Mia madre misura la farina
+con un bicchiere rosso.
+Dice: finché c'è la voce
+c'è la casa.
+
+Io segno il passo della notte
+sulla soglia di legno: scricchiola,
+e basta.</p>
+        <p class="meta">di Adele Morabito · poesia inedita</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================================================================
+       Colophon (in Hugo: partial footer.html) — nessuna pubblicità,
+       nessun abbonamento, nessuna newsletter: solo i dati della testata.
+       ================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__word">Soglia</p>
+      <p class="site-footer__line">politica · prosa · poesia</p>
+      <p class="site-footer__colophon">Testata indipendente. Esce ogni due mesi.<br>Anno II · Numero 6 · Autunno 2026</p>
+      <p class="site-footer__legal">© 2026 Soglia — tutti i diritti riservati</p>
+    </div>
+  </footer>
+
+  <!-- ==================================================================
+       Menu mobile: pannello laterale (identico su tutte le pagine).
+       Apertura e chiusura in js/soglia.js.
+       ================================================================== -->
+  <button class="scrim" type="button" aria-label="Chiudi il menu" tabindex="-1" data-menu-close></button>
+
+  <nav class="drawer" id="menu-mobile" aria-label="Menu di navigazione" aria-hidden="true">
+    <div class="drawer__head">
+      <p class="drawer__label">Soglia</p>
+      <button class="drawer__close" type="button" aria-label="Chiudi il menu" data-menu-close>
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+          <path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer__nav">
+      <a class="drawer__link" href="#politica" data-menu-link>Politica</a>
+      <a class="drawer__link" href="#prosa" data-menu-link>Prosa</a>
+      <a class="drawer__link" href="#poesia" data-menu-link>Poesia</a>
+    </div>
+
+    <div class="drawer__foot">
+      <p class="meta">Anno II · Numero 6 · Autunno 2026</p>
+      <p class="meta">politica · prosa · poesia</p>
+    </div>
+  </nav>
+
+  <script src="js/soglia.js" defer></script>
+</body>
+</html>

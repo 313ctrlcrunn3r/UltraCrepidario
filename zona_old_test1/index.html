@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Soglia — Rivista letteraria e politica indipendente">
+    <title>Soglia — Rivista Letteraria e Politica</title>
+    
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Fonts: EB Garamond for body/headlines, Source Sans 3 for UI -->
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Critical CSS (above the fold) -->
+    <style>
+        :root {
+            --color-paper: #f8f5f0;
+            --color-ink: #1a1a1a;
+            --color-ink-80: #4a4a4a;
+            --color-ink-50: #8a8a8a;
+            --color-accent: #8b2635;
+            --color-accent-light: #a54857;
+            --color-accent-dark: #6b1e2a;
+            --color-warm-gray: #e8e0d5;
+            --color-deep-brown: #3a2e28;
+            --font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Source Sans 3', Helvetica, Arial, sans-serif;
+            --text-base: clamp(16px, 1.125vw, 18px);
+            --measure: 65ch;
+        }
+        
+        body {
+            font-family: var(--font-serif);
+            font-size: var(--text-base);
+            line-height: 1.65;
+            color: var(--color-ink);
+            background-color: var(--color-paper);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(0,0,0,0.02) 0.5px, transparent 0.5px),
+                radial-gradient(circle at 50% 50%, rgba(0,0,0,0.02) 0.5px, transparent 0.5px);
+            background-size: 20px 20px, 25px 25px;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 60px;
+            }
+        }
+        
+        .nav-container {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--color-paper);
+            border-bottom: 1px solid var(--color-warm-gray);
+        }
+        
+        .masthead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+            padding: 0 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .masthead {
+                padding: 0 60px;
+            }
+        }
+        
+        .masthead-wordmark {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--color-ink);
+        }
+        
+        .desktop-nav {
+            display: none;
+        }
+        
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex;
+                align-items: center;
+                gap: 2rem;
+            }
+        }
+        
+        .desktop-nav a {
+            font-family: var(--font-sans);
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--color-ink-80);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .desktop-nav a:hover,
+        .desktop-nav a.active {
+            color: var(--color-accent);
+        }
+        
+        .mobile-nav-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 101;
+        }
+        
+        .mobile-nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background-color: var(--color-ink);
+            margin: 3px 0;
+            transition: all 0.3s ease-out;
+        }
+        
+        @media (min-width: 768px) {
+            .mobile-nav-toggle {
+                display: none;
+            }
+        }
+        
+        /* Hide drawer and overlay initially */
+        .mobile-drawer,
+        .mobile-overlay {
+            display: none;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    
+    <!-- Mobile Drawer Navigation -->
+    <nav class="mobile-drawer" id="mobileDrawer">
+        <div class="mobile-drawer-nav">
+            <a href="#politica">Politica</a>
+            <a href="#prosa">Prosa</a>
+            <a href="#poesia">Poesia</a>
+            <a href="#archivio">Archivio</a>
+            <a href="#info">Info</a>
+        </div>
+    </nav>
+
+    <!-- Navigation Container -->
+    <header class="nav-container">
+        <div class="masthead">
+            <a href="#" class="masthead-wordmark">Soglia</a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <a href="#politica">Politica</a>
+                <a href="#prosa">Prosa</a>
+                <a href="#poesia">Poesia</a>
+                <a href="#archivio">Archivio</a>
+                <a href="#info">Info</a>
+            </nav>
+            
+            <!-- Mobile Navigation Toggle -->
+            <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="hero-category">Politica</span>
+                    <h1 class="hero-title">Il sogno europeo e la realtà del nostro tempo</h1>
+                    <p class="hero-standfirst">
+                        Una riflessione profonda sullo stato dell'Unione e sulle sfide che 
+                        attendono il nostro continente in un'epoca di transizione e incertezza.
+                    </p>
+                    <div class="hero-meta">
+                        <span>di Alessandro Baricco</span>
+                        <span>15 Ottobre 2024</span>
+                        <span>12 min</span>
+                    </div>
+                    <a href="#" class="link-underline">Leggi l'articolo</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Politica Section -->
+        <section class="section" id="politica">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Politica</h2>
+                </div>
+                
+                <div class="article-grid">
+                    <article class="article-card article-featured">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=450&fit=crop" alt="Industrial landscape" class="article-card-image">
+                        <span class="article-card-category">Analisi</span>
+                        <h3 class="article-card-title">La fine dell'illusione tecnocratica</h3>
+                        <span class="article-card-author">Nadia Urbinati</span>
+                        <p class="article-card-excerpt">
+                            La democrazia non può essere gestita come un'azienda. 
+                            L'errore fondamentale dell'approccio tecnocratico alla politica.
+                        </p>
+                        <div class="article-card-meta">
+                            <span>12 Ott 2024</span>
+                            <span>8 min</span>
+                        </div>
+                        <a href="#" class="article-card-read-more">Leggi →</a>
+                    </article>
+
+                    <article class="article-card">
+                        <img src="https://images.unsplash.com/photo-1541872705-1f73c6400ec9?w=600&h=400&fit=crop" alt="Protest scene" class="article-card-image">
+                        <span class="article-card-category">Commento</span>
+                        <h3 class="article-card-title">Il linguaggio perduto della sinistra</h3>
+                        <span class="article-card-author">Marco Revelli</span>
+                        <p class="article-card-excerpt">
+                            Come la sinistra ha smarrito la capacità di parlare 
+                            al cuore delle persone e non solo alla loro ragione.
+                        </p>
+                        <div class="article-card-meta">
+                            <span>10 Ott 2024</span>
+                            <span>6 min</span>
+                        </div>
+                        <a href="#" class="article-card-read-more">Leggi →</a>
+                    </article>
+
+                    <article class="article-card">
+                        <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600&h=400&fit=crop" alt="Migration" class="article-card-image">
+                        <span class="article-card-category">Reportage</span>
+                        <h3 class="article-card-title">Confini e umanità</h3>
+                        <span class="article-card-author">Roberto Saviano</span>
+                        <p class="article-card-excerpt">
+                            Cronache dal Mediterraneo: storie di migrazione, 
+                            speranza e resistenza umana.
+                        </p>
+                        <div class="article-card-meta">
+                            <span>8 Ott 2024</span>
+                            <span>10 min</span>
+                        </div>
+                        <a href="#" class="article-card-read-more">Leggi →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prosa Section -->
+        <section class="section" id="prosa">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Prosa</h2>
+                </div>
+                
+                <div class="article-grid">
+                    <article class="article-card article-featured">
+                        <span class="article-card-category">Racconto</span>
+                        <h3 class="article-card-title">L'attesa</h3>
+                        <span class="article-card-author">Elena Ferrante</span>
+                        <p class="article-card-excerpt">
+                            Un racconto inedito che esplora i temi dell'attesa, 
+                            della memoria e della trasformazione interiore.
+                        </p>
+                        <div class="article-card-meta">
+                            <span>5 Ott 2024</span>
+                            <span>15 min</span>
+                        </div>
+                        <a href="#" class="article-card-read-more">Leggi →</a>
+                    </article>
+
+                    <article class="article-card">
+                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&h=400&fit=crop" alt="Books" class="article-card-image">
+                        <span class="article-card-category">Saggio</span>
+                        <h3 class="article-card-title">La letteratura come resistenza</h3>
+                        <span class="article-card-author">Antonio Scurati</span>
+                        <p class="article-card-excerpt">
+                            In un tempo di appiattimento culturale, la letteratura 
+                            rimane l'ultimo baluardo della complessità umana.
+                        </p>
+                        <div class="article-card-meta">
+                            <span>3 Ott 2024</span>
+                            <span>12 min</span>
+                        </div>
+                        <a href="#" class="article-card-read-more">Leggi →</a>
+                    </article>
+
+                    <article class="article-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop" alt="Writer" class="article-card-image">
+                        <span class="article-card-category">Intervista</span>
+                        <h3 class="article-card-title">Conversazione con Javier Marías</h3>
+                        <span class="article-card-author">Fernanda Pivano</span>
+                        <p class="article-card-excerpt">
+                            L'ultimo grande romanziere europeo riflette sul 
+                            destino della narrativa nel XXI secolo.
+                        </p>
+                        <div class="article-card-meta">
+                            <span>1 Ott 2024</span>
+                            <span>9 min</span>
+                        </div>
+                        <a href="#" class="article-card-read-more">Leggi →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pull Quote -->
+        <section class="section">
+            <div class="container">
+                <blockquote class="pull-quote">
+                    «La poesia non è un lusso. È una necessità vitale, 
+                    come il pane e l'acqua.»
+                    <cite class="pull-quote-attribution">— Wisława Szymborska</cite>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- Poesia Section -->
+        <section class="section poetry-section" id="poesia">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Poesia</h2>
+                </div>
+                
+                <div class="poetry-container">
+                    <div class="poetry-block">
+                        <div class="poetry-header">
+                            <h3 class="poetry-title">Mattina a Milano</h3>
+                            <span class="poetry-author">Giorgio Caproni</span>
+                        </div>
+                        <div class="poetry">
+                            <p>Milano è una città di nebbia e di ferro,</p>
+                            <p>dove il tempo si ferma tra due binari.</p>
+                            <p>I tram passano vuoti come pensieri</p>
+                            <p>che non trovano più la loro stazione.</p>
+                            <p>&nbsp;</p>
+                            <p>E io, straniero tra questa gente</p>
+                            <p>che non sa di essere già partita,</p>
+                            <p>cerco nel fumo delle fabbriche</p>
+                            <p>la mia ombra smarrita.</p>
+                        </div>
+                    </div>
+
+                    <div class="poetry-block">
+                        <div class="poetry-header">
+                            <h3 class="poetry-title">Il silenzio</h3>
+                            <span class="poetry-author">Patrizia Cavalli</span>
+                        </div>
+                        <div class="poetry">
+                            <p>Il silenzio è un muro</p>
+                            <p>che separa e unisce.</p>
+                            <p>&nbsp;</p>
+                            <p>Dietro di esso</p>
+                            <p>tutto è possibile:</p>
+                            <p>la voce che tace,</p>
+                            <p>il grido che non esce,</p>
+                            <p>l'amore che aspetta.</p>
+                        </div>
+                    </div>
+
+                    <div class="poetry-block">
+                        <div class="poetry-header">
+                            <h3 class="poetry-title">Elegia del viandante</h3>
+                            <span class="poetry-author">Mario Luzi</span>
+                        </div>
+                        <div class="poetry">
+                            <p>Camminavo tra le ombre lunghe del vespro,</p>
+                            <p>e ogni passo era un addio</p>
+                            <p>a ciò che era stato</p>
+                            <p>e non sarebbe più tornato.</p>
+                            <p>&nbsp;</p>
+                            <p>La luce si spegneva</p>
+                            <p>come una candela</p>
+                            <p>nel vento della sera.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-wordmark">Soglia</div>
+                    <p class="footer-tagline">Rivista letteraria e politica indipendente</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Archivio</a>
+                    <a href="#">Collabora</a>
+                    <a href="#">Abbonamenti</a>
+                    <a href="#">Contatti</a>
+                    <a href="#">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js" defer></script>
+</body>
+</html>
