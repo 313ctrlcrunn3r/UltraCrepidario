@@ -10,6 +10,33 @@
 <link rel="stylesheet" href="css/soglia.css">
 <title>Soglia — politica, prosa, poesia</title>
 <meta name="description" content="Soglia è una rivista indipendente di politica, prosa e poesia.">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+  <style>
+    :root {
+      --font-body: 'Newsreader', Georgia, serif;
+      --color-bg: #E6DED4;
+    }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+    }
+  </style>
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var f = q.get("font");
+    var b = q.get("bg");
+    if (f && /^(Newsreader|EB Garamond|Libre Baskerville)$/.test(f)) {
+      document.documentElement.style.setProperty("--font-body", "'" + f + "', Georgia, serif");
+    }
+    if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
+      document.documentElement.style.setProperty("--color-bg", b);
+    }
+  })();
+  </script>
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -57,8 +84,8 @@
     <!-- APERTURA — Hugo: partial "apertura" (front matter: titolo, sommario, autore, immagine, didascalia) -->
     <article class="spread">
       <figure class="foto">
-        <img src="img/cadore-scuola.jpg" width="1200" height="1400" fetchpriority="high"
-             alt="Una scuola elementare di montagna nella nebbia del mattino, con le persiane chiuse e un solo lampione acceso.">
+        <img src="../assets/img/mare-inverno.jpg" width="1200" height="1400" fetchpriority="high"
+             alt="Mare invernale agitato, con gabbiani; la costa sparisce nella nebbia.">
         <figcaption>La scuola di una frazione del Cadore, ottobre 2026. Foto di Marta Sebastiani</figcaption>
       </figure>
       <div class="spread__testo">
@@ -76,8 +103,8 @@
 
         <article class="t-a">
           <figure class="foto">
-            <img src="img/casa-padri.jpg" width="800" height="1000" loading="lazy" decoding="async"
-                 alt="Il portone socchiuso di una casa di campagna, con un mazzo di chiavi appeso allo stipite.">
+            <img src="../assets/img/periferia.jpg" width="800" height="1000" loading="lazy" decoding="async"
+                 alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale.">
           </figure>
           <p class="kicker mt-3 mb-0">Prosa · Racconto</p>
           <h3><a href="#">La casa dei padri, venduta a metà</a></h3>
@@ -94,8 +121,8 @@
 
         <article class="t-d">
           <figure class="foto">
-            <img src="img/marghera-turno.jpg" width="1200" height="800" loading="lazy" decoding="async"
-                 alt="Un operaio di spalle al cancello di uno stabilimento, all'alba, tra i vapori della laguna.">
+            <img src="../assets/img/mani-macchine.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="Un sarto al lavoro alla macchina da cucire dentro una bottega, visto dalla vetrina.">
           </figure>
           <p class="kicker mt-3 mb-0">Politica · Reportage</p>
           <h3><a href="#">Porto Marghera, ultimo turno</a></h3>

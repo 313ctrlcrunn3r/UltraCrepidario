@@ -87,6 +87,77 @@
     margin-top: 2rem;
     color: #666;
   }
+  #selettore {
+    max-width: 1100px;
+    margin: 4rem auto 0;
+  }
+  #selettore .card {
+    background: #fff;
+    border: 2px solid #222;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem 1.5rem;
+  }
+  #selettore label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #666;
+  }
+  #selettore select,
+  #selettore input[type="text"] {
+    display: block;
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.5rem 0.6rem;
+    font: 400 1rem system-ui, sans-serif;
+    color: #222;
+    background: #fff;
+    border: 2px solid #222;
+    border-radius: 6px;
+  }
+  .swatch-riga {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #444;
+  }
+  .swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .swatch i {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    display: inline-block;
+  }
+  #hex-errore {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #b00020;
+    font-size: 0.85rem;
+    min-height: 1em;
+  }
+  #anteprima {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    aspect-ratio: 16 / 10;
+    margin-top: 1rem;
+    background: #fff;
+    border: 2px solid #222;
+    border-radius: 8px;
+  }
 </style>
 </head>
 <body>
@@ -112,6 +183,43 @@
     </ul>
   </section>
 </main>
+
+<section id="selettore" aria-labelledby="titolo-selettore">
+  <h2 class="sezione-titolo" id="titolo-selettore">Selettore</h2>
+  <div class="card">
+    <div>
+      <label for="sel-versione">Versione</label>
+      <select id="sel-versione"></select>
+    </div>
+    <div>
+      <label for="sel-font">Font</label>
+      <select id="sel-font">
+        <option value="Newsreader">Newsreader</option>
+        <option value="EB Garamond">EB Garamond</option>
+        <option value="Libre Baskerville">Libre Baskerville</option>
+      </select>
+    </div>
+    <div>
+      <label for="sel-bg">Sfondo</label>
+      <select id="sel-bg">
+        <option value="#f8f5f0" style="background:#f8f5f0">Carta calda (#f8f5f0)</option>
+        <option value="#f3f0e9" style="background:#f3f0e9">Carta paglierina (#f3f0e9)</option>
+        <option value="#E6DED4" style="background:#E6DED4">Crema sorgente (#E6DED4)</option>
+      </select>
+    </div>
+    <div>
+      <label for="inp-hex">Colore personalizzato</label>
+      <input type="text" id="inp-hex" placeholder="#E6DED4" autocomplete="off" spellcheck="false">
+    </div>
+    <p class="swatch-riga" aria-hidden="true">
+      <span class="swatch"><i style="background:#f8f5f0"></i>Carta calda</span>
+      <span class="swatch"><i style="background:#f3f0e9"></i>Carta paglierina</span>
+      <span class="swatch"><i style="background:#E6DED4"></i>Crema sorgente</span>
+    </p>
+    <p id="hex-errore" role="status"></p>
+  </div>
+  <iframe id="anteprima" title="Anteprima della versione selezionata"></iframe>
+</section>
 
 <script>
   // Cartelle da non mostrare (le cartelle che iniziano con "." sono già escluse)
@@ -179,6 +287,91 @@
     .catch(function (e) {
       mostraErrore("Impossibile leggere le cartelle (" + e.message + "). Controlla OWNER e REPO nello script.");
     });
+</script>
+
+<script>
+  (function () {
+    var VERSIONI = ["agente", "chatgpt", "claude", "mistral", "soglia", "zai"];
+    var FONT = ["Newsreader", "EB Garamond", "Libre Baskerville"];
+    var PRESET = ["#f8f5f0", "#f3f0e9", "#E6DED4"];
+    var HEX_RE = /^#[0-9a-fA-F]{6}$/;
+    var CHIAVE = "selettore-ultracrepidario";
+
+    var selVersione = document.getElementById("sel-versione");
+    var selFont = document.getElementById("sel-font");
+    var selBg = document.getElementById("sel-bg");
+    var inpHex = document.getElementById("inp-hex");
+    var errore = document.getElementById("hex-errore");
+    var frame = document.getElementById("anteprima");
+
+    VERSIONI.forEach(function (v) {
+      var o = document.createElement("option");
+      o.value = v;
+      o.textContent = v.charAt(0).toUpperCase() + v.slice(1);
+      selVersione.appendChild(o);
+    });
+
+    var stato = { versione: "agente", font: "Newsreader", bg: "#E6DED4" };
+
+    try {
+      var salvato = JSON.parse(localStorage.getItem(CHIAVE) || "{}");
+      if (VERSIONI.indexOf(salvato.versione) !== -1) stato.versione = salvato.versione;
+      if (FONT.indexOf(salvato.font) !== -1) stato.font = salvato.font;
+      if (typeof salvato.bg === "string" && HEX_RE.test(salvato.bg)) stato.bg = salvato.bg;
+    } catch (e) {}
+
+    selVersione.value = stato.versione;
+    selFont.value = stato.font;
+    if (PRESET.indexOf(stato.bg) !== -1) {
+      selBg.value = stato.bg;
+    } else {
+      selBg.value = "";
+    }
+    inpHex.value = stato.bg;
+
+    function applica() {
+      frame.src = stato.versione + "/?font=" + encodeURIComponent(stato.font) +
+                  "&bg=" + encodeURIComponent(stato.bg);
+      try {
+        localStorage.setItem(CHIAVE, JSON.stringify(stato));
+      } catch (e) {}
+    }
+
+    selVersione.addEventListener("change", function () {
+      stato.versione = selVersione.value;
+      applica();
+    });
+
+    selFont.addEventListener("change", function () {
+      stato.font = selFont.value;
+      applica();
+    });
+
+    selBg.addEventListener("change", function () {
+      stato.bg = selBg.value;
+      inpHex.value = selBg.value;
+      errore.textContent = "";
+      applica();
+    });
+
+    inpHex.addEventListener("input", function () {
+      var v = inpHex.value.trim();
+      if (v === "") {
+        errore.textContent = "Inserisci un colore nel formato #RRGGBB.";
+        return;
+      }
+      if (!HEX_RE.test(v)) {
+        errore.textContent = "Colore non valido: usa il formato #RRGGBB (es. #E6DED4).";
+        return;
+      }
+      errore.textContent = "";
+      stato.bg = v;
+      selBg.value = PRESET.indexOf(v) !== -1 ? v : "";
+      applica();
+    });
+
+    applica();
+  })();
 </script>
 </body>
 </html>

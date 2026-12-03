@@ -348,6 +348,32 @@
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap">
+  <style>
+    :root {
+      --font-body: 'Newsreader', Georgia, serif;
+      --color-bg: #E6DED4;
+    }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+    }
+  </style>
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var f = q.get("font");
+    var b = q.get("bg");
+    if (f && /^(Newsreader|EB Garamond|Libre Baskerville)$/.test(f)) {
+      document.documentElement.style.setProperty("--font-body", "'" + f + "', Georgia, serif");
+    }
+    if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
+      document.documentElement.style.setProperty("--color-bg", b);
+    }
+  })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#contenuto">Salta al contenuto</a>
@@ -386,7 +412,7 @@
       <article class="hero" id="politica">
         <a href="articolo.html" aria-label="Leggi l'articolo Il tempo comune">
           <div class="hero-image">
-            <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85" alt="Veduta urbana al crepuscolo, con finestre illuminate e cielo invernale">
+            <img src="../assets/img/finestre-notte.jpg" alt="Facciata scura di un edificio di notte, con poche finestre accese.">
           </div>
         </a>
         <div class="hero-caption">
@@ -409,7 +435,7 @@
           <article class="story story-large">
             <a href="articolo.html" aria-label="Leggi La città che resta">
               <div class="story-image">
-                <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=85" alt="Architetture urbane osservate dal basso, tra facciate e cielo">
+                <img src="../assets/img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale.">
               </div>
             </a>
             <span class="category">Prosa · Taccuino</span>
@@ -421,7 +447,7 @@
           <article class="story story-small" id="prosa">
             <a href="articolo.html" aria-label="Leggi L'arte di non concludere">
               <div class="story-image">
-                <img src="https://images.unsplash.com/photo-1474932430478-367dbb6832c1?auto=format&fit=crop&w=900&q=85" alt="Scrivania con fogli e libro aperto in una stanza dalla luce naturale">
+                <img src="../assets/img/mare-inverno.jpg" alt="Mare invernale agitato, con gabbiani; la costa sparisce nella nebbia.">
               </div>
             </a>
             <span class="category">Prosa · Note</span>
