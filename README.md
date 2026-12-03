@@ -1,31 +1,31 @@
 # UltraCrepidario
 
-Static hub of alternative front-end mockups for two Italian editorial projects — **Soglia** (rivista di politica, prosa e poesia) and **La Zona Rivista** — deployed via GitHub Pages. Each subfolder is an independent, self-contained version produced with a different tool.
+Hub statico di mockup front-end alternativi per due progetti editoriali italiani — **Soglia** (rivista di politica, prosa e poesia) e **La Zona Rivista** — pubblicato via GitHub Pages. Ogni sottocartella è una versione indipendente e autonoma, prodotta con uno strumento diverso.
 
-## Versions
+## Versioni
 
-| Folder | Project | Notes |
+| Cartella | Progetto | Note |
 |---|---|---|
-| `agente/` | La Zona Rivista | Self-contained static prototype, no JavaScript |
-| `chatgpt/` | Soglia | Single-file pages, inline CSS |
-| `claude/` | Soglia | Bootstrap 5.3.3 + Newsreader, CSS/JS extracted |
-| `mistral/` | Soglia | Full design system: README, `docs/`, design tokens |
-| `soglia/` | Soglia | Bootstrap + Newsreader variant |
-| `zai/` | Soglia | Bootstrap + Newsreader variant with own images |
+| `agente/` | La Zona Rivista | Prototipo statico autonomo, senza JavaScript |
+| `chatgpt/` | Soglia | Pagine a file singolo, CSS inline |
+| `claude/` | Soglia | Bootstrap 5.3.3 + Newsreader, CSS/JS estratti |
+| `mistral/` | Soglia | Design system completo: README, `docs/`, token di design |
+| `soglia/` | Soglia | Variante Bootstrap + Newsreader |
+| `zai/` | Soglia | Variante Bootstrap + Newsreader con immagini proprie |
 
-## Tools
+## Strumenti
 
-| Folder | Notes |
+| Cartella | Note |
 |---|---|
-| `colori/` | 24 beige & ivory Pantone papers, light to dark, plus swatch gallery |
-| `riferimento_colori/` | Earlier color reference pages |
+| `colori/` | 24 carte Pantone beige e avorio, dalla più chiara alla più scura, più la galleria di confronto |
+| `riferimento_colori/` | Pagine di riferimento colore precedenti |
 
-Archived copies of older iterations live in `zona_old_test1/` (copy of `mistral/`) and `zona_old_test2/` (copy of `zai/`); they are excluded from the launcher.
+Le copie archiviate delle iterazioni precedenti stanno in `zona_old_test1/` (copia di `mistral/`) e `zona_old_test2/` (copia di `zai/`); sono escluse dal launcher.
 
-## How it works
+## Come funziona
 
-`index.html` at the root lists every subfolder as a "versione del sito" and links to it, with a separate section for the tools. Owner and repo are set in the script; GitHub Pages deploys the whole repository via `.github/workflows/static.yml`.
+La `index.html` alla radice elenca ogni sottocartella come "versione del sito" e vi collega, con una sezione separata per gli strumenti. Owner e repo vengono rilevati automaticamente da `location.hostname`/`pathname` sui domini `*.github.io`, con valori fissi nello script come fallback esplicito (es. dominio personalizzato); GitHub Pages pubblica l'intero repository via `.github/workflows/static.yml`.
 
-## License
+## Licenza
 
-PolyForm Strict License 1.0.0 — use is permitted, but redistribution and derivative works are not. See `LICENSE`.
+PolyForm Strict License 1.0.0 — l'uso è permesso, ma la ridistribuzione e le opere derivate no. Vedi `LICENSE`.

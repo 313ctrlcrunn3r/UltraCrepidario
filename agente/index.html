@@ -370,6 +370,7 @@ figcaption { font: 400 13px/1.4 var(--font-ui); color: var(--muted); }
   <style>
     :root {
       --font-body: 'Newsreader', Georgia, serif;
+      --font-display: 'Newsreader', Georgia, serif;
       --color-bg: #E6DED4;
     }
     body {
@@ -384,6 +385,7 @@ figcaption { font: 400 13px/1.4 var(--font-ui); color: var(--muted); }
     var b = q.get("bg");
     if (f && /^(Newsreader|EB Garamond|Libre Baskerville)$/.test(f)) {
       document.documentElement.style.setProperty("--font-body", "'" + f + "', Georgia, serif");
+      document.documentElement.style.setProperty("--font-display", "'" + f + "', Georgia, serif");
     }
     if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
       document.documentElement.style.setProperty("--color-bg", b);
@@ -422,7 +424,7 @@ figcaption { font: 400 13px/1.4 var(--font-ui); color: var(--muted); }
     <div class="wrap">
 
       <article class="feature">
-        <a href="articolo.html"><img class="thumb" src="../assets/img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale." width="1280" height="720" alt="Illustrazione di prova"></a>
+        <a href="articolo.html"><img class="thumb" src="../assets/img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale." width="1280" height="720"></a>
         <div class="kicker">Ricerca</div>
         <h2><a href="articolo.html">Camminare senza mappa: cosa insegna la Zona a chi studia</a></h2>
         <p class="deck">Un percorso tra cinema, geografia e lavoro sul campo per capire perché certi luoghi si lasciano attraversare solo lentamente.</p>
@@ -472,7 +474,7 @@ figcaption { font: 400 13px/1.4 var(--font-ui); color: var(--muted); }
       <div class="grid">
 
         <article class="teaser">
-          <a href="articolo.html"><img class="thumb" src="../assets/img/finestre-notte.jpg" alt="Facciata scura di un edificio di notte, con poche finestre accese." width="960" height="540" loading="lazy" alt="Illustrazione di prova"></a>
+          <a href="articolo.html"><img class="thumb" src="../assets/img/finestre-notte.jpg" alt="Facciata scura di un edificio di notte, con poche finestre accese." width="960" height="540" loading="lazy"></a>
           <div class="kicker">Attualità</div>
           <h3><a href="articolo.html">Le biblioteche di quartiere tornano al centro</a></h3>
           <p>Orari estesi, sale studio e prestito di strumenti: cosa cambia dove le biblioteche riaprono la sera.</p>
@@ -480,7 +482,7 @@ figcaption { font: 400 13px/1.4 var(--font-ui); color: var(--muted); }
         </article>
 
         <article class="teaser">
-          <a href="articolo.html"><img class="thumb" src="../assets/img/mare-inverno.jpg" alt="Mare invernale agitato, con gabbiani; la costa sparisce nella nebbia." width="960" height="540" loading="lazy" alt="Illustrazione di prova"></a>
+          <a href="articolo.html"><img class="thumb" src="../assets/img/mare-inverno.jpg" alt="Mare invernale agitato, con gabbiani; la costa sparisce nella nebbia." width="960" height="540" loading="lazy"></a>
           <div class="kicker">Interviste</div>
           <h3><a href="articolo.html">Una geografa racconta dieci anni di cammini</a></h3>
           <p>Dalle valli appenniniche ai margini delle città: un metodo che parte dai piedi.</p>
@@ -488,7 +490,7 @@ figcaption { font: 400 13px/1.4 var(--font-ui); color: var(--muted); }
         </article>
 
         <article class="teaser">
-          <a href="articolo.html"><img class="thumb" src="../assets/img/mani-macchine.jpg" alt="Un sarto al lavoro alla macchina da cucire dentro una bottega, visto dalla vetrina." width="960" height="540" loading="lazy" alt="Illustrazione di prova"></a>
+          <a href="articolo.html"><img class="thumb" src="../assets/img/mani-macchine.jpg" alt="Un sarto al lavoro alla macchina da cucire dentro una bottega, visto dalla vetrina." width="960" height="540" loading="lazy"></a>
           <div class="kicker">Cultura</div>
           <h3><a href="articolo.html">Perché rileggiamo i romanzi sui luoghi proibiti</a></h3>
           <p>Recinti, confini e zone di esclusione nella narrativa del secondo Novecento.</p>
@@ -496,7 +498,7 @@ figcaption { font: 400 13px/1.4 var(--font-ui); color: var(--muted); }
         </article>
 
         <article class="teaser">
-          <a href="articolo.html"><img class="thumb" src="../assets/img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale." width="960" height="540" loading="lazy" alt="Illustrazione di prova"></a>
+          <a href="articolo.html"><img class="thumb" src="../assets/img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale." width="960" height="540" loading="lazy"></a>
           <div class="kicker">Ricerca</div>
           <h3><a href="articolo.html">Note di campo: come si tiene un diario di ricerca</a></h3>
           <p>Tre abitudini semplici per non perdere ciò che si osserva nei primi giorni.</p>
@@ -504,7 +506,7 @@ figcaption { font: 400 13px/1.4 var(--font-ui); color: var(--muted); }
         </article>
 
         <article class="teaser">
-          <a href="articolo.html"><img class="thumb" src="../assets/img/mani-macchine.jpg" alt="Un sarto al lavoro alla macchina da cucire dentro una bottega, visto dalla vetrina." width="960" height="540" loading="lazy" alt="Illustrazione di prova"></a>
+          <a href="articolo.html"><img class="thumb" src="../assets/img/mani-macchine.jpg" alt="Un sarto al lavoro alla macchina da cucire dentro una bottega, visto dalla vetrina." width="960" height="540" loading="lazy"></a>
           <div class="kicker">Attualità</div>
           <h3><a href="articolo.html">Il lavoro culturale e la fine dei contratti brevi</a></h3>
           <p>Che cosa resta di un progetto quando i fondi finiscono prima dei risultati.</p>
@@ -512,7 +514,7 @@ figcaption { font: 400 13px/1.4 var(--font-ui); color: var(--muted); }
         </article>
 
         <article class="teaser">
-          <a href="articolo.html"><img class="thumb" src="../assets/img/mare-inverno.jpg" alt="Mare invernale agitato, con gabbiani; la costa sparisce nella nebbia." width="960" height="540" loading="lazy" alt="Illustrazione di prova"></a>
+          <a href="articolo.html"><img class="thumb" src="../assets/img/mare-inverno.jpg" alt="Mare invernale agitato, con gabbiani; la costa sparisce nella nebbia." width="960" height="540" loading="lazy"></a>
           <div class="kicker">Cultura</div>
           <h3><a href="articolo.html">Leggere ad alta voce in un tempo di schermi</a></h3>
           <p>Un piccolo esperimento con un gruppo di lettura che si riunisce ogni martedì.</p>
