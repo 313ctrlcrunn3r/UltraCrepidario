@@ -217,9 +217,28 @@
   // Cartelle che sono strumenti di lavoro, non versioni del sito
   var STRUMENTI = ["colori", "riferimento_colori"];
 
-  // Valori fissi del repository. Per riusare la pagina altrove, cambiare qui.
+  // Valori fissi del repository: usati solo se il rilevamento automatico non
+  // riesce (es. dominio personalizzato). Per riusare la pagina altrove, cambiare qui.
   var OWNER = "313ctrlcrunn3r";
   var REPO = "UltraCrepidario";
+
+  function rilevaRepo() {
+    var host = location.hostname;
+    if (host.indexOf(".github.io") === -1) {
+      return; // dominio personalizzato o server locale: valgono i valori fissi
+    }
+    var rilevato = host.split(".")[0];
+    if (rilevato && rilevato !== "www") {
+      OWNER = rilevato;
+    }
+    var parti = location.pathname.split("/").filter(Boolean);
+    var primo = parti[0];
+    if (primo && primo.indexOf(".") === -1) {
+      REPO = primo;           // repo di progetto: utente.github.io/nome-repo/
+    } else {
+      REPO = host;            // repo utente: utente.github.io
+    }
+  }
 
   function mostraErrore(testo) {
     document.getElementById("stato").textContent = testo;
@@ -231,6 +250,8 @@
     a.textContent = c.name;
     contenitore.appendChild(a);
   }
+
+  rilevaRepo();
 
   var url = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
 
@@ -274,7 +295,7 @@
       document.getElementById("stato").textContent = "";
     })
     .catch(function (e) {
-      mostraErrore("Impossibile leggere le cartelle (" + e.message + "). Controlla OWNER e REPO nello script.");
+      mostraErrore("Impossibile leggere le cartelle (" + e.message + ").");
     });
 </script>
 
