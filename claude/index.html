@@ -30,10 +30,19 @@
     var f = q.get("font");
     var b = q.get("bg");
     if (f && /^(Newsreader|EB Garamond|Libre Baskerville)$/.test(f)) {
-      document.documentElement.style.setProperty("--font-body", "'" + f + "', Georgia, serif");
+      var s = document.createElement("style");
+      s.textContent = ":root{--font-body:'" + f + "',Georgia,serif;" +
+        "--font-serif:'" + f + "',Georgia,serif;" +
+        "--serif:'" + f + "',Georgia,serif;" +
+        "--font-display:'" + f + "',Georgia,serif;}";
+      document.head.appendChild(s);
     }
     if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
-      document.documentElement.style.setProperty("--color-bg", b);
+      var p = document.createElement("style");
+      p.textContent = ":root{--color-bg:" + b + ";" +
+        "--paper:" + b + ";--color-paper:" + b + ";--page:" + b + ";" +
+        "--cream:" + b + ";--reading:" + b + ";}";
+      document.head.appendChild(p);
     }
   })();
   </script>
