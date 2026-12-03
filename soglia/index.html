@@ -16,6 +16,33 @@
   
   <!-- Custom Editorial Stylesheet -->
   <link rel="stylesheet" href="css/soglia.css">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+  <style>
+    :root {
+      --font-body: 'Newsreader', Georgia, serif;
+      --color-bg: #E6DED4;
+    }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+    }
+  </style>
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var f = q.get("font");
+    var b = q.get("bg");
+    if (f && /^(Newsreader|EB Garamond|Libre Baskerville)$/.test(f)) {
+      document.documentElement.style.setProperty("--font-body", "'" + f + "', Georgia, serif");
+    }
+    if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
+      document.documentElement.style.setProperty("--color-bg", b);
+    }
+  })();
+  </script>
 </head>
 <body>
 
@@ -85,7 +112,7 @@
         <div class="row gx-lg-5 align-items-center">
           <div class="col-lg-7 mb-4 mb-lg-0">
             <div class="hero-image-wrapper">
-              <img src="https://images.unsplash.com/photo-1518173946687-a4c8a383392e?auto=format&fit=crop&w=1400&q=80" alt="Paesaggio industriale nebbioso lungo la pianura padana al tramonto" width="1400" height="900" loading="eager">
+              <img src="../assets/img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale." width="1400" height="900" loading="eager">
             </div>
             <p class="caption-text">Pianura Padana, marzo 2026. Fotografia di Marco Bellocchio.</p>
           </div>

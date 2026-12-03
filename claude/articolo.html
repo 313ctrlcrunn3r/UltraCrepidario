@@ -10,6 +10,33 @@
 <link rel="stylesheet" href="css/soglia.css">
 <title>Il paese che si svuota piano — Soglia</title>
 <meta name="description" content="Nelle valli del Cadore le scuole chiudono una alla volta, senza proclami. Viaggio tra i municipi che amministrano l'assenza.">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+  <style>
+    :root {
+      --font-body: 'Newsreader', Georgia, serif;
+      --color-bg: #E6DED4;
+    }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+    }
+  </style>
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var f = q.get("font");
+    var b = q.get("bg");
+    if (f && /^(Newsreader|EB Garamond|Libre Baskerville)$/.test(f)) {
+      document.documentElement.style.setProperty("--font-body", "'" + f + "', Georgia, serif");
+    }
+    if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
+      document.documentElement.style.setProperty("--color-bg", b);
+    }
+  })();
+  </script>
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -63,8 +90,8 @@
       </header>
 
       <figure class="foto">
-        <img src="img/cadore-scuola.jpg" width="1600" height="900" fetchpriority="high"
-             alt="Una scuola elementare di montagna nella nebbia del mattino, con le persiane chiuse e un solo lampione acceso.">
+        <img src="../assets/img/periferia.jpg" width="1600" height="900" fetchpriority="high"
+             alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale.">
         <figcaption>La scuola di una frazione del Cadore, ottobre 2026. Foto di Marta Sebastiani</figcaption>
       </figure>
 

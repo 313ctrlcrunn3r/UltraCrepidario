@@ -172,6 +172,33 @@
     
     <!-- Main CSS -->
     <link rel="stylesheet" href="css/main.css">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+  <style>
+    :root {
+      --font-body: 'Newsreader', Georgia, serif;
+      --color-bg: #E6DED4;
+    }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+    }
+  </style>
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var f = q.get("font");
+    var b = q.get("bg");
+    if (f && /^(Newsreader|EB Garamond|Libre Baskerville)$/.test(f)) {
+      document.documentElement.style.setProperty("--font-body", "'" + f + "', Georgia, serif");
+    }
+    if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
+      document.documentElement.style.setProperty("--color-bg", b);
+    }
+  })();
+  </script>
 </head>
 <body>
     <!-- Mobile Overlay -->
@@ -242,7 +269,7 @@
                 
                 <div class="article-grid">
                     <article class="article-card article-featured">
-                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=450&fit=crop" alt="Industrial landscape" class="article-card-image">
+                        <img src="../assets/img/mani-macchine.jpg" alt="Un sarto al lavoro alla macchina da cucire dentro una bottega, visto dalla vetrina." class="article-card-image">
                         <span class="article-card-category">Analisi</span>
                         <h3 class="article-card-title">La fine dell'illusione tecnocratica</h3>
                         <span class="article-card-author">Nadia Urbinati</span>
@@ -258,7 +285,7 @@
                     </article>
 
                     <article class="article-card">
-                        <img src="https://images.unsplash.com/photo-1541872705-1f73c6400ec9?w=600&h=400&fit=crop" alt="Protest scene" class="article-card-image">
+                        <img src="../assets/img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale." class="article-card-image">
                         <span class="article-card-category">Commento</span>
                         <h3 class="article-card-title">Il linguaggio perduto della sinistra</h3>
                         <span class="article-card-author">Marco Revelli</span>
@@ -274,7 +301,7 @@
                     </article>
 
                     <article class="article-card">
-                        <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600&h=400&fit=crop" alt="Migration" class="article-card-image">
+                        <img src="../assets/img/mare-inverno.jpg" alt="Mare invernale agitato, con gabbiani; la costa sparisce nella nebbia." class="article-card-image">
                         <span class="article-card-category">Reportage</span>
                         <h3 class="article-card-title">Confini e umanità</h3>
                         <span class="article-card-author">Roberto Saviano</span>
@@ -316,7 +343,7 @@
                     </article>
 
                     <article class="article-card">
-                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&h=400&fit=crop" alt="Books" class="article-card-image">
+                        <img src="../assets/img/finestre-notte.jpg" alt="Facciata scura di un edificio di notte, con poche finestre accese." class="article-card-image">
                         <span class="article-card-category">Saggio</span>
                         <h3 class="article-card-title">La letteratura come resistenza</h3>
                         <span class="article-card-author">Antonio Scurati</span>
@@ -332,7 +359,7 @@
                     </article>
 
                     <article class="article-card">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop" alt="Writer" class="article-card-image">
+                        <img src="../assets/img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale." class="article-card-image">
                         <span class="article-card-category">Intervista</span>
                         <h3 class="article-card-title">Conversazione con Javier Marías</h3>
                         <span class="article-card-author">Fernanda Pivano</span>
