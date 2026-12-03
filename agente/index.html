@@ -370,6 +370,7 @@ figcaption { font: 400 13px/1.4 var(--font-ui); color: var(--muted); }
   <style>
     :root {
       --font-body: 'Newsreader', Georgia, serif;
+      --font-display: 'Newsreader', Georgia, serif;
       --color-bg: #E6DED4;
     }
     body {
@@ -384,6 +385,7 @@ figcaption { font: 400 13px/1.4 var(--font-ui); color: var(--muted); }
     var b = q.get("bg");
     if (f && /^(Newsreader|EB Garamond|Libre Baskerville)$/.test(f)) {
       document.documentElement.style.setProperty("--font-body", "'" + f + "', Georgia, serif");
+      document.documentElement.style.setProperty("--font-display", "'" + f + "', Georgia, serif");
     }
     if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
       document.documentElement.style.setProperty("--color-bg", b);
