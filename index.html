@@ -148,6 +148,26 @@
     font-size: 0.85rem;
     min-height: 1em;
   }
+  #bottone-selettore {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+  }
+  #bottone-selettore:hover,
+  #bottone-selettore:focus {
+    color: #222;
+  }
+  #indicatore-selettore {
+    display: inline-block;
+    width: 1em;
+    text-align: center;
+  }
   #anteprima {
     display: block;
     width: 100%;
@@ -185,7 +205,10 @@
 </main>
 
 <section id="selettore" aria-labelledby="titolo-selettore">
-  <h2 class="sezione-titolo" id="titolo-selettore">Selettore</h2>
+  <h2 class="sezione-titolo" id="titolo-selettore">
+    <button id="bottone-selettore" aria-expanded="true" aria-controls="selettore-corpo">Selettore <span id="indicatore-selettore" aria-hidden="true">−</span></button>
+  </h2>
+  <div id="selettore-corpo">
   <div class="card">
     <div>
       <label for="sel-versione">Versione</label>
@@ -219,6 +242,7 @@
     <p id="hex-errore" role="status"></p>
   </div>
   <iframe id="anteprima" title="Anteprima della versione selezionata"></iframe>
+  </div>
 </section>
 
 <script>
@@ -371,6 +395,29 @@
     });
 
     applica();
+
+    var corpo = document.getElementById("selettore-corpo");
+    var bottone = document.getElementById("bottone-selettore");
+    var indicatore = document.getElementById("indicatore-selettore");
+
+    function impostaAperto(aperto) {
+      corpo.hidden = !aperto;
+      bottone.setAttribute("aria-expanded", aperto ? "true" : "false");
+      indicatore.textContent = aperto ? "\u2212" : "+";
+      try {
+        localStorage.setItem(CHIAVE + "-aperto", aperto ? "1" : "0");
+      } catch (e) {}
+    }
+
+    bottone.addEventListener("click", function () {
+      impostaAperto(corpo.hidden);
+    });
+
+    var apertoSalvato = null;
+    try {
+      apertoSalvato = localStorage.getItem(CHIAVE + "-aperto");
+    } catch (e) {}
+    impostaAperto(apertoSalvato !== "0");
   })();
 </script>
 </body>
