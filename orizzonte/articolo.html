@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le rovine del consenso — Orizzonte</title>
+  <meta name="description" content="Un'indagine nei territori dimenticati dalla trasformazione industriale italiana.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/orizzonte.css">
+
+  <style>
+    :root {
+      --font-body: 'Source Serif 4', Georgia, serif;
+      --color-bg: #F7F6F2;
+    }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+    }
+  </style>
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var f = q.get('font');
+    var b = q.get('bg');
+    if (f && /^(Newsreader|EB Garamond|Libre Baskerville|Source Serif 4)$/.test(f)) {
+      var s = document.createElement('style');
+      s.textContent = ':root{--font-body:\'' + f + '\',Georgia,serif;--serif:\'' + f + '\',Georgia,serif;}';
+      document.head.appendChild(s);
+    }
+    if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
+      var p = document.createElement('style');
+      p.textContent = ':root{--color-bg:' + b + ';--paper:' + b + ';}';
+      document.head.appendChild(p);
+    }
+  })();
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Salta al contenuto</a>
+
+  <header class="site-header" role="banner">
+    <div class="wrap">
+      <div class="header-top">
+        <span class="issue-meta">N. 3 — Autunno 2026</span>
+        <div>
+          <p class="wordmark" style="margin:0"><a href="index.html">Orizzonte</a></p>
+          <p class="tagline">Politica · Prosa · Poesia</p>
+        </div>
+        <button class="menu-btn" type="button" data-drawer-open aria-expanded="false" aria-controls="nav-drawer" aria-label="Apri menu">
+          Menu
+        </button>
+      </div>
+
+      <nav aria-label="Navigazione principale">
+        <ul class="desktop-nav">
+          <li><a href="index.html#politica">Politica</a></li>
+          <li><a href="index.html#prosa">Prosa</a></li>
+          <li><a href="index.html#poesia">Poesia</a></li>
+          <li><a href="index.html#archivio">Archivio</a></li>
+          <li><a href="index.html#colofon">Colofon</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="scrim" data-scrim hidden></div>
+  <div class="drawer" id="nav-drawer" data-drawer role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <span class="drawer-label" id="drawer-title">Indice</span>
+      <button type="button" class="drawer-close" data-drawer-close aria-label="Chiudi menu">Chiudi</button>
+    </div>
+    <nav aria-label="Menu mobile">
+      <ul class="drawer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#politica">Politica</a></li>
+        <li><a href="index.html#prosa">Prosa</a></li>
+        <li><a href="index.html#poesia">Poesia</a></li>
+        <li><a href="index.html#archivio">Archivio</a></li>
+        <li><a href="index.html#colofon">Colofon</a></li>
+      </ul>
+    </nav>
+    <div class="drawer-foot">
+      <p>Orizzonte — rivista trimestrale<br>Direzione: Milano / Padova</p>
+    </div>
+  </div>
+
+  <main id="main" role="main">
+    <article class="wrap">
+
+      <header class="article-header">
+        <p class="kicker">Politica · In primo piano</p>
+        <h1 class="article-title">Le rovine del consenso e il vuoto della provincia d'Europa</h1>
+        <p class="article-standfirst">
+          Tra disgregazione dei margini e nuove forme di astensionismo strutturale: un'indagine nei territori dimenticati dalla trasformazione industriale italiana.
+        </p>
+        <div class="article-byline">
+          <span>di <strong>Lorenzo Giusti</strong></span>
+          <span>12 aprile 2026</span>
+          <span>18 min di lettura</span>
+        </div>
+      </header>
+
+      <div class="article-layout">
+        <div class="article-body">
+
+          <p>La provincia non è più soltanto un luogo geografico. È diventata una categoria politica, un modo di abitare il tempo. Nelle zone un tempo segnate dalla fabbrica e dal sindacato, oggi resta un silenzio che non è quiete ma assenza di racconto. Il consenso non si è spostato: si è sgretolato.</p>
+
+          <p>Camminare per le strade di un comune della bassa padana, in un pomeriggio di marzo, significa incontrare vetrine chiuse, cartelli di affitto, un bar ancora aperto dove gli uomini parlano di calcio e di pensioni. La politica ufficiale non passa di lì da anni. Non perché sia stata cacciata, ma perché non sa più cosa dire.</p>
+
+          <blockquote>
+            Il vuoto non è un errore del sistema: è il risultato di una lunga serie di scelte che hanno preferito l'efficienza alla presenza.
+          </blockquote>
+
+          <p>L'astensionismo di queste aree non è un rifiuto ideologico. È una forma di distanza. Chi non vota non lo fa per protesta: lo fa perché il linguaggio della rappresentanza gli è diventato estraneo. I partiti parlano di competitività, di transizione, di resilienza. La provincia parla di lavoro che non c'è più, di figli che partono, di servizi che chiudono.</p>
+
+          <figure class="article-figure">
+            <img src="../assets/img/periferia.jpg"
+                 alt="Veduta di periferia residenziale sotto cielo grigio."
+                 width="1200" height="675" loading="lazy">
+            <figcaption>Periferia padana, primavera 2026. La distanza tra centro e margine non è solo chilometrica.</figcaption>
+          </figure>
+
+          <h2>Il consenso come relitto</h2>
+
+          <p>Negli anni Settanta e Ottanta queste stesse zone erano laboratori di partecipazione. Le sezioni di partito, le cooperative, le case del popolo costruivano un tessuto di appartenenze. Oggi quel tessuto è un relitto. Non perché sia stato distrutto da un nemico esterno, ma perché ha smesso di essere utile a chi lo abitava.</p>
+
+          <p>La trasformazione industriale ha lasciato fabbriche vuote e competenze inutilizzate. La digitalizzazione ha accelerato la concentrazione dei servizi nei centri urbani. La politica ha risposto con misure di assistenza e slogan di attrattività territoriale. Nessuna delle due cose ha ricostruito un senso di appartenenza.</p>
+
+          <p>Resta la domanda: chi parla, oggi, per chi non ha più voce pubblica? Non è una questione di nostalgia. È una questione di democrazia. Una democrazia che non sa più raggiungere i suoi margini è una democrazia che si è già ristretta.</p>
+
+          <h2>Oltre la mappa</h2>
+
+          <p>Le mappe elettorali mostrano macchie di astensionismo crescente. Ma le mappe non raccontano le conversazioni al bar, le preoccupazioni per la scuola che chiude, il senso di inutilità che si accumula quando ogni decisione arriva da altrove. La provincia non chiede di essere salvata. Chiede di essere ascoltata senza essere tradotta in un problema da risolvere.</p>
+
+          <p>Questo testo non offre soluzioni. Offre solo un'osservazione: il vuoto della provincia europea non è un destino. È il prodotto di scelte. E le scelte, a differenza dei destini, si possono cambiare.</p>
+
+          <p class="meta" style="margin-top:3rem;border-top:1px solid var(--rule);padding-top:1rem">
+            Lorenzo Giusti è ricercatore in sociologia politica. Vive tra Padova e la provincia. Questo saggio è tratto da un'indagine ancora in corso.
+          </p>
+        </div>
+
+        <aside class="article-aside" aria-labelledby="related-title">
+          <h2 class="aside-title" id="related-title">Accanto</h2>
+          <ul class="related-list">
+            <li>
+              <p class="kicker">Politica</p>
+              <a href="articolo.html">La fine dell'illusione tecnocratica nel Mediterraneo</a>
+              <p class="meta" style="margin-top:0.35rem">Matteo Cavallari</p>
+            </li>
+            <li>
+              <p class="kicker">Saggio</p>
+              <a href="articolo.html">Sul concetto di soglia nella filosofia italiana del Novecento</a>
+              <p class="meta" style="margin-top:0.35rem">Giulia Mastrantoni</p>
+            </li>
+            <li>
+              <p class="kicker">Lavoro</p>
+              <a href="articolo.html">La solitudine della catena di montaggio digitale</a>
+              <p class="meta" style="margin-top:0.35rem">Andrea Bizzarri</p>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-grid">
+      <div>
+        <div class="footer-wordmark">Orizzonte</div>
+        <p class="footer-text">
+          Rivista indipendente di politica, prosa e poesia. Registrata presso il Tribunale di Padova n. 118/2025.
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-title">Sezioni</div>
+        <ul class="footer-nav">
+          <li><a href="index.html#politica">Politica</a></li>
+          <li><a href="index.html#prosa">Prosa</a></li>
+          <li><a href="index.html#poesia">Poesia</a></li>
+          <li><a href="index.html#archivio">Archivio</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Redazione</div>
+        <p class="footer-text">
+          redazione@orizzonterivista.it<br>
+          © 2026 Orizzonte
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/orizzonte.js"></script>
+  <script>
+    document.querySelector('[data-drawer]').removeAttribute('hidden');
+    document.querySelector('[data-scrim]').removeAttribute('hidden');
+  </script>
+</body>
+</html>

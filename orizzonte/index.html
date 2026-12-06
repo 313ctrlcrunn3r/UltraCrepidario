@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orizzonte — Rivista di politica, prosa e poesia</title>
+  <meta name="description" content="Orizzonte è una rivista indipendente italiana di riflessione politica, critica letteraria e poesia contemporanea.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/orizzonte.css">
+
+  <!-- Shared font/background override for the UltraCrepidario selector -->
+  <style>
+    :root {
+      --font-body: 'Source Serif 4', Georgia, serif;
+      --color-bg: #F7F6F2;
+    }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+    }
+  </style>
+  <script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var f = q.get('font');
+    var b = q.get('bg');
+    if (f && /^(Newsreader|EB Garamond|Libre Baskerville|Source Serif 4)$/.test(f)) {
+      var s = document.createElement('style');
+      s.textContent = ':root{--font-body:\'' + f + '\',Georgia,serif;--serif:\'' + f + '\',Georgia,serif;}';
+      document.head.appendChild(s);
+    }
+    if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
+      var p = document.createElement('style');
+      p.textContent = ':root{--color-bg:' + b + ';--paper:' + b + ';}';
+      document.head.appendChild(p);
+    }
+  })();
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Salta al contenuto</a>
+
+  <header class="site-header" role="banner">
+    <div class="wrap">
+      <div class="header-top">
+        <span class="issue-meta">N. 3 — Autunno 2026</span>
+        <div>
+          <h1 class="wordmark"><a href="index.html">Orizzonte</a></h1>
+          <p class="tagline">Politica · Prosa · Poesia</p>
+        </div>
+        <button class="menu-btn" type="button" data-drawer-open aria-expanded="false" aria-controls="nav-drawer" aria-label="Apri menu">
+          Menu
+        </button>
+      </div>
+
+      <nav aria-label="Navigazione principale">
+        <ul class="desktop-nav">
+          <li><a href="#politica">Politica</a></li>
+          <li><a href="#prosa">Prosa</a></li>
+          <li><a href="#poesia">Poesia</a></li>
+          <li><a href="#archivio">Archivio</a></li>
+          <li><a href="#colofon">Colofon</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="scrim" data-scrim hidden></div>
+  <div class="drawer" id="nav-drawer" data-drawer role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <span class="drawer-label" id="drawer-title">Indice</span>
+      <button type="button" class="drawer-close" data-drawer-close aria-label="Chiudi menu">Chiudi</button>
+    </div>
+    <nav aria-label="Menu mobile">
+      <ul class="drawer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#politica">Politica</a></li>
+        <li><a href="#prosa">Prosa</a></li>
+        <li><a href="#poesia">Poesia</a></li>
+        <li><a href="#archivio">Archivio</a></li>
+        <li><a href="#colofon">Colofon</a></li>
+      </ul>
+    </nav>
+    <div class="drawer-foot">
+      <p>Orizzonte — rivista trimestrale<br>Direzione: Milano / Padova</p>
+    </div>
+  </div>
+
+  <main id="main" role="main">
+
+    <!-- Hero -->
+    <section class="hero wrap" aria-labelledby="hero-heading">
+      <div class="hero-media">
+        <img src="../assets/img/periferia.jpg"
+             alt="Condomini di periferia sotto un cielo coperto, strade in diagonale."
+             width="1400" height="1050" loading="eager">
+        <p class="hero-caption">Pianura Padana, marzo 2026. Fotografia di Marco Bellocchio.</p>
+      </div>
+      <div class="hero-text">
+        <p class="kicker">Politica · In primo piano</p>
+        <h2 id="hero-heading" class="hero-title">
+          <a href="articolo.html">Le rovine del consenso e il vuoto della provincia d'Europa</a>
+        </h2>
+        <p class="standfirst">
+          Tra disgregazione dei margini e nuove forme di astensionismo strutturale: un'indagine nei territori dimenticati dalla trasformazione industriale italiana.
+        </p>
+        <p class="hero-meta">di Lorenzo Giusti · 12 aprile 2026 · 18 min</p>
+      </div>
+    </section>
+
+    <!-- In evidenza -->
+    <section class="section wrap" id="prosa" aria-labelledby="evidenza-title">
+      <div class="section-head">
+        <h2 id="evidenza-title">In evidenza</h2>
+      </div>
+
+      <div class="featured-grid">
+        <article>
+          <p class="kicker">Prosa &amp; Critica</p>
+          <h3 class="card-title">
+            <a href="articolo.html">Nostalgia delle cose non accadute: la prosa di Natalia Ginzburg</a>
+          </h3>
+          <p class="card-excerpt">
+            Rileggere oggi il lessico famigliare significa ritrovare una sintassi del silenzio che la contemporaneità ha smarrito.
+          </p>
+          <p class="card-meta">di Elena Ferrante-Sarti · 8 aprile 2026</p>
+        </article>
+
+        <article>
+          <p class="kicker">Politica</p>
+          <h3 class="card-title">
+            <a href="articolo.html">La fine dell'illusione tecnocratica nel Mediterraneo</a>
+          </h3>
+          <p class="card-excerpt">
+            Le crisi energetiche e il fallimento dei patti di stabilità continentali.
+          </p>
+          <p class="card-meta">di Matteo Cavallari · 5 aprile 2026</p>
+        </article>
+
+        <article id="poesia">
+          <p class="kicker">Poesia del mese</p>
+          <h3 class="card-title">Dalla serie «Nel fango del Po»</h3>
+          <div class="poetry-block">
+            <div class="poem">Restano le pietre
+calcine lungo le argini asciutte,
+un rumore di ferraglia spezzata
+che la sera ricopre di nebbia.
+
+Qui la terra non chiede perdono.</div>
+            <p class="card-meta">di Valerio Magrelli · Inedito per Orizzonte</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Saggi -->
+    <section class="section wrap" id="politica" aria-labelledby="saggi-title">
+      <div class="section-head">
+        <h2 id="saggi-title">Saggi &amp; inchieste</h2>
+      </div>
+
+      <div class="featured-grid">
+        <article>
+          <figure>
+            <img src="../assets/img/mani-macchine.jpg"
+                 alt="Mani di operaio vicino a macchinari industriali."
+                 width="800" height="600" loading="lazy">
+          </figure>
+          <p class="kicker" style="margin-top:1rem">Lavoro</p>
+          <h3 class="card-title">
+            <a href="articolo.html">La solitudine della catena di montaggio digitale</a>
+          </h3>
+          <p class="card-excerpt">Un viaggio tra i magazzini automatizzati della pianura padana e i lavoratori dell'algoritmo.</p>
+          <p class="card-meta">di Andrea Bizzarri</p>
+        </article>
+
+        <article>
+          <figure>
+            <img src="../assets/img/mare-inverno.jpg"
+                 alt="Mare d'inverno sotto un cielo grigio."
+                 width="800" height="600" loading="lazy">
+          </figure>
+          <p class="kicker" style="margin-top:1rem">Ecologia</p>
+          <h3 class="card-title">
+            <a href="articolo.html">Dove il fiume si secca: antropocene e memorie contadine</a>
+          </h3>
+          <p class="card-excerpt">Come i mutamenti climatici stanno riscrivendo il paesaggio mitico delle province padane.</p>
+          <p class="card-meta">di Corrado Stajano</p>
+        </article>
+
+        <article>
+          <figure>
+            <img src="../assets/img/finestre-notte.jpg"
+                 alt="Finestre illuminate di notte in un quartiere residenziale."
+                 width="800" height="600" loading="lazy">
+          </figure>
+          <p class="kicker" style="margin-top:1rem">Letteratura</p>
+          <h3 class="card-title">
+            <a href="articolo.html">Fortini e Pasolini: il carteggio ritrovato sull'impegno</a>
+          </h3>
+          <p class="card-excerpt">Le lettere inedite tra il 1968 e il 1974 rivelano uno scontro etico che parla al presente.</p>
+          <p class="card-meta">di Silvia De Sanctis</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="quote-block wrap" aria-label="Citazione">
+      <blockquote>
+        «La soglia non è un luogo di passaggio: è il luogo in cui si decide di restare o di partire.»
+      </blockquote>
+      <cite>— da un saggio inedito di Massimo Cacciari</cite>
+    </section>
+
+    <!-- Registro / Chronology -->
+    <section class="section wrap" id="archivio" aria-labelledby="registro-title">
+      <div class="section-head">
+        <h2 id="registro-title">Dai numeri scorsi</h2>
+      </div>
+
+      <ul class="register">
+        <li>
+          <span class="meta">Marzo 2026</span>
+          <span class="kicker" style="margin:0">Politica</span>
+          <h3 class="register-title"><a href="articolo.html">Sul concetto di soglia nella filosofia italiana del Novecento</a></h3>
+          <span class="meta">Giulia Mastrantoni</span>
+        </li>
+        <li>
+          <span class="meta">Febbraio 2026</span>
+          <span class="kicker" style="margin:0">Prosa</span>
+          <h3 class="register-title"><a href="articolo.html">Le città invisibili di Italo Calvino, rilettura</a></h3>
+          <span class="meta">Paolo Di Paolo</span>
+        </li>
+        <li>
+          <span class="meta">Gennaio 2026</span>
+          <span class="kicker" style="margin:0">Poesia</span>
+          <h3 class="register-title"><a href="articolo.html">Tre inediti di Antonella Anedda</a></h3>
+          <span class="meta">Antonella Anedda</span>
+        </li>
+        <li>
+          <span class="meta">Dicembre 2025</span>
+          <span class="kicker" style="margin:0">Inchiesta</span>
+          <h3 class="register-title"><a href="articolo.html">Il prezzo del silenzio nelle zone economiche speciali</a></h3>
+          <span class="meta">Francesca Coin</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="colofon" role="contentinfo">
+    <div class="wrap footer-grid">
+      <div>
+        <div class="footer-wordmark">Orizzonte</div>
+        <p class="footer-text">
+          Rivista indipendente di politica, prosa e poesia. Registrata presso il Tribunale di Padova n. 118/2025. Pubblicazione trimestrale senza finanziamenti pubblici né pubblicitari.
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-title">Sezioni</div>
+        <ul class="footer-nav">
+          <li><a href="#politica">Politica &amp; Società</a></li>
+          <li><a href="#prosa">Prosa &amp; Critica</a></li>
+          <li><a href="#poesia">Poesia contemporanea</a></li>
+          <li><a href="#archivio">Archivio</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Redazione</div>
+        <p class="footer-text">
+          Manoscritti e proposte:<br>
+          redazione@orizzonterivista.it
+        </p>
+        <p class="footer-text" style="margin-top:1rem">
+          © 2026 Orizzonte. Tutti i diritti riservati agli autori.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/orizzonte.js"></script>
+  <script>
+    // Make drawer elements visible to JS (remove hidden after mount)
+    document.querySelector('[data-drawer]').removeAttribute('hidden');
+    document.querySelector('[data-scrim]').removeAttribute('hidden');
+  </script>
+</body>
+</html>
