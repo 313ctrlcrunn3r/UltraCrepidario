@@ -91,8 +91,21 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
   --text-2xl: calc(var(--text-xl) * var(--scale-ratio));
   --text-3xl: calc(var(--text-2xl) * var(--scale-ratio));
   --text-4xl: calc(var(--text-3xl) * var(--scale-ratio));
+
+  /* Scale extension (v2.0): used by article drop caps and the 404 code */
+  --text-5xl: calc(var(--text-4xl) * var(--scale-ratio));
+
+  /* Narrow measure extension (v2.0): poetry, author bios, error message */
+  --measure-narrow: 50ch;
 }
 ```
+
+**Scale extensions in v2.0** (documented here first, then implemented):
+
+| Token | Value | Used by |
+|-------|-------|---------|
+| `--text-5xl` | `calc(var(--text-4xl) * 1.25)` | Drop cap (`.article-body` first letter), `.error-state-code` |
+| `--measure-narrow` | `50ch` | Poetry blocks, `.author-card-bio`, `.error-state-message`, `.article-hero-standfirst` |
 
 ### Typographic Hierarchy
 
@@ -290,10 +303,174 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 |  | Prosa                                         |  |
 |  | Poesia                                        |  |
 |  | Archivio                                      |  |
-|  | Info                                          |  |
+|  | Chi siamo                                     |  |
+|  | Ricerca                                       |  |
 |  +--------------------------------------------+  |
 +--------------------------------------------------+
 ```
+
+---
+
+### 7. Section List (v2.0)
+
+Compact vertical list of entries, used on section pages below the main
+article grid ("Dall'archivio") and on the author page.
+
+```
++--------------------------------------------------+
+|  ──────────────────────────────────────────────  |
+|  COMMENTO                                        |
+|  Il linguaggio perduto della sinistra            |
+|  Come la sinistra ha smarrito la capacità...     |
+|  di Marco Revelli   10 Dic 2026   6 min          |
++--------------------------------------------------+
+```
+
+**Anatomy**: `ul.section-list` → `li.section-list-item` containing
+`.section-list-item-category` (Source Sans 3, uppercase, accent),
+`.section-list-item-title` (serif, `--text-lg`, link),
+`.section-list-item-excerpt` (ink 80%), `.section-list-item-meta` (meta row).
+
+**Tokens used**: `--space-md`, `--space-xxs`, `--space-sm`, `--border-thin`,
+`--color-warm-gray`, `--text-lg`, `--text-xs`, `--color-accent`,
+`--color-ink-80`, `--color-ink-50`, `--font-sans`.
+
+**States**:
+- Default: title in ink, category in accent, meta in ink 50%
+- Hover: title link turns Soglia Red
+- Focus: global `:focus-visible` 2px red outline
+
+---
+
+### 8. Archive Row (v2.0)
+
+Table-like compact row for `archivio.html`. One row = date | title | category · author.
+
+```
++------------------------------------------------------+
+| 18 Dic 2026 | La città che aspetta | Politica · EM    |
++------------------------------------------------------+
+```
+
+**Anatomy**: `ul.archive-list` (2px ink top border) → `li.archive-row`
+(grid: `8rem 1fr auto` from `--break-md` up; stacked below) containing
+`.archive-row-date`, `.archive-row-title` (link), `.archive-row-meta`.
+
+**Tokens used**: `--space-md`, `--space-xxs`, `--border-thin`, `--border-medium`,
+`--color-warm-gray`, `--color-ink`, `--text-md`, `--text-xs`, `--color-ink-50`,
+`--font-sans`.
+
+**States**:
+- Default: static row, warm-gray bottom border
+- Hover: title link turns Soglia Red (row itself has no background change)
+- Focus: global `:focus-visible` 2px red outline
+
+---
+
+### 9. Author Card (v2.0)
+
+Author introduction block: monogram avatar, name, role, bio.
+
+```
++--------------------------------------------------+
+| +----+  REDAZIONE · POLITICA                     |
+| | EM |  Elena Mancuso                             |
+| +----+  Scrive di periferie, lavoro e...         |
++--------------------------------------------------+
+```
+
+**Anatomy**: `.author-card` → `.author-card-avatar` (warm-gray square,
+serif initials in accent) + `.author-card-role` (uppercase sans, ink 50%),
+`.author-card-name` (serif bold), `.author-card-bio` (ink 80%,
+`--measure-narrow`).
+
+**Tokens used**: `--space-md`, `--space-xxs`, `--space-xl` (avatar size),
+`--border-thin`, `--color-warm-gray`, `--color-accent`, `--text-lg`,
+`--text-md`, `--text-xs`, `--color-ink-50`, `--color-ink-80`,
+`--measure-narrow`, `--font-serif`, `--font-sans`.
+
+**States**: non-interactive. Links placed inside follow the global
+hover/focus states.
+
+---
+
+### 10. Search Result & Search Form (v2.0)
+
+Static search mock on `ricerca.html`: a form plus a results container
+that reuses the documented `.article-card`.
+
+```
++--------------------------------------------------+
+|  [ Cerca negli articoli…          ]  [ CERCA ]  |
+|                                                  |
+|  12 risultati per «periferia» — ordinati per data |
+|                                                  |
+|  [ article-card ]  [ article-card ] ...          |
++--------------------------------------------------+
+```
+
+**Anatomy**: `form.search-form` (`.search-input` + `.search-submit`),
+`.search-result-summary` (meta line), `div.search-results` wrapping
+`.article-card` items.
+
+**Tokens used**: `--measure`, `--space-xxs`, `--space-xs`, `--space-md`,
+`--space-lg`, `--border-thin`, `--color-warm-gray`, `--color-paper`,
+`--color-ink`, `--color-ink-50`, `--color-accent`, `--color-accent-light`,
+`--color-accent-dark`, `--text-md`, `--text-xs`, `--font-serif`, `--font-sans`.
+
+**States**:
+- Input default: paper background, warm-gray border
+- Input focus: accent border + 2px red `:focus-visible` outline
+- Submit default: Soglia Red background, paper text
+- Submit hover: `--color-accent-light`
+- Submit active: `--color-accent-dark`
+- Result cards: inherit all documented `.article-card` states
+
+---
+
+### 11. Error State (v2.0)
+
+Used by `404.html`. Centered, quiet, typographic — no illustration.
+
+```
++--------------------------------------------------+
+|                                                  |
+|                    404                           |
+|         Questa pagina non esiste                 |
+|   Il link che hai seguito non porta da...        |
+|                                                  |
+|   Torna all'inizio · Cerca · Archivio            |
++--------------------------------------------------+
+```
+
+**Anatomy**: `.error-state` → `.error-state-code` (decorative, `--text-5xl`,
+warm gray, `aria-hidden`), `.error-state-title` (`--text-2xl`),
+`.error-state-message` (ink 80%, `--measure-narrow`), recovery links.
+
+**Tokens used**: `--space-3xl`, `--space-md`, `--space-sm`, `--space-lg`,
+`--text-5xl`, `--text-2xl`, `--color-warm-gray`, `--color-ink-80`,
+`--measure-narrow`, `--font-serif`.
+
+**States**: static. Recovery links follow the global hover (`--color-accent`)
+and `:focus-visible` outline states.
+
+---
+
+### 12. Feed Link (v2.0)
+
+Small uppercase sans link for RSS / subscription entry points, used in the
+footer of every page, on `poesia.html`, `archivio.html` and the colophon.
+
+**Anatomy**: `a.feed-link` (Source Sans 3, `--text-xs`, 600, uppercase,
+0.05em tracking, ink 50%).
+
+**Tokens used**: `--font-sans`, `--text-xs`, `--color-ink-50`,
+`--color-accent`.
+
+**States**:
+- Default: ink 50%
+- Hover: Soglia Red
+- Focus: global `:focus-visible` 2px red outline
 
 ---
 
@@ -311,7 +488,11 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 3. **Link Hover**: Underline grows from center (0.2s ease-out)
 4. **Image Load**: Fade in with slight scale up (0.4s ease-out)
 5. **Mobile Drawer**: Slide in from left with overlay fade (0.3s ease-out)
-6. **Section Scroll**: Section headers fade in as they enter viewport (Intersection Observer)
+6. **List Reveal (v2.0)**: list containers (`.article-grid`, `.section-list`,
+   `.archive-list`, `.search-results`, `.poetry-container`) fade/slide up as a
+   single unit when they enter the viewport (Intersection Observer on the
+   container only — never on individual cards). Skipped entirely under
+   `prefers-reduced-motion`
 
 ### CSS Keyframes
 ```css
@@ -364,6 +545,10 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 @media (min-width: 1280px) { /* xl */ }
 ```
 
+The breakpoint tokens are documentation constants; media queries reference
+the pixel values directly (CSS media queries cannot read custom properties).
+All component breakpoints in `css/main.css` use only these four values.
+
 ### Layout Adaptations
 
 | Breakpoint | Layout |
@@ -412,24 +597,31 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 
 ### File Structure
 ```
-soglia/
-├── index.html
+mistral/
+├── index.html                  # Homepage (hero + sections)
+├── articolo.html               # Article template (v2.0)
+├── politica.html               # Section page (v2.0)
+├── prosa.html                  # Section page (v2.0)
+├── poesia.html                 # Section page (v2.0)
+├── archivio.html               # Archive rows (v2.0)
+├── autore.html                 # Author card + articles (v2.0)
+├── chi-siamo.html              # Mission, redazione, colophon (v2.0)
+├── ricerca.html                # Static search mock (v2.0)
+├── 404.html                    # Error state (v2.0)
+├── feed.xml                    # Static RSS 2.0 feed (v2.0)
 ├── css/
-│   ├── main.css
-│   ├── typography.css
-│   ├── layout.css
-│   ├── components.css
-│   └── animations.css
+│   └── main.css                # All styles: tokens + components
 ├── js/
-│   ├── main.js
-│   └── navigation.js
-├── images/
-│   ├── hero-feature.jpg
-│   ├── article-1.jpg
-│   └── noise.png
-└── fonts/
-    └── (self-hosted if needed)
+│   └── main.js                 # Nav, smooth scroll, list reveal observer
+└── docs/
+    ├── design-system.md
+    └── visual-style-guide.md
 ```
+
+Photos live in the shared repo folder `../assets/img/`
+(`periferia.jpg` 1126×904, `finestre-notte.jpg` 1260×637,
+`mani-macchine.jpg` 1200×900, `mare-inverno.jpg` 800×1000) and are referenced
+with explicit `width`/`height` attributes to prevent layout shift.
 
 ### Performance
 - **Fonts**: Preload EB Garamond and Source Sans 3
@@ -483,6 +675,6 @@ soglia/
 
 ---
 
-*Document Version: 1.0*  
-*Last Updated: 2024*  
-*Status: Draft for Implementation*
+*Document Version: 2.0*  
+*Last Updated: December 2026*  
+*Status: Implemented — tokens and components in sync with css/main.css*
