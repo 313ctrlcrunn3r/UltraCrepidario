@@ -25,28 +25,9 @@
       background: var(--color-bg);
     }
   </style>
-  <script>
-  (function () {
-    var q = new URLSearchParams(location.search);
-    var f = q.get("font");
-    var b = q.get("bg");
-    if (f && /^(Newsreader|EB Garamond|Libre Baskerville)$/.test(f)) {
-      var s = document.createElement("style");
-      s.textContent = ":root{--font-body:'" + f + "',Georgia,serif;" +
-        "--font-serif:'" + f + "',Georgia,serif;" +
-        "--serif:'" + f + "',Georgia,serif;" +
-        "--font-display:'" + f + "',Georgia,serif;}";
-      document.head.appendChild(s);
-    }
-    if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
-      var p = document.createElement("style");
-      p.textContent = ":root{--color-bg:" + b + ";" +
-        "--paper:" + b + ";--color-paper:" + b + ";--page:" + b + ";" +
-        "--cream:" + b + ";--reading:" + b + ";}";
-      document.head.appendChild(p);
-    }
-  })();
-  </script>
+
+  <!-- Override condiviso (?font= / ?bg=): la logica vive ora in js/override.js -->
+  <script src="js/override.js"></script>
 </head>
 <body>
 
@@ -65,11 +46,18 @@
       <div class="container site-nav__inner">
         <p class="site-nav__issue meta d-none d-lg-block">Anno II · Numero 6 · Autunno 2026</p>
 
-        <!-- Sezioni: sostituire gli ancori con gli URL delle sezioni (Hugo) -->
+        <!-- Sezioni e strumenti; la lente apre la pagina di ricerca -->
         <nav class="site-nav__links d-none d-lg-flex" aria-label="Sezioni del sito">
-          <a class="site-nav__link" href="#politica">Politica</a>
-          <a class="site-nav__link" href="#prosa">Prosa</a>
-          <a class="site-nav__link" href="#poesia">Poesia</a>
+          <a class="site-nav__link" href="politica.html">Politica</a>
+          <a class="site-nav__link" href="prosa.html">Prosa</a>
+          <a class="site-nav__link" href="poesia.html">Poesia</a>
+          <a class="site-nav__link" href="archivio.html">Archivio</a>
+          <a class="site-nav__link site-nav__link--icon" href="ricerca.html" aria-label="Ricerca nel sito">
+            <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true" focusable="false">
+              <circle cx="6.5" cy="6.5" r="4.75" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <path d="M10.2 10.2L14 14" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            </svg>
+          </a>
         </nav>
 
         <button class="burger d-lg-none" type="button" aria-controls="menu-mobile" aria-expanded="false" data-menu-toggle>
@@ -85,13 +73,13 @@
   <main id="content" tabindex="-1">
 
     <!-- ================================================================
-         Apertura: il pezzo di copertina, fotografìa e titolo integrati
+         Apertura: il pezzo di copertina, fotografia e titolo integrati
          (in Hugo: blocco del contenuto in evidenza principale)
          ================================================================ -->
     <section class="hero container" id="politica" aria-labelledby="hero-title">
       <div class="row">
         <figure class="hero__media col-lg-7">
-          <img src="../assets/img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale." width="1126" height="904">
+          <img src="img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale." width="1126" height="904">
         </figure>
 
         <div class="hero__text col-lg-5">
@@ -117,7 +105,7 @@
         <article class="teaser teaser--prosa col-lg-5" id="prosa">
           <p class="kicker">Prosa</p>
           <figure class="teaser__media">
-            <img src="../assets/img/mare-inverno.jpg" alt="Mare invernale agitato, con gabbiani; la costa sparisce nella nebbia." width="800" height="1000">
+            <img src="img/mare-inverno.jpg" alt="Mare invernale agitato, con gabbiani; la costa sparisce nella nebbia." width="800" height="1000">
           </figure>
           <h3 class="teaser__title"><a href="articolo.html">Il mare comincia a tre chilometri da qui</a></h3>
           <p class="teaser__standfirst">Mio padre diceva che d'inverno il mare si sentiva anche da dentro casa: un rumore di fondo, come in corsia d'ospedale. Da allora tengo la radio accesa e non ascolto: aspetto.</p>
@@ -134,14 +122,14 @@ la luce che non chiede.
 Fuori un'auto passa lenta
 come una frase che non finisce.</p>
           <p class="meta">di Adele Morabito</p>
-          <p class="more-link"><a href="#poesia">la poesia intera</a></p>
+          <p class="more-link"><a href="poesia.html">la poesia intera</a></p>
         </article>
 
         <!-- Politica -->
         <article class="teaser teaser--politica col-lg-4">
           <p class="kicker">Politica</p>
           <figure class="teaser__media">
-            <img src="../assets/img/mani-macchine.jpg" alt="Un sarto al lavoro alla macchina da cucire dentro una bottega, visto dalla vetrina, con passanti oltre il vetro." width="1200" height="900">
+            <img src="img/mani-macchine.jpg" alt="Un sarto al lavoro alla macchina da cucire dentro una bottega, visto dalla vetrina, con passanti oltre il vetro." width="1200" height="900">
           </figure>
           <h3 class="teaser__title"><a href="articolo.html">Le mani e le macchine</a></h3>
           <p class="teaser__standfirst">Consegnare il corpo a un ritmo: la catena di Napoli, la cella frigorifera di Piacenza, il magazzino automatico di Pescara. Tre turni, un solo lessico.</p>
@@ -260,9 +248,12 @@ e basta.</p>
     </div>
 
     <div class="drawer__nav">
-      <a class="drawer__link" href="#politica" data-menu-link>Politica</a>
-      <a class="drawer__link" href="#prosa" data-menu-link>Prosa</a>
-      <a class="drawer__link" href="#poesia" data-menu-link>Poesia</a>
+      <a class="drawer__link" href="politica.html" data-menu-link>Politica</a>
+      <a class="drawer__link" href="prosa.html" data-menu-link>Prosa</a>
+      <a class="drawer__link" href="poesia.html" data-menu-link>Poesia</a>
+      <a class="drawer__link" href="archivio.html" data-menu-link>Archivio</a>
+      <a class="drawer__link" href="chi-siamo.html" data-menu-link>Chi siamo</a>
+      <a class="drawer__link" href="ricerca.html" data-menu-link>Ricerca</a>
     </div>
 
     <div class="drawer__foot">
