@@ -1,410 +1,267 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Versioni del sito</title>
-<style>
-  body {
-    font-family: system-ui, sans-serif;
-    background: #f4f4f4;
-    color: #222;
-    margin: 0;
-    padding: 2rem 1rem;
-  }
-  main {
-    max-width: 640px;
-    margin: 0 auto;
-  }
-  h1 {
-    margin-bottom: 0.25rem;
-  }
-  p.sub {
-    margin-top: 0;
-    color: #666;
-  }
-  h2.sezione-titolo {
-    margin-top: 3rem;
-    margin-bottom: 1rem;
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: #666;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 0.5rem;
-  }
-  #lista,
-  #lista-strumenti {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-  #lista a,
-  #lista-strumenti a {
-    display: block;
-    padding: 1.25rem 1rem;
-    background: #fff;
-    border: 2px solid #222;
-    border-radius: 8px;
-    color: #222;
-    text-decoration: none;
-    text-align: center;
-    font-weight: 600;
-    text-transform: capitalize;
-  }
-  #lista a:hover,
-  #lista a:focus,
-  #lista-strumenti a:hover,
-  #lista-strumenti a:focus {
-    background: #222;
-    color: #fff;
-  }
-  #stato {
-    margin-top: 2rem;
-    color: #666;
-  }
-  #selettore {
-    max-width: 1100px;
-    margin: 4rem auto 0;
-  }
-  #selettore .card {
-    background: #fff;
-    border: 2px solid #222;
-    border-radius: 8px;
-    padding: 1.25rem 1.5rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem 1.5rem;
-  }
-  #selettore label {
-    display: block;
-    font-weight: 600;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #666;
-  }
-  #selettore select,
-  #selettore input[type="text"] {
-    display: block;
-    width: 100%;
-    margin-top: 0.35rem;
-    padding: 0.5rem 0.6rem;
-    font: 400 1rem system-ui, sans-serif;
-    color: #222;
-    background: #fff;
-    border: 2px solid #222;
-    border-radius: 6px;
-  }
-  .swatch-riga {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.25rem;
-    align-items: center;
-    font-size: 0.85rem;
-    color: #444;
-  }
-  .swatch {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .swatch i {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    border: 1px solid rgba(0, 0, 0, 0.25);
-    display: inline-block;
-  }
-  #hex-errore {
-    grid-column: 1 / -1;
-    margin: 0;
-    color: #b00020;
-    font-size: 0.85rem;
-    min-height: 1em;
-  }
-  #bottone-selettore {
-    background: none;
-    border: none;
-    padding: 0;
-    margin: 0;
-    font: inherit;
-    color: inherit;
-    letter-spacing: inherit;
-    text-transform: inherit;
-    cursor: pointer;
-  }
-  #bottone-selettore:hover,
-  #bottone-selettore:focus {
-    color: #222;
-  }
-  #indicatore-selettore {
-    display: inline-block;
-    width: 1em;
-    text-align: center;
-  }
-  #anteprima {
-    display: block;
-    width: 100%;
-    max-width: 1100px;
-    aspect-ratio: 16 / 10;
-    margin-top: 1rem;
-    background: #fff;
-    border: 2px solid #222;
-    border-radius: 8px;
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soglia — politica, prosa, poesia</title>
+  <meta name="description" content="Soglia è una testata indipendente di politica, prosa e poesia. Anno II, numero 6, autunno 2026.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%23f3f0e9'/%3E%3Ctext%20x='16'%20y='23'%20font-family='Georgia,serif'%20font-size='20'%20text-anchor='middle'%20fill='%238b2635'%3ES%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/soglia.css">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+  <style>
+    :root {
+      --font-body: 'Newsreader', Georgia, serif;
+      --color-bg: #E6DED4;
+    }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+    }
+  </style>
+
+  <!-- Override condiviso (?font= / ?bg=): la logica vive ora in js/override.js -->
+  <script src="js/override.js"></script>
 </head>
 <body>
-<main>
-  <h1>Versioni del sito</h1>
-  <p class="sub">Scegli una versione.</p>
-  <div id="lista"></div>
 
-  <h2 class="sezione-titolo" id="titolo-strumenti">Strumenti</h2>
-  <div id="lista-strumenti"></div>
+  <a class="skip-link" href="#content">Salta al contenuto principale</a>
 
-  <p id="stato">Caricamento...</p>
-</main>
-
-<section id="selettore" aria-labelledby="titolo-selettore">
-  <h2 class="sezione-titolo" id="titolo-selettore">
-    <button id="bottone-selettore" aria-expanded="true" aria-controls="selettore-corpo">Selettore <span id="indicatore-selettore" aria-hidden="true">−</span></button>
-  </h2>
-  <div id="selettore-corpo">
-  <div class="card">
-    <div>
-      <label for="sel-versione">Versione</label>
-      <select id="sel-versione"></select>
+  <!-- ==================================================================
+       Testata (in Hugo: partial header.html)
+       ================================================================== -->
+  <header class="site-header">
+    <div class="masthead container">
+      <h1 class="wordmark">Soglia</h1>
+      <p class="tagline">politica · prosa · poesia</p>
     </div>
-    <div>
-      <label for="sel-font">Font</label>
-      <select id="sel-font">
-        <option value="Newsreader">Newsreader</option>
-        <option value="EB Garamond">EB Garamond</option>
-        <option value="Libre Baskerville">Libre Baskerville</option>
-      </select>
+
+    <div class="site-nav">
+      <div class="container site-nav__inner">
+        <p class="site-nav__issue meta d-none d-lg-block">Anno II · Numero 6 · Autunno 2026</p>
+
+        <!-- Sezioni e strumenti; la lente apre la pagina di ricerca -->
+        <nav class="site-nav__links d-none d-lg-flex" aria-label="Sezioni del sito">
+          <a class="site-nav__link" href="politica.html">Politica</a>
+          <a class="site-nav__link" href="prosa.html">Prosa</a>
+          <a class="site-nav__link" href="poesia.html">Poesia</a>
+          <a class="site-nav__link" href="archivio.html">Archivio</a>
+          <a class="site-nav__link site-nav__link--icon" href="ricerca.html" aria-label="Ricerca nel sito">
+            <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true" focusable="false">
+              <circle cx="6.5" cy="6.5" r="4.75" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <path d="M10.2 10.2L14 14" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            </svg>
+          </a>
+        </nav>
+
+        <button class="burger d-lg-none" type="button" aria-controls="menu-mobile" aria-expanded="false" data-menu-toggle>
+          <span class="burger__label">Menu</span>
+          <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true" focusable="false">
+            <path d="M0 2.25h26M0 13.75h26" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          </svg>
+        </button>
+      </div>
     </div>
-    <div>
-      <label for="sel-bg">Sfondo</label>
-      <select id="sel-bg">
-        <option value="#f8f5f0" style="background:#f8f5f0">Carta calda (#f8f5f0)</option>
-        <option value="#f3f0e9" style="background:#f3f0e9">Carta paglierina (#f3f0e9)</option>
-        <option value="#E6DED4" style="background:#E6DED4">Crema sorgente (#E6DED4)</option>
-      </select>
+  </header>
+
+  <main id="content" tabindex="-1">
+
+    <!-- ================================================================
+         Apertura: il pezzo di copertina, fotografìa e titolo integrati
+         (in Hugo: blocco del contenuto in evidenza principale)
+         ================================================================ -->
+    <section class="hero container" id="politica" aria-labelledby="hero-title">
+      <div class="row">
+        <figure class="hero__media col-lg-7">
+          <img src="img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale." width="1126" height="904">
+        </figure>
+
+        <div class="hero__text col-lg-5">
+          <p class="kicker">Politica · Numero 6</p>
+          <h2 class="hero__title" id="hero-title"><a href="articolo.html">La città conta i suoi vuoti</a></h2>
+          <p class="hero__standfirst">Negli uffici tecnici la chiamano «il vuoto»: una casa su dieci, nei quartieri dove siamo tornati, non ospita nessuno. Un sopralluogo tra le finestre spente della periferia, dove la crisi abitativa ha smesso di essere un'emergenza ed è diventata paesaggio.</p>
+          <p class="meta">di Fabiana Greco · <time datetime="2026-11-06">6 novembre 2026</time></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         In evidenza: composizione asimmetrica a tre colonne disassate,
+         più una nota fuori asse. La colonna di poesia è solo testo.
+         (in Hugo: ciclo sui pezzi contrassegnati come «in evidenza»)
+         ================================================================ -->
+    <section class="evidenza container" id="evidenza" aria-labelledby="evidenza-title">
+      <h2 class="section-title" id="evidenza-title">In evidenza</h2>
+
+      <div class="row evidenza__row">
+
+        <!-- Prosa -->
+        <article class="teaser teaser--prosa col-lg-5" id="prosa">
+          <p class="kicker">Prosa</p>
+          <figure class="teaser__media">
+            <img src="img/mare-inverno.jpg" alt="Mare invernale agitato, con gabbiani; la costa sparisce nella nebbia." width="800" height="1000">
+          </figure>
+          <h3 class="teaser__title"><a href="articolo.html">Il mare comincia a tre chilometri da qui</a></h3>
+          <p class="teaser__standfirst">Mio padre diceva che d'inverno il mare si sentiva anche da dentro casa: un rumore di fondo, come in corsia d'ospedale. Da allora tengo la radio accesa e non ascolto: aspetto.</p>
+          <p class="meta">di Marco Salvi</p>
+        </article>
+
+        <!-- Poesia: solo testo, senza fotografia -->
+        <article class="teaser teaser--poesia col-lg-3">
+          <p class="kicker">Poesia</p>
+          <h3 class="teaser__title">Niente di rotto</h3>
+          <!-- a capi significativi: non indentare il sorgente -->
+          <p class="poem poem--excerpt">Il pane sul tavolo, il coltello,
+la luce che non chiede.
+Fuori un'auto passa lenta
+come una frase che non finisce.</p>
+          <p class="meta">di Adele Morabito</p>
+          <p class="more-link"><a href="poesia.html">la poesia intera</a></p>
+        </article>
+
+        <!-- Politica -->
+        <article class="teaser teaser--politica col-lg-4">
+          <p class="kicker">Politica</p>
+          <figure class="teaser__media">
+            <img src="img/mani-macchine.jpg" alt="Un sarto al lavoro alla macchina da cucire dentro una bottega, visto dalla vetrina, con passanti oltre il vetro." width="1200" height="900">
+          </figure>
+          <h3 class="teaser__title"><a href="articolo.html">Le mani e le macchine</a></h3>
+          <p class="teaser__standfirst">Consegnare il corpo a un ritmo: la catena di Napoli, la cella frigorifera di Piacenza, il magazzino automatico di Pescara. Tre turni, un solo lessico.</p>
+          <p class="meta">di Emilio Ferretti</p>
+        </article>
+      </div>
+
+      <div class="row">
+        <!-- Nota: striscia testuale fuori asse -->
+        <article class="teaser teaser--nota col-lg-6 offset-lg-2">
+          <p class="kicker">Politica · nota</p>
+          <h3 class="teaser__title"><a href="articolo.html">Tre modi di stare in fila</a></h3>
+          <p class="teaser__standfirst">La coda allo sportello, la lista d'attesa, la fila dal fornaio: un'indagine minima su una postura nazionale.</p>
+          <p class="meta">di Anna Sorgato</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Dai numeri scorsi: registro essenziale, senza immagini
+         (in Hugo: elenco degli ultimi pezzi pubblicati)
+         ================================================================ -->
+    <section class="registro-block container" aria-labelledby="registro-title">
+      <h2 class="section-title" id="registro-title">Dai numeri scorsi</h2>
+
+      <ol class="registro">
+        <li class="registro__item">
+          <p class="registro__date meta"><time datetime="2026-07-17">17 luglio 2026</time></p>
+          <p class="kicker kicker--bare">Politica</p>
+          <h3 class="registro__titolo"><a href="articolo.html">La collina non è più nostra</a></h3>
+          <p class="registro__autore meta">di Emilio Ferretti</p>
+        </li>
+        <li class="registro__item">
+          <p class="registro__date meta"><time datetime="2026-07-17">17 luglio 2026</time></p>
+          <p class="kicker kicker--bare">Prosa</p>
+          <h3 class="registro__titolo"><a href="articolo.html">Il prezzo dell'acqua</a></h3>
+          <p class="registro__autore meta">di Marco Salvi</p>
+        </li>
+        <li class="registro__item">
+          <p class="registro__date meta"><time datetime="2026-07-17">17 luglio 2026</time></p>
+          <p class="kicker kicker--bare">Poesia</p>
+          <h3 class="registro__titolo"><a href="articolo.html">Quattro poesie brevi</a></h3>
+          <p class="registro__autore meta">di Adele Morabito</p>
+        </li>
+        <li class="registro__item">
+          <p class="registro__date meta"><time datetime="2026-07-03">3 luglio 2026</time></p>
+          <p class="kicker kicker--bare">Politica</p>
+          <h3 class="registro__titolo"><a href="articolo.html">Vite di passaggio</a></h3>
+          <p class="registro__autore meta">di Anna Sorgato</p>
+        </li>
+        <li class="registro__item">
+          <p class="registro__date meta"><time datetime="2026-07-03">3 luglio 2026</time></p>
+          <p class="kicker kicker--bare">Prosa</p>
+          <h3 class="registro__titolo"><a href="articolo.html">La strada dei cantieri</a></h3>
+          <p class="registro__autore meta">di Selma Guadagni</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================================================================
+         Poesia: una poesia inedita, con i versi originali
+         (in Hugo: blocco del pezzo di poesia del numero)
+         ================================================================ -->
+    <section class="poesia-block container" id="poesia" aria-labelledby="poesia-title">
+      <h2 class="section-title" id="poesia-title">Poesia · inedita</h2>
+
+      <div class="poesia-block__inner">
+        <h3 class="poesia-block__title">Niente di rotto</h3>
+        <!-- a capi significativi: non indentare il sorgente -->
+        <p class="poem">Il pane sul tavolo, il coltello,
+la luce che non chiede.
+Fuori un'auto passa lenta
+come una frase che non finisce.
+
+Mia madre misura la farina
+con un bicchiere rosso.
+Dice: finché c'è la voce
+c'è la casa.
+
+Io segno il passo della notte
+sulla soglia di legno: scricchiola,
+e basta.</p>
+        <p class="meta">di Adele Morabito · poesia inedita</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================================================================
+       Colophon (in Hugo: partial footer.html) — nessuna pubblicità,
+       nessun abbonamento, nessuna newsletter: solo i dati della testata.
+       ================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__word">Soglia</p>
+      <p class="site-footer__line">politica · prosa · poesia</p>
+      <p class="site-footer__colophon">Testata indipendente. Esce ogni due mesi.<br>Anno II · Numero 6 · Autunno 2026</p>
+      <p class="site-footer__legal">© 2026 Soglia — tutti i diritti riservati</p>
     </div>
-    <div>
-      <label for="inp-hex">Colore personalizzato</label>
-      <input type="text" id="inp-hex" placeholder="#E6DED4" autocomplete="off" spellcheck="false">
+  </footer>
+
+  <!-- ==================================================================
+       Menu mobile: pannello laterale (identico su tutte le pagine).
+       Apertura e chiusura in js/soglia.js.
+       ================================================================== -->
+  <button class="scrim" type="button" aria-label="Chiudi il menu" tabindex="-1" data-menu-close></button>
+
+  <nav class="drawer" id="menu-mobile" aria-label="Menu di navigazione" aria-hidden="true">
+    <div class="drawer__head">
+      <p class="drawer__label">Soglia</p>
+      <button class="drawer__close" type="button" aria-label="Chiudi il menu" data-menu-close>
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+          <path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        </svg>
+      </button>
     </div>
-    <p class="swatch-riga" aria-hidden="true">
-      <span class="swatch"><i style="background:#f8f5f0"></i>Carta calda</span>
-      <span class="swatch"><i style="background:#f3f0e9"></i>Carta paglierina</span>
-      <span class="swatch"><i style="background:#E6DED4"></i>Crema sorgente</span>
-    </p>
-    <p id="hex-errore" role="status"></p>
-  </div>
-  <iframe id="anteprima" title="Anteprima della versione selezionata"></iframe>
-  </div>
-</section>
 
-<script>
-  // Cartelle da non mostrare (le cartelle che iniziano con "." sono già escluse)
-  var ESCLUDI = ["assets", "img", "images", "css", "js", "zona_old_test1", "zona_old_test2"];
+    <div class="drawer__nav">
+      <a class="drawer__link" href="politica.html" data-menu-link>Politica</a>
+      <a class="drawer__link" href="prosa.html" data-menu-link>Prosa</a>
+      <a class="drawer__link" href="poesia.html" data-menu-link>Poesia</a>
+      <a class="drawer__link" href="archivio.html" data-menu-link>Archivio</a>
+      <a class="drawer__link" href="chi-siamo.html" data-menu-link>Chi siamo</a>
+      <a class="drawer__link" href="ricerca.html" data-menu-link>Ricerca</a>
+    </div>
 
-  // Cartelle che sono strumenti di lavoro, non versioni del sito
-  var STRUMENTI = ["colori", "riferimento_colori"];
+    <div class="drawer__foot">
+      <p class="meta">Anno II · Numero 6 · Autunno 2026</p>
+      <p class="meta">politica · prosa · poesia</p>
+    </div>
+  </nav>
 
-  // Valori fissi del repository: usati solo se il rilevamento automatico non
-  // riesce (es. dominio personalizzato). Per riusare la pagina altrove, cambiare qui.
-  var OWNER = "313ctrlcrunn3r";
-  var REPO = "UltraCrepidario";
-
-  function rilevaRepo() {
-    var host = location.hostname;
-    if (host.indexOf(".github.io") === -1) {
-      return; // dominio personalizzato o server locale: valgono i valori fissi
-    }
-    var rilevato = host.split(".")[0];
-    if (rilevato && rilevato !== "www") {
-      OWNER = rilevato;
-    }
-    var parti = location.pathname.split("/").filter(Boolean);
-    var primo = parti[0];
-    if (primo && primo.indexOf(".") === -1) {
-      REPO = primo;           // repo di progetto: utente.github.io/nome-repo/
-    } else {
-      REPO = host;            // repo utente: utente.github.io
-    }
-  }
-
-  function mostraErrore(testo) {
-    document.getElementById("stato").textContent = testo;
-  }
-
-  function creaLink(contenitore, c) {
-    var a = document.createElement("a");
-    a.href = c.name + "/";
-    a.textContent = c.name;
-    contenitore.appendChild(a);
-  }
-
-  rilevaRepo();
-
-  var url = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
-
-  fetch(url)
-    .then(function (r) {
-      if (!r.ok) throw new Error("Errore " + r.status);
-      return r.json();
-    })
-    .then(function (voci) {
-      var cartelle = voci.filter(function (v) {
-        return v.type === "dir" &&
-               v.name.charAt(0) !== "." &&
-               ESCLUDI.indexOf(v.name.toLowerCase()) === -1;
-      });
-
-      if (cartelle.length === 0) {
-        mostraErrore("Nessuna cartella trovata.");
-        return;
-      }
-
-      var versioni = [];
-      var strumenti = [];
-      cartelle.forEach(function (c) {
-        if (STRUMENTI.indexOf(c.name.toLowerCase()) !== -1) {
-          strumenti.push(c);
-        } else {
-          versioni.push(c);
-        }
-      });
-
-      var lista = document.getElementById("lista");
-      versioni.forEach(function (c) { creaLink(lista, c); });
-
-      var listaStrumenti = document.getElementById("lista-strumenti");
-      strumenti.forEach(function (c) { creaLink(listaStrumenti, c); });
-      if (strumenti.length === 0) {
-        listaStrumenti.style.display = "none";
-        document.getElementById("titolo-strumenti").style.display = "none";
-      }
-
-      document.getElementById("stato").textContent = "";
-    })
-    .catch(function (e) {
-      mostraErrore("Impossibile leggere le cartelle (" + e.message + ").");
-    });
-</script>
-
-<script>
-  (function () {
-    var VERSIONI = ["agente", "chatgpt", "claude", "mistral", "soglia", "zai"];
-    var FONT = ["Newsreader", "EB Garamond", "Libre Baskerville"];
-    var PRESET = ["#f8f5f0", "#f3f0e9", "#E6DED4"];
-    var HEX_RE = /^#[0-9a-fA-F]{6}$/;
-    var CHIAVE = "selettore-ultracrepidario";
-
-    var selVersione = document.getElementById("sel-versione");
-    var selFont = document.getElementById("sel-font");
-    var selBg = document.getElementById("sel-bg");
-    var inpHex = document.getElementById("inp-hex");
-    var errore = document.getElementById("hex-errore");
-    var frame = document.getElementById("anteprima");
-
-    VERSIONI.forEach(function (v) {
-      var o = document.createElement("option");
-      o.value = v;
-      o.textContent = v.charAt(0).toUpperCase() + v.slice(1);
-      selVersione.appendChild(o);
-    });
-
-    var stato = { versione: "agente", font: "Newsreader", bg: "#E6DED4" };
-
-    try {
-      var salvato = JSON.parse(localStorage.getItem(CHIAVE) || "{}");
-      if (VERSIONI.indexOf(salvato.versione) !== -1) stato.versione = salvato.versione;
-      if (FONT.indexOf(salvato.font) !== -1) stato.font = salvato.font;
-      if (typeof salvato.bg === "string" && HEX_RE.test(salvato.bg)) stato.bg = salvato.bg;
-    } catch (e) {}
-
-    selVersione.value = stato.versione;
-    selFont.value = stato.font;
-    if (PRESET.indexOf(stato.bg) !== -1) {
-      selBg.value = stato.bg;
-    } else {
-      selBg.value = "";
-    }
-    inpHex.value = stato.bg;
-
-    function applica() {
-      frame.src = stato.versione + "/?font=" + encodeURIComponent(stato.font) +
-                  "&bg=" + encodeURIComponent(stato.bg);
-      try {
-        localStorage.setItem(CHIAVE, JSON.stringify(stato));
-      } catch (e) {}
-    }
-
-    selVersione.addEventListener("change", function () {
-      stato.versione = selVersione.value;
-      applica();
-    });
-
-    selFont.addEventListener("change", function () {
-      stato.font = selFont.value;
-      applica();
-    });
-
-    selBg.addEventListener("change", function () {
-      stato.bg = selBg.value;
-      inpHex.value = selBg.value;
-      errore.textContent = "";
-      applica();
-    });
-
-    inpHex.addEventListener("input", function () {
-      var v = inpHex.value.trim();
-      if (v === "") {
-        errore.textContent = "Inserisci un colore nel formato #RRGGBB.";
-        return;
-      }
-      if (!HEX_RE.test(v)) {
-        errore.textContent = "Colore non valido: usa il formato #RRGGBB (es. #E6DED4).";
-        return;
-      }
-      errore.textContent = "";
-      stato.bg = v;
-      selBg.value = PRESET.indexOf(v) !== -1 ? v : "";
-      applica();
-    });
-
-    applica();
-
-    var corpo = document.getElementById("selettore-corpo");
-    var bottone = document.getElementById("bottone-selettore");
-    var indicatore = document.getElementById("indicatore-selettore");
-
-    function impostaAperto(aperto) {
-      corpo.hidden = !aperto;
-      bottone.setAttribute("aria-expanded", aperto ? "true" : "false");
-      indicatore.textContent = aperto ? "\u2212" : "+";
-      try {
-        localStorage.setItem(CHIAVE + "-aperto", aperto ? "1" : "0");
-      } catch (e) {}
-    }
-
-    bottone.addEventListener("click", function () {
-      impostaAperto(corpo.hidden);
-    });
-
-    var apertoSalvato = null;
-    try {
-      apertoSalvato = localStorage.getItem(CHIAVE + "-aperto");
-    } catch (e) {}
-    impostaAperto(apertoSalvato !== "0");
-  })();
-</script>
+  <script src="js/soglia.js" defer></script>
 </body>
 </html>
