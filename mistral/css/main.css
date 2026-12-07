@@ -10,7 +10,7 @@
    ======================================== */
 :root {
 /* Colors - Paper & Ink */
---color-paper: #f8f5f0;
+--color-paper: #E6DED4;
 --color-ink: #1a1a1a;
 --color-ink-80: #4a4a4a;
 --color-ink-50: #8a8a8a;
@@ -25,7 +25,7 @@
 --color-deep-brown: #3a2e28;
 
 /* Typography */
---font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+--font-serif: 'Newsreader', 'EB Garamond', Georgia, 'Times New Roman', serif;
 --font-sans: 'Source Sans 3', Helvetica, Arial, sans-serif;
 
 /* Base Type */
