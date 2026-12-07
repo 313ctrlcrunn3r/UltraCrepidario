@@ -31,12 +31,31 @@ mistral/
 ├── css/
 │   └── main.css                  # Tokens + components (already external)
 ├── js/
-│   └── main.js                   # Nav, smooth scroll, list reveal (already external)
+│   ├── main.js                   # Nav, smooth scroll, list reveal (already external)
+│   └── override.js               # Override condiviso della presentazione (?font= / ?bg=)
 ├── images/                       # Optional local images (photos live in ../assets/img/)
 └── docs/
     ├── design-system.md         # Complete design system specification
     └── visual-style-guide.md     # Quick reference visual guide
 ```
+
+---
+
+## Presentazione: font e fondo carta
+
+Come nelle altre versioni della rivista, la presentazione è controllata da un
+contratto condiviso, applicato da `js/override.js` (caricato nel `<head>` di
+ogni pagina, prima della prima pittura):
+
+- Default: Newsreader come serif di lettura, fondo carta beige `#E6DED4`
+  (token `--font-serif` e `--color-paper` in `css/main.css`).
+- `?font=Newsreader|EB Garamond|Libre Baskerville` cambia il serif di lettura.
+- `?bg=%23rrggbb` cambia il fondo carta (solo esadecimale a sei cifre).
+
+Gli override scrivono tutte le varianti di nome dei token
+(`--font-body`, `--font-serif`, `--serif`, `--font-display` e
+`--color-bg`, `--paper`, `--color-paper`, `--page`, `--cream`, `--reading`)
+ così funzionano anche se una pagina usa una convenzione diversa.
 
 ---
 
@@ -149,7 +168,7 @@ same `css/main.css` and `js/main.js`. The HTML provides:
 - Responsive design (mobile-first)
 - CSS Custom Properties for easy theming
 - External JavaScript for navigation and list-reveal animations
-- Preconnected Google Fonts (EB Garamond, Source Sans 3)
+- Preconnected Google Fonts (Newsreader, EB Garamond, Libre Baskerville, Source Sans 3)
 
 ### CSS Features
 
@@ -205,6 +224,7 @@ The implementation follows WCAG guidelines:
 Optimizations include:
 
 - Preconnected Google Fonts
+- Override di presentazione condiviso (`js/override.js`), applicato prima della prima pittura
 - Inline critical CSS
 - Efficient animations (transform and opacity only)
 - Responsive images (with aspect-ratio)
@@ -399,7 +419,7 @@ This design system and implementation is provided as-is for the Soglia magazine 
 ## Credits
 
 - **Design Direction**: Classic Mid-Century European Literary
-- **Typography**: EB Garamond, Source Sans 3 (Google Fonts)
+- **Typography**: Newsreader (default), EB Garamond e Libre Baskerville selezionabili, Source Sans 3 (Google Fonts)
 - **Inspiration**: Il Mulino, Les Temps Modernes, European intellectual journals
 - **Implementation**: HTML5, CSS3, Vanilla JavaScript
 

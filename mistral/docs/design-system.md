@@ -56,7 +56,7 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 
 ### Typefaces
 
-**Primary Serif**: *EB Garamond* (Google Fonts)
+**Primary Serif**: *Newsreader* (Google Fonts), con *EB Garamond* e *Libre Baskerville* come alternative selezionabili
 - Weights: 400 (Regular), 500 (Medium), 700 (Bold)
 - Styles: Normal, Italic
 - Character: Classic, readable, slightly condensed proportions
