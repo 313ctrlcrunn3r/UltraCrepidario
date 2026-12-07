@@ -14,8 +14,12 @@
    7. Dai numeri scorsi (registro)
    8. Poesia
    9. Pagina articolo
-  10. Colophon (footer)
-  11. Accessibilità e utilità
+   10. Colophon (footer)
+   11. Accessibilità e utilità
+   12. Navigazione: pagina corrente e icona di ricerca
+   13. Pagine di sezione (politica, prosa, poesia, archivio)
+   14. Ricerca
+   15. Pagina 404
    ========================================================================== */
 
 
@@ -535,7 +539,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 /* --------------------------------------------------------------------------
    8. Poesia
    --------------------------------------------------------------------------
-   I versi rispettano gli a capo originali (white-space: pre-line):
+   I versi rispettano gli a capi originali (white-space: pre-line):
    nel sorgente HTML vanno scritti flush a sinistra, senza indentazione.
    Nessuna cornice: solo il bianco della pagina.
    -------------------------------------------------------------------------- */
@@ -659,7 +663,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
   margin: 0;
 }
 
-/* Citazione evidence (pull quote) */
+/* Citazione in evidenza (pull quote) */
 .pull {
   font-size: 1.42rem;
   line-height: 1.5;
@@ -842,3 +846,154 @@ button:focus-visible {
 
 /* Corpo bloccato mentre il drawer è aperto (classe aggiunta da js/soglia.js) */
 body.has-locked-scroll { overflow: hidden; }
+
+
+/* --------------------------------------------------------------------------
+   12. Navigazione: pagina corrente e icona di ricerca
+   --------------------------------------------------------------------------
+   La pagina in cui ci si trova è segnata in HTML con aria-current="page"
+   (nella fascia di navigazione e nel drawer); qui la evidenziamo con
+   l'unico colore d'accento, senza graspetto né sottolineatura.
+   -------------------------------------------------------------------------- */
+
+.site-nav__link[aria-current="page"],
+.drawer__link[aria-current="page"] {
+  color: var(--accent);
+}
+
+/* Collegamento-icone: la lente di ricerca nella fascia di navigazione.
+   Il disegno si allinea al testo sans che lo circonda. */
+.site-nav__link--icon {
+  display: inline-flex;
+  align-items: center;
+  padding: .2rem 0;
+}
+
+.site-nav__link--icon svg { display: block; }
+
+
+/* --------------------------------------------------------------------------
+   13. Pagine di sezione (politica, prosa, poesia, archivio)
+   --------------------------------------------------------------------------
+   Ogni sezione apre con una testata breve: etichetta, titolo, una riga
+   di presentazione. I pezzi poi usano i componenti già esistenti
+   (hero, teaser, registro, poesia-block): nessun nuovo vocabolario.
+   -------------------------------------------------------------------------- */
+
+.section-head {
+  margin-top: 3rem;
+  max-width: 46rem;
+}
+
+.section-head__title {
+  font-size: clamp(2rem, 4.2vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  margin: .4rem 0 1.2rem;
+}
+
+.section-head__desc {
+  font-size: 1.22rem;
+  line-height: 1.55;
+  font-style: italic;
+  color: var(--ink-soft);
+  max-width: 44ch;
+  margin: 0;
+}
+
+/* Un mese nell'archivio: i titoli di sezione si susseguono, gli item
+   del registro restano quelli del componente esistente. */
+.mese { margin-top: 3.75rem; }
+
+
+/* --------------------------------------------------------------------------
+   14. Ricerca
+   --------------------------------------------------------------------------
+   Casella di ricerca: una riga, filetto sotto, bottone testuale.
+   L'etichetta è visibile, non un placeholder: serve anche a chi usa
+   il riconoscimento vocale o non vede il bordo del campo.
+   -------------------------------------------------------------------------- */
+
+.ricerca-block { margin-top: 3.25rem; }
+
+.search-form { max-width: 36rem; }
+
+.search-form__label {
+  display: block;
+  font-family: var(--sans);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 .55rem;
+}
+
+.search-form__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.25rem;
+  border-bottom: 2px solid var(--rule-strong);
+  padding-bottom: .6rem;
+}
+
+.search-form__input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.search-form__input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.search-form__button {
+  background: none;
+  border: 0;
+  padding: .35rem 0;
+  font-family: var(--sans);
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.search-form__button:hover { color: var(--ink); }
+
+.ricerca-nota {
+  margin: .9rem 0 0;
+  max-width: 52ch;
+}
+
+
+/* --------------------------------------------------------------------------
+   15. Pagina 404
+   -------------------------------------------------------------------------- */
+
+.notfound { margin-top: 6.5rem; }
+
+.notfound__title {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  margin: .4rem 0 1.4rem;
+}
+
+.notfound__text {
+  max-width: 46ch;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin: 0 0 1.8rem;
+}
