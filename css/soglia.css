@@ -1,0 +1,999 @@
+/* ==========================================================================
+   Soglia — foglio di stile della testata
+   --------------------------------------------------------------------------
+   Carta calda, inchiostro quasi nero, un solo accento rosso spento.
+   Nessun gradiente, nessuna ombra, nessun effetto decorativo.
+
+   Indice
+   1. Variabili e base
+   2. Tipografia di servizio (kicker, meta, sezioni)
+   3. Testata: wordmark e navigazione
+   4. Menu mobile (drawer)
+   5. Apertura (hero) — spread di copertina
+   6. In evidenza — composizione asimmetrica
+   7. Dai numeri scorsi (registro)
+   8. Poesia
+   9. Pagina articolo
+   10. Colophon (footer)
+   11. Accessibilità e utilità
+   12. Navigazione: pagina corrente e icona di ricerca
+   13. Pagine di sezione (politica, prosa, poesia, archivio)
+   14. Ricerca
+   15. Pagina 404
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. Variabili e base
+   -------------------------------------------------------------------------- */
+
+:root {
+  --paper:   #f3f0e9;                 /* fondo carta */
+  --ink:     #211f1c;                 /* inchiostro quasi nero */
+  --accent:  #8b2635;                 /* unico colore d'accento */
+
+  --rule:        rgba(33, 31, 28, .18);   /* filetti sottili */
+  --rule-strong: rgba(33, 31, 28, .55);   /* filetti decisi */
+  --ink-soft:    rgba(33, 31, 28, .88);   /* testo leggermente attenuato */
+  --muted:       rgba(33, 31, 28, .66);   /* testo di servizio */
+
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans:  -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+           "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);          /* corpo: serif, come sulla carta */
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* Bootstrap colora i collegamenti di blu (#0d6efd): è l'unico punto
+   in cui va piegato alla nostra tavolozza. Ogni link non altrimenti
+   stilizzato resta rosso spento, sottolineato. */
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+a:hover { color: var(--accent); }
+
+/* Bootstrap imposta un'ampiezza massima di 1320px da xxl in poi:
+   per una rivista è troppo largo. Fermiamo la gabbia a 1140px. */
+@media (min-width: 1400px) {
+  .container { max-width: 1140px; }
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
+
+
+/* --------------------------------------------------------------------------
+   2. Tipografia di servizio (kicker, meta, sezioni)
+   --------------------------------------------------------------------------
+   «Kicker»: etichetta di sezione in sans maiuscoletto, preceduta da un
+   breve filetto rosso. «Meta»: righe di servizio (firme, date, didascalie).
+   -------------------------------------------------------------------------- */
+
+.kicker {
+  font-family: var(--sans);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 .9rem;
+}
+
+.kicker::before {
+  content: "";
+  display: inline-block;
+  width: 1.3rem;
+  height: 1px;
+  background: var(--accent);
+  vertical-align: .32em;
+  margin-right: .55rem;
+}
+
+/* variante senza filetto, per gli elenchi fitti */
+.kicker--bare::before { content: none; }
+
+.meta {
+  font-family: var(--sans);
+  font-size: .8rem;
+  letter-spacing: .04em;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Titolo di sezione: maiuscoletto sans + filetto che prosegue a destra */
+.section-title {
+  font-family: var(--sans);
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin: 0 0 2.6rem;
+}
+
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule-strong);
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Testata: wordmark e navigazione
+   -------------------------------------------------------------------------- */
+
+.masthead {
+  padding: 2.75rem 0 1.9rem;
+  text-align: center;
+}
+
+.wordmark {
+  font-size: clamp(2.1rem, 5vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .34em;
+  padding-left: .34em;              /* riequilibra l'ultima lettera */
+  text-transform: uppercase;
+  margin: 0 0 .8rem;
+}
+
+.wordmark a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.wordmark a:hover { color: var(--accent); }
+
+.tagline {
+  font-family: var(--sans);
+  font-size: .7rem;
+  letter-spacing: .34em;
+  padding-left: .34em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Fascia di navigazione con filetti, come su una pagina stampata */
+.site-nav {
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-nav__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 3.4rem;
+}
+
+.site-nav__issue { justify-self: start; }
+
+.site-nav__links {
+  justify-self: center;
+  display: flex;
+  gap: 2.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav__link {
+  font-family: var(--sans);
+  font-size: .74rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .45em;
+}
+
+/* Pulsante che apre il menu mobile: visibile solo sotto lg */
+.burger {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  background: none;
+  border: 0;
+  padding: .8rem 0 .8rem .8rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.burger:hover { color: var(--accent); }
+
+.burger__label {
+  font-family: var(--sans);
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.burger svg { display: block; }
+
+@media (max-width: 991.98px) {
+  .site-nav__inner { grid-template-columns: 1fr; }
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Menu mobile (drawer)
+   --------------------------------------------------------------------------
+   Pannello che scorre da destra, fondo carta, filetto a sinistra.
+   L'apertura/chiusura è gestita da js/soglia.js.
+   -------------------------------------------------------------------------- */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1030;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: rgba(33, 31, 28, .32);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .32s ease, visibility 0s linear .32s;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1035;
+  width: min(82vw, 20rem);
+  background: var(--paper);
+  border-left: 1px solid var(--rule-strong);
+  padding: 0 1.75rem 1.75rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform .32s ease, visibility 0s linear .32s;
+}
+
+.scrim.is-open,
+.drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .32s ease, transform .32s ease;
+}
+
+.drawer.is-open { transform: none; }
+
+@media (min-width: 992px) {
+  /* Su desktop il drawer non serve mai */
+  .drawer, .scrim { display: none !important; }
+}
+
+.drawer__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0 1.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.drawer__label {
+  font-family: var(--sans);
+  font-size: .7rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.drawer__close {
+  background: none;
+  border: 0;
+  padding: .6rem 0 .6rem .6rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.drawer__close:hover { color: var(--accent); }
+
+.drawer__nav { padding: 1.6rem 0 2rem; }
+
+.drawer__link {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+  text-decoration: none;
+  padding: .55rem 0;
+}
+
+.drawer__link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.drawer__foot {
+  margin-top: auto;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.2rem;
+}
+
+.drawer__foot .meta { line-height: 1.7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim, .drawer { transition: none; }
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Apertura (hero) — spread di copertina
+   --------------------------------------------------------------------------
+   La fotografia occupa due terzi della pagina; il blocco del titolo
+   scivola sopra la stampa con fondo carta, come sull'apertura di un numero.
+   -------------------------------------------------------------------------- */
+
+.hero { margin-top: 2.5rem; }
+
+.hero__media img { width: 100%; }
+
+.hero__text { padding-top: 1.75rem; }
+
+.hero__title {
+  font-size: clamp(1.9rem, 3.1vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.005em;
+  text-wrap: balance;
+  margin: 0 0 1.1rem;
+}
+
+.hero__title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.hero__title a:hover { color: var(--accent); }
+
+.hero__standfirst {
+  font-size: 1.18rem;
+  line-height: 1.55;
+  font-style: italic;
+  max-width: 34ch;
+  margin: 0 0 1.35rem;
+}
+
+@media (min-width: 992px) {
+  .hero__text {
+    margin-left: -4.25rem;       /* il titolo scivola sulla fotografia */
+    margin-top: 2.75rem;
+    background: var(--paper);    /* la carta tiene dietro al testo */
+    padding: 1.6rem 0 0 2.1rem;
+    position: relative;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   6. In evidenza — composizione asimmetrica
+   --------------------------------------------------------------------------
+   Tre colonne di larghezza diversa (5/12, 3/12, 4/12), disassate verso il
+   basso; la colonna di poesia è solo testo. Sotto, una «nota» fuori asse.
+   -------------------------------------------------------------------------- */
+
+.evidenza { margin-top: 5.5rem; }
+
+.evidenza__row {
+  --bs-gutter-x: 2.75rem;         /* respiro tipografico tra le colonne */
+  align-items: flex-start;
+}
+
+.teaser__media { margin-bottom: 1.15rem; }
+
+.teaser__title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.22;
+  text-wrap: balance;
+  margin: 0 0 .75rem;
+}
+
+.teaser__title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.teaser__title a:hover { color: var(--accent); }
+
+.teaser__standfirst {
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  margin: 0 0 .95rem;
+}
+
+@media (min-width: 992px) {
+  .teaser--prosa .teaser__title { font-size: 1.65rem; }
+
+  .teaser--poesia { margin-top: 3.25rem; }     /* disassatura progressiva */
+  .teaser--poesia .teaser__title,
+  .teaser--politica .teaser__title { font-size: 1.35rem; }
+
+  .teaser--politica { margin-top: 6.75rem; }
+}
+
+/* La nota: striscia testuale fuori asse, chiusa da un filetto */
+.teaser--nota {
+  margin-top: 3.75rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.6rem;
+}
+
+.teaser--nota .teaser__title { font-size: 1.45rem; }
+
+.more-link { margin: .9rem 0 0; }
+
+.more-link a {
+  font-family: var(--sans);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(139, 38, 53, .4);
+  padding-bottom: .18rem;
+}
+
+.more-link a:hover { border-bottom-color: var(--accent); }
+
+
+/* --------------------------------------------------------------------------
+   7. Dai numeri scorsi (registro)
+   -------------------------------------------------------------------------- */
+
+.registro-block { margin-top: 5.5rem; }
+
+.registro {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.registro__item {
+  display: grid;
+  grid-template-areas: "date sezione titolo autore";
+  grid-template-columns: 9rem 5.5rem 1fr auto;
+  column-gap: 1.5rem;
+  align-items: baseline;
+  padding: 1.05rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.registro__item:last-child { border-bottom: 1px solid var(--rule); }
+
+.registro__date   { grid-area: date; }
+.registro__titolo { grid-area: titolo; }
+.registro__autore { grid-area: autore; justify-self: end; }
+
+.registro__item .kicker { grid-area: sezione; margin: 0; }
+
+.registro__titolo {
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.registro__titolo a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.registro__titolo a:hover { color: var(--accent); }
+
+@media (max-width: 767.98px) {
+  .registro__item {
+    grid-template-areas:
+      "date sezione"
+      "titolo titolo"
+      "autore autore";
+    grid-template-columns: 1fr auto;
+    row-gap: .3rem;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   8. Poesia
+   --------------------------------------------------------------------------
+   I versi rispettano gli a capi originali (white-space: pre-line):
+   nel sorgente HTML vanno scritti flush a sinistra, senza indentazione.
+   Nessuna cornice: solo il bianco della pagina.
+   -------------------------------------------------------------------------- */
+
+.poesia-block { margin-top: 5.5rem; }
+
+.poesia-block__inner {
+  max-width: 36ch;
+  margin-left: clamp(1rem, 14vw, 10rem);   /* ampio margine sinistro, come su un libro */
+}
+
+.poesia-block__title {
+  font-size: 1.45rem;
+  font-weight: 500;
+  margin: 0 0 1.25rem;
+}
+
+.poem {
+  white-space: pre-line;        /* gli a capi del sorgente sono significativi */
+  hyphens: none;
+  font-size: 1.12rem;
+  line-height: 1.66;
+  margin: 0 0 1.35rem;
+}
+
+.poem--excerpt { font-size: 1.05rem; }
+
+
+/* --------------------------------------------------------------------------
+   9. Pagina articolo
+   -------------------------------------------------------------------------- */
+
+/* Pagina articolo: la testata del pezzo e la colonna di lettura
+   condividono lo stesso scarto sinistro, così titoli e corpo filano. */
+.article {
+  --gabbia-articolo: 3.25rem;      /* gutter della riga dell'articolo */
+}
+
+.article__header {
+  margin-top: 3rem;
+  max-width: 50rem;
+  padding-left: calc(var(--gabbia-articolo) / 2);   /* allineato al corpo */
+}
+
+.article__title {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  margin: .4rem 0 1.4rem;
+}
+
+.article__standfirst {
+  font-size: 1.25rem;
+  line-height: 1.55;
+  font-style: italic;
+  color: var(--ink-soft);
+  max-width: 44ch;
+  margin: 0 0 1.6rem;
+}
+
+.article__byline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .35rem 2rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: .65rem 0;
+}
+
+.article__row {
+  --bs-gutter-x: var(--gabbia-articolo);
+  align-items: flex-start;       /* necessario perché lo sticky funzioni */
+  margin-top: 2.75rem;
+}
+
+/* Colonna di lettura: battuta di 62–68 caratteri */
+.article-body { max-width: 66ch; }
+
+.article-body p {
+  font-size: 1.125rem;
+  line-height: 1.85;
+  orphans: 3;
+  widows: 3;
+  margin: 0 0 1.4rem;
+}
+
+/* Capolettera: il primo carattere del saggio, in rosso, su tre righe */
+.article-body > p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.35em;
+  font-weight: 600;
+  line-height: .82;
+  padding: .06em .14em 0 0;
+  color: var(--accent);
+}
+
+/* Epigrafe: citazione spostata a destra, prima del corpo */
+.epigraph {
+  max-width: 30ch;
+  margin: 0 0 2.8rem auto;
+  border-left: 1px solid var(--rule-strong);
+  padding-left: 1.2rem;
+}
+
+.epigraph__text {
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 0 0 .5rem;
+}
+
+.epigraph__source {
+  font-family: var(--sans);
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Citazione evidence (pull quote) */
+.pull {
+  font-size: 1.42rem;
+  line-height: 1.5;
+  font-style: italic;
+  font-weight: 400;
+  border-left: 2px solid var(--accent);
+  padding: .3rem 0 .3rem 1.7rem;
+  margin: 2.6rem 0;
+  max-width: 34ch;
+}
+
+/* Tavola fotografica dentro l'articolo */
+.article__figure { margin: 2.8rem 0; }
+
+.article__figure img { width: 100%; }
+
+.article__figure figcaption {
+  font-family: var(--sans);
+  font-size: .78rem;
+  letter-spacing: .03em;
+  color: var(--muted);
+  padding-top: .6rem;
+  max-width: 64ch;
+}
+
+.article__bio {
+  font-style: italic;
+  font-size: .98rem;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 1.1rem;
+  margin: 2.4rem 0 0;
+}
+
+/* Barra laterale «Accanto»: quieta, resta ferma mentre si legge */
+.article__aside { font-size: .95rem; }
+
+@media (min-width: 992px) {
+  .article__aside {
+    position: sticky;
+    top: 2.25rem;
+  }
+}
+
+.aside-title {
+  font-family: var(--sans);
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 0 0 1.5rem;
+}
+
+.aside-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule-strong);
+}
+
+.aside-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.aside-list li { padding: 1.15rem 0; }
+
+.aside-list li + li { border-top: 1px solid var(--rule); }
+
+.aside-list li .kicker { margin-bottom: .5rem; }
+
+.aside-list__titolo {
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.32;
+  margin: 0 0 .4rem;
+}
+
+.aside-list__titolo a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.aside-list__titolo a:hover { color: var(--accent); }
+
+.aside-list .poem {
+  font-size: .98rem;
+  line-height: 1.6;
+  margin-bottom: .7rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   10. Colophon (footer)
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  margin-top: 6.5rem;
+  border-top: 2px solid var(--rule-strong);
+  padding: 2.6rem 0 3.2rem;
+  text-align: center;
+}
+
+.site-footer__word {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: .3em;
+  padding-left: .3em;
+  text-transform: uppercase;
+  margin: 0 0 .55rem;
+}
+
+.site-footer__line {
+  font-family: var(--sans);
+  font-size: .68rem;
+  letter-spacing: .3em;
+  padding-left: .3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.site-footer__colophon {
+  font-style: italic;
+  font-size: .95rem;
+  color: var(--muted);
+  margin: 1.5rem 0 0;
+}
+
+.site-footer__legal {
+  font-family: var(--sans);
+  font-size: .72rem;
+  color: var(--muted);
+  margin: 1.1rem 0 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   11. Accessibilità e utilità
+   -------------------------------------------------------------------------- */
+
+/* Salta al contenuto */
+.skip-link {
+  position: fixed;
+  top: .9rem;
+  left: .9rem;
+  z-index: 1080;
+  transform: translateY(-300%);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+  padding: .55rem 1rem;
+  font-family: var(--sans);
+  font-size: .8rem;
+  text-decoration: none;
+}
+
+.skip-link:focus { transform: none; }
+
+/* Anelli di messa a fuoco visibili e coerenti */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#content:focus { outline: none; }
+
+/* I collegamenti interni non finiscono sotto la testata */
+[id] { scroll-margin-top: 5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Corpo bloccato mentre il drawer è aperto (classe aggiunta da js/soglia.js) */
+body.has-locked-scroll { overflow: hidden; }
+
+
+/* --------------------------------------------------------------------------
+   12. Navigazione: pagina corrente e icona di ricerca
+   --------------------------------------------------------------------------
+   La pagina in cui ci si trova è segnata in HTML con aria-current="page"
+   (nella fascia di navigazione e nel drawer); qui la evidenziamo con
+   l'unico colore d'accento, senza graspetto né sottolineatura.
+   -------------------------------------------------------------------------- */
+
+.site-nav__link[aria-current="page"],
+.drawer__link[aria-current="page"] {
+  color: var(--accent);
+}
+
+/* Collegamento-icone: la lente di ricerca nella fascia di navigazione.
+   Il disegno si allinea al testo sans che lo circonda. */
+.site-nav__link--icon {
+  display: inline-flex;
+  align-items: center;
+  padding: .2rem 0;
+}
+
+.site-nav__link--icon svg { display: block; }
+
+
+/* --------------------------------------------------------------------------
+   13. Pagine di sezione (politica, prosa, poesia, archivio)
+   --------------------------------------------------------------------------
+   Ogni sezione apre con una testata breve: etichetta, titolo, una riga
+   di presentazione. I pezzi poi usano i componenti già esistenti
+   (hero, teaser, registro, poesia-block): nessun nuovo vocabolario.
+   -------------------------------------------------------------------------- */
+
+.section-head {
+  margin-top: 3rem;
+  max-width: 46rem;
+}
+
+.section-head__title {
+  font-size: clamp(2rem, 4.2vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  margin: .4rem 0 1.2rem;
+}
+
+.section-head__desc {
+  font-size: 1.22rem;
+  line-height: 1.55;
+  font-style: italic;
+  color: var(--ink-soft);
+  max-width: 44ch;
+  margin: 0;
+}
+
+/* Un mese nell'archivio: i titoli di sezione si susseguono, gli item
+   del registro restano quelli del componente esistente. */
+.mese { margin-top: 3.75rem; }
+
+
+/* --------------------------------------------------------------------------
+   14. Ricerca
+   --------------------------------------------------------------------------
+   Casella di ricerca: una riga, filetto sotto, bottone testuale.
+   L'etichetta è visibile, non un placeholder: serve anche a chi usa
+   il riconoscimento vocale o non vede il bordo del campo.
+   -------------------------------------------------------------------------- */
+
+.ricerca-block { margin-top: 3.25rem; }
+
+.search-form { max-width: 36rem; }
+
+.search-form__label {
+  display: block;
+  font-family: var(--sans);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 .55rem;
+}
+
+.search-form__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.25rem;
+  border-bottom: 2px solid var(--rule-strong);
+  padding-bottom: .6rem;
+}
+
+.search-form__input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.search-form__input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.search-form__button {
+  background: none;
+  border: 0;
+  padding: .35rem 0;
+  font-family: var(--sans);
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.search-form__button:hover { color: var(--ink); }
+
+.ricerca-nota {
+  margin: .9rem 0 0;
+  max-width: 52ch;
+}
+
+
+/* --------------------------------------------------------------------------
+   15. Pagina 404
+   -------------------------------------------------------------------------- */
+
+.notfound { margin-top: 6.5rem; }
+
+.notfound__title {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  margin: .4rem 0 1.4rem;
+}
+
+.notfound__text {
+  max-width: 46ch;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin: 0 0 1.8rem;
+}
