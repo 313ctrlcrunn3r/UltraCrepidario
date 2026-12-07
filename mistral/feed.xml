@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Soglia — Rivista Letteraria e Politica</title>
+    <link>https://soglia.example/</link>
+    <description>Politica, prosa e poesia: una rivista indipendente italiana.</description>
+    <language>it-it</language>
+    <copyright>© 2026 Soglia</copyright>
+    <lastBuildDate>Fri, 18 Dec 2026 08:00:00 +0100</lastBuildDate>
+    <atom:link href="https://soglia.example/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>La città che aspetta</title>
+      <link>https://soglia.example/articolo.html</link>
+      <guid isPermaLink="true">https://soglia.example/articolo.html</guid>
+      <description>Tre mesi nelle periferie italiane, dove la politica torna a essere parola prima che programma. Di Elena Mancuso.</description>
+      <category>Politica</category>
+      <pubDate>Fri, 18 Dec 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>La fine dell'illusione tecnocratica</title>
+      <link>https://soglia.example/articolo.html</link>
+      <guid isPermaLink="true">https://soglia.example/articolo.html</guid>
+      <description>La democrazia non può essere gestita come un'azienda. L'errore fondamentale dell'approccio tecnocratico alla politica. Di Guido Ferraris.</description>
+      <category>Politica</category>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Confini e umanità</title>
+      <link>https://soglia.example/articolo.html</link>
+      <guid isPermaLink="true">https://soglia.example/articolo.html</guid>
+      <description>Cronache dal Mediterraneo: storie di migrazione, speranza e resistenza umana. Di Sara Vinardi.</description>
+      <category>Politica</category>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>L'attesa</title>
+      <link>https://soglia.example/articolo.html</link>
+      <guid isPermaLink="true">https://soglia.example/articolo.html</guid>
+      <description>Un racconto inedito che esplora i temi dell'attesa, della memoria e della trasformazione interiore. Di Elena Mancuso.</description>
+      <category>Prosa</category>
+      <pubDate>Sat, 05 Dec 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>La letteratura come resistenza</title>
+      <link>https://soglia.example/articolo.html</link>
+      <guid isPermaLink="true">https://soglia.example/articolo.html</guid>
+      <description>In un tempo di appiattimento culturale, la letteratura rimane l'ultimo baluardo della complessità umana. Di Tommaso Ricci.</description>
+      <category>Prosa</category>
+      <pubDate>Thu, 03 Dec 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Il mare d'inverno</title>
+      <link>https://soglia.example/articolo.html</link>
+      <guid isPermaLink="true">https://soglia.example/articolo.html</guid>
+      <description>Appunti da una costa fuori stagione: il paesaggio come forma dell'attesa. Di Ada Bonfanti.</description>
+      <category>Prosa</category>
+      <pubDate>Fri, 20 Nov 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Il voto che non cambia niente, e invece cambia</title>
+      <link>https://soglia.example/articolo.html</link>
+      <guid isPermaLink="true">https://soglia.example/articolo.html</guid>
+      <description>Sull'astensione come forma ambigua di razionalità politica, tra rassegnazione e protesta. Di Elena Mancuso.</description>
+      <category>Politica</category>
+      <pubDate>Mon, 02 Nov 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Mattina a Milano</title>
+      <link>https://soglia.example/poesia.html</link>
+      <guid isPermaLink="true">https://soglia.example/poesia.html</guid>
+      <description>Una poesia di Ada Bonfanti.</description>
+      <category>Poesia</category>
+      <pubDate>Thu, 01 Oct 2026 08:00:00 +0200</pubDate>
+    </item>
+  </channel>
+</rss>

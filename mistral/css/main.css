@@ -1,6 +1,8 @@
 /* ========================================
    SOGLIA MAGAZINE - DESIGN IMPLEMENTATION
    Style: Classic Mid-Century European Literary
+   All component values come from the :root
+   tokens documented in docs/design-system.md
    ======================================== */
 
 /* ========================================
@@ -38,9 +40,11 @@
 --text-2xl: calc(var(--text-xl) * var(--scale-ratio));
 --text-3xl: calc(var(--text-2xl) * var(--scale-ratio));
 --text-4xl: calc(var(--text-3xl) * var(--scale-ratio));
+--text-5xl: calc(var(--text-4xl) * var(--scale-ratio));
 
-/* Optimal measure: ~65 characters */
+/* Optimal measures: ~65 characters body, ~50 characters poetry */
 --measure: 65ch;
+--measure-narrow: 50ch;
 
 /* Spacing */
 --space-xxs: 0.5rem;
@@ -107,12 +111,37 @@ body::before {
 content: '';
 position: fixed;
 inset: 0;
-background: 
+background:
     radial-gradient(circle at 50% 50%, rgba(0,0,0,0.02) 0.5px, transparent 0.5px),
     radial-gradient(circle at 50% 50%, rgba(0,0,0,0.02) 0.5px, transparent 0.5px);
 background-size: 20px 20px, 25px 25px;
 pointer-events: none;
 z-index: -1;
+}
+
+/* Focus visibility: 2px red outline (documented) */
+:focus-visible {
+outline: var(--border-medium) solid var(--color-accent);
+outline-offset: 3px;
+}
+
+/* Skip link (hidden until focused) */
+.skip-link {
+position: absolute;
+left: -9999px;
+z-index: 200;
+}
+
+.skip-link:focus {
+position: fixed;
+top: var(--space-xxs);
+left: var(--space-xxs);
+background-color: var(--color-paper);
+color: var(--color-ink);
+font-family: var(--font-sans);
+font-size: var(--text-xs);
+padding: var(--space-xxs) var(--space-xs);
+border: var(--border-thin) solid var(--color-accent);
 }
 
 /* ========================================
@@ -470,7 +499,7 @@ visibility: visible;
 }
 
 /* ========================================
-   HERO SECTION
+   HERO SECTION (homepage)
    ======================================== */
 .hero {
 position: relative;
@@ -553,6 +582,132 @@ z-index: 0;
 .hero-image {
     display: none;
 }
+}
+
+/* ========================================
+   ARTICLE PAGE
+   ======================================== */
+.article-hero {
+padding: var(--space-xl) 0 var(--space-lg);
+}
+
+.article-hero-category {
+font-family: var(--font-sans);
+font-size: var(--text-xs);
+font-weight: 600;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(--color-accent);
+margin-bottom: var(--space-sm);
+}
+
+.article-hero-title {
+font-family: var(--font-serif);
+font-size: var(--text-4xl);
+font-weight: 500;
+line-height: 1.15;
+letter-spacing: -0.01em;
+margin-bottom: var(--space-sm);
+}
+
+.article-hero-standfirst {
+font-size: var(--text-lg);
+line-height: 1.7;
+color: var(--color-ink-80);
+max-width: var(--measure-narrow);
+margin-bottom: var(--space-md);
+}
+
+.article-hero-meta {
+display: flex;
+flex-wrap: wrap;
+gap: var(--space-sm);
+margin-bottom: var(--space-lg);
+}
+
+.article-hero-meta span {
+font-family: var(--font-sans);
+font-size: var(--text-xs);
+color: var(--color-ink-50);
+letter-spacing: 0.05em;
+}
+
+.article-hero-image {
+width: 100%;
+height: auto;
+border: var(--border-thin) solid var(--color-warm-gray);
+}
+
+.article-figure {
+margin: var(--space-xl) 0;
+}
+
+.article-figure-caption {
+display: block;
+margin-top: var(--space-xxs);
+font-family: var(--font-sans);
+font-size: var(--text-xs);
+color: var(--color-ink-50);
+letter-spacing: 0.02em;
+}
+
+.article-body {
+max-width: var(--measure);
+}
+
+.article-body p {
+max-width: none;
+}
+
+/* Drop cap on the opening paragraph */
+.article-body > p:first-of-type::first-letter {
+float: left;
+font-size: var(--text-5xl);
+line-height: 0.85;
+font-weight: 700;
+color: var(--color-accent);
+padding-right: var(--space-xxs);
+}
+
+/* Poetry inside an article */
+.article-body .poetry-block {
+margin: var(--space-xl) auto;
+max-width: var(--measure-narrow);
+text-align: left;
+}
+
+.article-footer {
+margin-top: var(--space-xl);
+padding-top: var(--space-md);
+border-top: var(--border-thin) solid var(--color-warm-gray);
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: baseline;
+gap: var(--space-sm);
+}
+
+.article-footer-meta {
+display: flex;
+flex-wrap: wrap;
+gap: var(--space-sm);
+font-family: var(--font-sans);
+font-size: var(--text-xs);
+color: var(--color-ink-50);
+letter-spacing: 0.02em;
+}
+
+.article-footer a {
+font-family: var(--font-sans);
+font-size: var(--text-xs);
+font-weight: 600;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+color: var(--color-accent);
+}
+
+.article-footer a:hover {
+color: var(--color-accent-light);
 }
 
 /* ========================================
@@ -669,6 +824,268 @@ font-size: var(--text-2xl);
 }
 
 /* ========================================
+   SECTION LIST (compact vertical entries)
+   ======================================== */
+.section-list {
+list-style: none;
+display: flex;
+flex-direction: column;
+}
+
+.section-list-item {
+padding: var(--space-md) 0;
+border-top: var(--border-thin) solid var(--color-warm-gray);
+}
+
+.section-list-item:last-child {
+border-bottom: var(--border-thin) solid var(--color-warm-gray);
+}
+
+.section-list-item-category {
+display: block;
+font-family: var(--font-sans);
+font-size: var(--text-xs);
+font-weight: 600;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+color: var(--color-accent);
+margin-bottom: var(--space-xxs);
+}
+
+.section-list-item-title {
+font-family: var(--font-serif);
+font-size: var(--text-lg);
+font-weight: 500;
+line-height: 1.25;
+}
+
+.section-list-item-title a:hover {
+color: var(--color-accent);
+}
+
+.section-list-item-excerpt {
+color: var(--color-ink-80);
+margin-top: var(--space-xxs);
+}
+
+.section-list-item-meta {
+display: flex;
+flex-wrap: wrap;
+gap: var(--space-sm);
+margin-top: var(--space-xxs);
+font-family: var(--font-sans);
+font-size: var(--text-xs);
+color: var(--color-ink-50);
+letter-spacing: 0.02em;
+}
+
+/* ========================================
+   ARCHIVE ROW (compact list rows)
+   ======================================== */
+.archive-list {
+list-style: none;
+border-top: var(--border-medium) solid var(--color-ink);
+}
+
+.archive-row {
+display: grid;
+grid-template-columns: 1fr;
+gap: var(--space-xxs);
+padding: var(--space-md) 0;
+border-bottom: var(--border-thin) solid var(--color-warm-gray);
+}
+
+@media (min-width: 768px) {
+.archive-row {
+    grid-template-columns: 8rem 1fr auto;
+    align-items: baseline;
+    gap: var(--space-md);
+}
+}
+
+.archive-row-date {
+font-family: var(--font-sans);
+font-size: var(--text-xs);
+color: var(--color-ink-50);
+letter-spacing: 0.02em;
+}
+
+.archive-row-title {
+font-family: var(--font-serif);
+font-size: var(--text-md);
+font-weight: 500;
+line-height: 1.3;
+}
+
+.archive-row-title a:hover {
+color: var(--color-accent);
+}
+
+.archive-row-meta {
+font-family: var(--font-sans);
+font-size: var(--text-xs);
+color: var(--color-ink-50);
+letter-spacing: 0.02em;
+text-align: right;
+}
+
+/* ========================================
+   AUTHOR CARD
+   ======================================== */
+.author-card {
+display: flex;
+gap: var(--space-md);
+padding: var(--space-md);
+border: var(--border-thin) solid var(--color-warm-gray);
+}
+
+.author-card-avatar {
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+width: var(--space-xl);
+height: var(--space-xl);
+background-color: var(--color-warm-gray);
+color: var(--color-accent);
+font-family: var(--font-serif);
+font-size: var(--text-lg);
+font-weight: 700;
+}
+
+.author-card-name {
+font-family: var(--font-serif);
+font-size: var(--text-md);
+font-weight: 700;
+line-height: 1.3;
+}
+
+.author-card-role {
+display: block;
+font-family: var(--font-sans);
+font-size: var(--text-xs);
+font-weight: 600;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+color: var(--color-ink-50);
+margin-bottom: var(--space-xxs);
+}
+
+.author-card-bio {
+color: var(--color-ink-80);
+max-width: var(--measure-narrow);
+margin-top: var(--space-xxs);
+margin-bottom: 0;
+}
+
+/* ========================================
+   SEARCH (form + results container)
+   ======================================== */
+.search-form {
+display: flex;
+gap: var(--space-xxs);
+max-width: var(--measure);
+margin-bottom: var(--space-lg);
+}
+
+.search-input {
+flex: 1;
+min-width: 0;
+font-family: var(--font-serif);
+font-size: var(--text-md);
+color: var(--color-ink);
+background-color: var(--color-paper);
+border: var(--border-thin) solid var(--color-warm-gray);
+padding: var(--space-xxs) var(--space-xs);
+}
+
+.search-input:focus {
+border-color: var(--color-accent);
+outline: var(--border-medium) solid var(--color-accent);
+outline-offset: 3px;
+}
+
+.search-submit {
+font-family: var(--font-sans);
+font-size: var(--text-xs);
+font-weight: 600;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+color: var(--color-paper);
+background-color: var(--color-accent);
+border: none;
+padding: var(--space-xxs) var(--space-md);
+cursor: pointer;
+transition: background-color 0.2s ease-out;
+}
+
+.search-submit:hover {
+background-color: var(--color-accent-light);
+}
+
+.search-submit:active {
+background-color: var(--color-accent-dark);
+}
+
+.search-result-summary {
+font-family: var(--font-sans);
+font-size: var(--text-xs);
+color: var(--color-ink-50);
+letter-spacing: 0.02em;
+margin-bottom: var(--space-lg);
+}
+
+.search-results {
+display: flex;
+flex-direction: column;
+gap: var(--space-xl);
+}
+
+/* ========================================
+   ERROR STATE (404)
+   ======================================== */
+.error-state {
+text-align: center;
+padding: var(--space-3xl) 0;
+}
+
+.error-state-code {
+font-family: var(--font-serif);
+font-size: var(--text-5xl);
+font-weight: 700;
+line-height: 1;
+color: var(--color-warm-gray);
+}
+
+.error-state-title {
+font-size: var(--text-2xl);
+margin: var(--space-md) 0 var(--space-sm);
+}
+
+.error-state-message {
+color: var(--color-ink-80);
+max-width: var(--measure-narrow);
+margin: 0 auto var(--space-lg);
+}
+
+/* ========================================
+   FEED LINK (RSS / syndication)
+   ======================================== */
+.feed-link {
+font-family: var(--font-sans);
+font-size: var(--text-xs);
+font-weight: 600;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+color: var(--color-ink-50);
+display: inline-block;
+}
+
+.feed-link:hover {
+color: var(--color-accent);
+}
+
+/* ========================================
    POETRY SECTION
    ======================================== */
 .poetry-section {
@@ -677,7 +1094,7 @@ padding: var(--space-3xl) 0;
 }
 
 .poetry-container {
-max-width: 50ch;
+max-width: var(--measure-narrow);
 margin: 0 auto;
 text-align: center;
 }
@@ -787,7 +1204,12 @@ color: var(--color-accent);
 
 /* ========================================
    ANIMATIONS
+   Only list containers (class "reveal")
+   are observed and animated — never
+   individual cards. The observer is skipped
+   entirely under prefers-reduced-motion.
    ======================================== */
+
 /* Fade in on page load */
 @keyframes fadeIn {
 from {
@@ -802,7 +1224,7 @@ body {
 animation: fadeIn 0.5s ease-out;
 }
 
-/* Slide up for section headers */
+/* Slide up for revealed list containers */
 @keyframes slideUp {
 from {
     opacity: 0;
@@ -814,24 +1236,14 @@ to {
 }
 }
 
-.section-header,
-.article-card,
-.poetry-block {
+/* Hidden state applies only when JS is running
+   (html.js) so content is never lost without JS */
+html.js .reveal {
 opacity: 0;
 transform: translateY(20px);
 animation: slideUp 0.6s ease-out forwards;
+animation-play-state: paused;
 }
-
-/* Stagger animations */
-.article-card:nth-child(1) { animation-delay: 0.1s; }
-.article-card:nth-child(2) { animation-delay: 0.2s; }
-.article-card:nth-child(3) { animation-delay: 0.3s; }
-.article-card:nth-child(4) { animation-delay: 0.4s; }
-.article-card:nth-child(5) { animation-delay: 0.5s; }
-.article-card:nth-child(6) { animation-delay: 0.6s; }
-
-.poetry-block:nth-child(1) { animation-delay: 0.1s; }
-.poetry-block:nth-child(2) { animation-delay: 0.2s; }
 
 /* Underline animation for links */
 @keyframes underlineGrow {
@@ -847,7 +1259,8 @@ to {
 }
 }
 
-/* Reduced motion */
+/* Reduced motion: kill animations and force
+   reveal containers fully visible */
 @media (prefers-reduced-motion: reduce) {
 *,
 *::before,
@@ -855,6 +1268,12 @@ to {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+}
+
+html.js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
 }
 }
 
@@ -889,7 +1308,7 @@ body::before {
 
 a::after {
     content: ' (' attr(href) ') ';
-    font-size: 0.8em;
-    color: #666;
+    font-size: var(--text-xs);
+    color: var(--color-ink-50);
 }
 }

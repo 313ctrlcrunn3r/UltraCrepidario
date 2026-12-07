@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Errore 404: la pagina richiesta non esiste su Soglia, rivista letteraria e politica indipendente.">
+    <title>Pagina non trovata — Soglia</title>
+    <link rel="alternate" type="application/rss+xml" title="Soglia — RSS" href="feed.xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <a class="skip-link" href="#contenuto">Salta al contenuto</a>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Mobile Drawer Navigation -->
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Navigazione mobile">
+        <div class="mobile-drawer-nav">
+            <a href="politica.html">Politica</a>
+            <a href="prosa.html">Prosa</a>
+            <a href="poesia.html">Poesia</a>
+            <a href="archivio.html">Archivio</a>
+            <a href="chi-siamo.html">Chi siamo</a>
+            <a href="ricerca.html">Ricerca</a>
+        </div>
+    </nav>
+
+    <!-- Navigation Container -->
+    <header class="nav-container">
+        <div class="masthead">
+            <a href="index.html" class="masthead-wordmark">Soglia</a>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav" aria-label="Navigazione principale">
+                <a href="politica.html">Politica</a>
+                <a href="prosa.html">Prosa</a>
+                <a href="poesia.html">Poesia</a>
+                <a href="archivio.html">Archivio</a>
+                <a href="chi-siamo.html">Chi siamo</a>
+                <a href="ricerca.html">Ricerca</a>
+            </nav>
+
+            <!-- Mobile Navigation Toggle -->
+            <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="contenuto">
+        <section class="section">
+            <div class="container">
+                <div class="error-state" role="alert">
+                    <div class="error-state-code" aria-hidden="true">404</div>
+                    <h1 class="error-state-title">Questa pagina non esiste</h1>
+                    <p class="error-state-message">
+                        Il link che hai seguito non porta da nessuna parte, oppure l’articolo
+                        è stato spostato. Puoi tornare alla pagina iniziale, cercare negli
+                        articoli o consultare l’archivio.
+                    </p>
+                    <p>
+                        <a href="index.html" class="link-underline">Torna all’inizio</a>
+                        &nbsp;·&nbsp;
+                        <a href="ricerca.html" class="link-underline">Cerca</a>
+                        &nbsp;·&nbsp;
+                        <a href="archivio.html" class="link-underline">Archivio</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-wordmark">Soglia</div>
+                    <p class="footer-tagline">Rivista letteraria e politica indipendente</p>
+                </div>
+                <div class="footer-links">
+                    <a href="archivio.html">Archivio</a>
+                    <a href="chi-siamo.html">Chi siamo</a>
+                    <a href="ricerca.html">Ricerca</a>
+                    <a href="feed.xml" class="feed-link">RSS</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js" defer></script>
+</body>
+</html>

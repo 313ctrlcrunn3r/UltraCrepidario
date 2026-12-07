@@ -246,6 +246,69 @@ Poetry:        ~50 characters per line (centered)
 
 ---
 
+### Section List (v2.0)
+```
+──────────────────────────────────────────
+COMMENTO
+Il linguaggio perduto della sinistra
+Come la sinistra ha smarrito la capacità...
+di Marco Revelli · 10 Dic 2026 · 6 min
+──────────────────────────────────────────
+```
+└─ Vertical entries, warm-gray 1px separators
+└─ Category: Source Sans 3, uppercase, #8b2635
+└─ Title: serif, `--text-lg`; hover → #8b2635
+└─ Meta: `--text-xs`, #8a8a8a
+
+### Archive Row (v2.0)
+```
+18 Dic 2026 │ La città che aspetta │ Politica · E. Mancuso
+──────────────────────────────────────────────────────
+```
+└─ Grid `8rem 1fr auto` from 768px, stacked on mobile
+└─ List top border: 2px #1a1a1a; rows: 1px #e8e0d5
+└─ Title link hover → #8b2635
+
+### Author Card (v2.0)
+```
++--------------------------------------------------+
+| [EM]  REDAZIONE · POLITICA                       |
+|       Elena Mancuso                              |
+|       Scrive di periferie, lavoro e...           |
++--------------------------------------------------+
+```
+└─ Avatar: warm-gray square, serif initials in #8b2635
+└─ Bio: ink 80%, max-width `--measure-narrow` (50ch)
+└─ Static component (non-interactive)
+
+### Search Result & Search Form (v2.0)
+```
+[ Cerca negli articoli…          ] [ CERCA ]
+12 risultati per «periferia» — ordinati per data
+[ article-card ] [ article-card ] [ article-card ]
+```
+└─ Input: paper bg, 1px #e8e0d5; focus → #8b2635 border + outline
+└─ Submit: #8b2635 bg → hover #a54857 → active #6b1e2a
+└─ Results reuse the documented `.article-card`
+
+### Error State (v2.0)
+```
+        404   (warm gray, --text-5xl)
+  Questa pagina non esiste
+  Il link che hai seguito non porta...
+  Torna all'inizio · Cerca · Archivio
+```
+└─ Centered, typographic, no illustration
+└─ Message: ink 80%, `--measure-narrow`
+└─ Recovery links: global hover/focus states
+
+### Feed Link (v2.0)
+```
+RSS
+```
+└─ Source Sans 3, `--text-xs`, 600, uppercase, 0.05em
+└─ Default #8a8a8a → hover #8b2635
+
 ## Photography Guidelines
 
 ### Style
@@ -311,15 +374,20 @@ Poetry:        ~50 characters per line (centered)
 | Element | Animation | Duration | Trigger |
 |---------|-----------|----------|---------|
 | Page Load | Fade in | 0.5s | On load |
-| Section Header | Slide up + fade | 0.6s | Intersection Observer |
-| Article Card | Slide up + fade | 0.6s (staggered) | Intersection Observer |
+| List container (`.reveal`) | Slide up + fade | 0.6s | Intersection Observer |
 | Link Underline | Grow from center | 0.2s | Hover |
 | Mobile Drawer | Slide from left | 0.3s | Click |
-| Image Load | Fade in + scale | 0.4s | Load |
 
-### Staggering
-- Article cards: 0.1s delay per card (max 0.6s)
-- Poetry blocks: 0.1s delay per block
+### Reveal scope (v2.0)
+- The Intersection Observer watches **list containers only**
+  (`.article-grid`, `.section-list`, `.archive-list`, `.search-results`,
+  `.poetry-container`) — never individual cards
+- Each container animates as a single unit (no per-card staggering)
+- Containers carry the `reveal` class; the hidden state only applies when
+  `html.js` is set, so content stays visible without JavaScript
+- **`prefers-reduced-motion`**: the observer is skipped entirely in JS, and
+  the CSS forces `.reveal` containers fully visible (`animation: none`,
+  `opacity: 1`)
 
 ### Reduced Motion
 - Respect `prefers-reduced-motion`
@@ -424,9 +492,10 @@ soglia/
 | Version | Date | Changes |
 |---------|------|---------|
 | 1.0 | 2024 | Initial style guide for Classic Mid-Century direction |
+| 2.0 | December 2026 | Added Section List, Archive Row, Author Card, Search Result, Error State, Feed Link; article-page patterns; reveal animation moved to list containers only; token extensions `--text-5xl` and `--measure-narrow` |
 
 ---
 
 *Document maintained by: Design Team*  
-*Last Updated: 2024*  
-*Next Review: Q1 2025*
+*Last Updated: December 2026*  
+*Next Review: Q1 2027*

@@ -15,13 +15,24 @@ This repository contains the complete design system, visual style guide, and fro
 ## Project Structure
 
 ```
-soglia/
-├── index.html                    # Main HTML implementation
+mistral/
+├── index.html                    # Homepage (hero + sections)
+├── articolo.html                 # Article template (v2.0)
+├── politica.html                 # Section page (v2.0)
+├── prosa.html                    # Section page (v2.0)
+├── poesia.html                   # Section page (v2.0)
+├── archivio.html                 # Archive rows (v2.0)
+├── autore.html                   # Author card + articles (v2.0)
+├── chi-siamo.html                # Mission, redazione, colophon (v2.0)
+├── ricerca.html                  # Static search mock (v2.0)
+├── 404.html                      # Error state (v2.0)
+├── feed.xml                      # Static RSS 2.0 feed (v2.0)
 ├── README.md                     # This file
-├── css/                          # CSS stylesheets (to be extracted)
-├── js/                           # JavaScript files (to be extracted)
-├── images/                       # Image assets
-├── fonts/                        # Custom fonts (optional)
+├── css/
+│   └── main.css                  # Tokens + components (already external)
+├── js/
+│   └── main.js                   # Nav, smooth scroll, list reveal (already external)
+├── images/                       # Optional local images (photos live in ../assets/img/)
 └── docs/
     ├── design-system.md         # Complete design system specification
     └── visual-style-guide.md     # Quick reference visual guide
@@ -71,18 +82,18 @@ npx http-server soglia -p 8000
 To work with the code:
 
 1. **Clone or download** this repository
-2. **Install dependencies** (if extracting CSS/JS):
+2. **Run development server**:
    ```bash
-   npm install
-   ```
-3. **Run development server**:
-   ```bash
-   # Simple Python server
+   # Simple Python server (from the repository root)
    python -m http.server 8000
-   
+   # Then visit: http://localhost:8000/mistral/
+
    # Or with live reload (requires npm)
-   npx live-server soglia
+   npx live-server mistral
    ```
+
+No build step is required: `css/main.css` and `js/main.js` are already
+external files linked from every page.
 
 ---
 
@@ -129,28 +140,37 @@ The complete design system is documented in `docs/design-system.md`. Here's a qu
 
 ### HTML Structure
 
-The `index.html` file contains a complete, self-contained implementation with:
+Every page (`index.html`, `articolo.html`, the section pages, `archivio.html`,
+`autore.html`, `chi-siamo.html`, `ricerca.html`, `404.html`) shares the same
+masthead (including the Ricerca link), footer and RSS link, and links the
+same `css/main.css` and `js/main.js`. The HTML provides:
 
 - Semantic HTML5 structure
 - Responsive design (mobile-first)
 - CSS Custom Properties for easy theming
-- Inline JavaScript for navigation and animations
-- Preloaded Google Fonts (EB Garamond, Source Sans 3)
+- External JavaScript for navigation and list-reveal animations
+- Preconnected Google Fonts (EB Garamond, Source Sans 3)
 
 ### CSS Features
 
-- **Modular Scale**: 1.250 major third for typography
+- **Modular Scale**: 1.250 major third for typography (with documented
+  `--text-5xl` extension)
+- **Measures**: `--measure` (~65ch body) and `--measure-narrow` (50ch poetry)
 - **Responsive Grid**: 12-column asymmetric layout
+- **Component Library**: article hero/body, section list, archive rows,
+  author card, search form + results, error state, feed link — all token-driven
 - **Paper Texture**: Subtle noise overlay
-- **Animations**: Fade-in, slide-up, underline growth
-- **Reduced Motion**: Respects user preferences
+- **Animations**: Fade-in, container-level slide-up reveal, underline growth
+- **Reduced Motion**: Respects user preferences (observer skipped, containers
+  forced visible)
 - **Print Styles**: Optimized for printing
 
 ### JavaScript Features
 
 - Mobile navigation drawer with overlay
-- Smooth scroll for anchor links
-- Intersection Observer for scroll animations
+- Smooth scroll for in-page anchor links
+- Intersection Observer for scroll animations on **list containers only**
+  (`.reveal` class), skipped entirely under `prefers-reduced-motion`
 - Keyboard navigation support (Escape to close drawer)
 
 ---
@@ -270,22 +290,25 @@ Each article should include:
 
 ### Adding New Pages
 
-1. Copy `index.html` structure
+1. Copy `articolo.html` or a section page as the starting structure
 2. Update metadata (title, description)
-3. Add content in appropriate sections
+3. Add content using the documented components
 4. Link from navigation if needed
 
-### Extracting CSS/JS
+### CSS/JS
 
-For production, extract inline styles to separate files:
+`css/main.css` and `js/main.js` already exist as external files and are
+linked from every page:
 
-1. Create `css/main.css` from `<style>` tag
-2. Create `js/main.js` from `<script>` tag
-3. Link in HTML:
-   ```html
-   <link rel="stylesheet" href="css/main.css">
-   <script src="js/main.js" defer></script>
-   ```
+```html
+<link rel="stylesheet" href="css/main.css">
+<script src="js/main.js" defer></script>
+```
+
+Every new visual value must go through a CSS custom property from `:root` —
+no raw hex values in component rules. If a component needs a size that does
+not exist in the scale, extend the scale in `:root` and document the
+extension in `docs/design-system.md` before using it.
 
 ### Build Process (Optional)
 
@@ -391,5 +414,5 @@ For questions or issues:
 
 ---
 
-*Last Updated: 2024*  
-*Version: 1.0.0*
+*Last Updated: December 2026*  
+*Version: 2.0.0*
