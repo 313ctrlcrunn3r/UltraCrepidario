@@ -25,28 +25,9 @@
       background: var(--color-bg);
     }
   </style>
-  <script>
-  (function () {
-    var q = new URLSearchParams(location.search);
-    var f = q.get("font");
-    var b = q.get("bg");
-    if (f && /^(Newsreader|EB Garamond|Libre Baskerville)$/.test(f)) {
-      var s = document.createElement("style");
-      s.textContent = ":root{--font-body:'" + f + "',Georgia,serif;" +
-        "--font-serif:'" + f + "',Georgia,serif;" +
-        "--serif:'" + f + "',Georgia,serif;" +
-        "--font-display:'" + f + "',Georgia,serif;}";
-      document.head.appendChild(s);
-    }
-    if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
-      var p = document.createElement("style");
-      p.textContent = ":root{--color-bg:" + b + ";" +
-        "--paper:" + b + ";--color-paper:" + b + ";--page:" + b + ";" +
-        "--cream:" + b + ";--reading:" + b + ";}";
-      document.head.appendChild(p);
-    }
-  })();
-  </script>
+
+  <!-- Override condiviso (?font= / ?bg=): la logica vive ora in js/override.js -->
+  <script src="js/override.js"></script>
 </head>
 <body>
 
@@ -65,11 +46,18 @@
       <div class="container site-nav__inner">
         <p class="site-nav__issue meta d-none d-lg-block">Anno II · Numero 6 · Autunno 2026</p>
 
-        <!-- Sezioni: sostituire gli ancori con gli URL delle sezioni (Hugo) -->
+        <!-- Sezioni e strumenti; la lente apre la pagina di ricerca -->
         <nav class="site-nav__links d-none d-lg-flex" aria-label="Sezioni del sito">
-          <a class="site-nav__link" href="index.html#politica">Politica</a>
-          <a class="site-nav__link" href="index.html#prosa">Prosa</a>
-          <a class="site-nav__link" href="index.html#poesia">Poesia</a>
+          <a class="site-nav__link" href="politica.html">Politica</a>
+          <a class="site-nav__link" href="prosa.html">Prosa</a>
+          <a class="site-nav__link" href="poesia.html">Poesia</a>
+          <a class="site-nav__link" href="archivio.html">Archivio</a>
+          <a class="site-nav__link site-nav__link--icon" href="ricerca.html" aria-label="Ricerca nel sito">
+            <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true" focusable="false">
+              <circle cx="6.5" cy="6.5" r="4.75" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <path d="M10.2 10.2L14 14" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            </svg>
+          </a>
         </nav>
 
         <button class="burger d-lg-none" type="button" aria-controls="menu-mobile" aria-expanded="false" data-menu-toggle>
@@ -135,8 +123,8 @@
               <p>Alle sei di sera il quartiere si accende in ordine sparso: prima le cucine, poi i televisori, infine le lampade da lettura di chi invecchia bene. Il caseggiato di fronte resta quasi al buio, con poche finestre accese a contarsi dall'esterno. È un censimento che si fa a occhio, dalle cucine degli altri, una fila di presenze che dice, per sottrazione, dove il palazzo ha smesso di abitare. Nessuno conta meglio di chi abita davanti.</p>
 
               <figure class="article__figure">
-                <img src="../assets/img/finestre-notte.jpg" alt="Facciata scura di un edificio di notte, con poche finestre accese." width="1260" height="637">
-                <figcaption>Il caseggio di fronte, ore diciotto. Le finestre accese si contano a occhio, dalle cucine degli altri. Fotografia dell'autrice.</figcaption>
+                <img src="img/finestre-notte.jpg" alt="Facciata scura di un edificio di notte, con poche finestre accese." width="1260" height="637">
+                <figcaption>Il caseggiato di fronte, ore diciotto. Le finestre accese si contano a occhio, dalle cucine degli altri. Fotografia dell'autrice.</figcaption>
               </figure>
 
               <p>Il geometra chiude il cancello alle sette e si scusa due volte: per l'ora, e per quello che chiama «il discorso che faccio a tutti». Non è un discorso, è una frase: «Contarla, questa città, non serve a niente». Forse. Ma un paesaggio comincia esattamente da ciò che non si vede più: il negozio diventato deposito, la finestra che non si accende, la soglia che nessuno varca da anni. Una soglia, lo sappiamo, è il punto in cui qualcosa passa: la porta sta bene aperta o chiusa, purché qualcuno la attraversi. Qualche sera il paese intero sembra affacciato a quella porta. Contare i propri vuoti è soltanto questo — chiedersi chi non è passato.</p>
@@ -152,7 +140,7 @@
             <ul class="aside-list">
               <li>
                 <p class="kicker kicker--bare">Politica</p>
-                <h3 class="aside-list__titolo"><a href="index.html#evidenza">Le mani e le macchine</a></h3>
+                <h3 class="aside-list__titolo"><a href="politica.html">Le mani e le macchine</a></h3>
                 <p class="meta">di Emilio Ferretti · Numero 6</p>
               </li>
 
@@ -162,12 +150,12 @@
                 <p class="poem">Io segno il passo della notte
 sulla soglia di legno: scricchiola,
 e basta.</p>
-                <p class="meta">da «Niente di rotto», di Adele Morabito · <a href="index.html#poesia">la poesia intera</a></p>
+                <p class="meta">da «Niente di rotto», di Adele Morabito · <a href="poesia.html">la poesia intera</a></p>
               </li>
 
               <li>
                 <p class="kicker kicker--bare">Politica · nota</p>
-                <h3 class="aside-list__titolo"><a href="index.html#evidenza">Tre modi di stare in fila</a></h3>
+                <h3 class="aside-list__titolo"><a href="politica.html">Tre modi di stare in fila</a></h3>
                 <p class="meta">di Anna Sorgato · Numero 6</p>
               </li>
             </ul>
@@ -207,9 +195,12 @@ e basta.</p>
     </div>
 
     <div class="drawer__nav">
-      <a class="drawer__link" href="index.html#politica" data-menu-link>Politica</a>
-      <a class="drawer__link" href="index.html#prosa" data-menu-link>Prosa</a>
-      <a class="drawer__link" href="index.html#poesia" data-menu-link>Poesia</a>
+      <a class="drawer__link" href="politica.html" data-menu-link>Politica</a>
+      <a class="drawer__link" href="prosa.html" data-menu-link>Prosa</a>
+      <a class="drawer__link" href="poesia.html" data-menu-link>Poesia</a>
+      <a class="drawer__link" href="archivio.html" data-menu-link>Archivio</a>
+      <a class="drawer__link" href="chi-siamo.html" data-menu-link>Chi siamo</a>
+      <a class="drawer__link" href="ricerca.html" data-menu-link>Ricerca</a>
     </div>
 
     <div class="drawer__foot">
