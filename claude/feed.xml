@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  La Zona Rivista — feed RSS 2.0.
+  NOTE (production): the domain https://lazonarivista.example/ is a placeholder;
+  replace it with the real site origin (both xml:base and the item links).
+-->
+<rss version="2.0" xml:base="https://lazonarivista.example/">
+  <channel>
+    <title>La Zona Rivista</title>
+    <link>https://lazonarivista.example/</link>
+    <description>Rivista indipendente di prosa, poesia e politica.</description>
+    <language>it</language>
+    <copyright>© 2026 La Zona Rivista. I testi restano degli autori.</copyright>
+    <lastBuildDate>Mon, 09 Nov 2026 08:00:00 +0100</lastBuildDate>
+    <docs>https://www.rssboard.org/rss-specification</docs>
+    <generator>La Zona Rivista — maquette statica</generator>
+
+    <item>
+      <title>Il paese che si svuota piano</title>
+      <link>https://lazonarivista.example/articolo.html</link>
+      <guid isPermaLink="true">https://lazonarivista.example/articolo.html</guid>
+      <description>Nelle valli del Cadore le scuole chiudono una alla volta, senza proclami. Viaggio tra i municipi che amministrano l'assenza. Di Chiara Montalbano.</description>
+      <category>Politica · Reportage</category>
+      <pubDate>Tue, 10 Nov 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Il lavoro che non si vede</title>
+      <link>https://lazonarivista.example/articolo.html</link>
+      <guid isPermaLink="true">https://lazonarivista.example/articolo.html</guid>
+      <description>Cura, turni e salari: chi tiene in piedi il paese mentre se ne discute altrove. Di Anna Rosati.</description>
+      <category>Politica · Saggio</category>
+      <pubDate>Mon, 09 Nov 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Sette lettere da Trieste</title>
+      <link>https://lazonarivista.example/articolo.html</link>
+      <guid isPermaLink="true">https://lazonarivista.example/articolo.html</guid>
+      <description>Un uomo scrive ogni sera alla città che sta per lasciare. Di Paolo Zanetti.</description>
+      <category>Prosa · Racconto</category>
+      <pubDate>Sat, 07 Nov 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Della pazienza dei fiumi</title>
+      <link>https://lazonarivista.example/poesia.html</link>
+      <guid isPermaLink="true">https://lazonarivista.example/poesia.html</guid>
+      <description>Tre poesie inedite di Lucia Marenghi.</description>
+      <category>Poesia</category>
+      <pubDate>Thu, 05 Nov 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Dopo il referendum, la lunga stagione dei comitati</title>
+      <link>https://lazonarivista.example/articolo.html</link>
+      <guid isPermaLink="true">https://lazonarivista.example/articolo.html</guid>
+      <description>Conversazione con Franco Dall'Aglio sulla politica che nasce e muore in una sera.</description>
+      <category>Politica · Intervista</category>
+      <pubDate>Tue, 03 Nov 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Il mare d'inverno</title>
+      <link>https://lazonarivista.example/articolo.html</link>
+      <guid isPermaLink="true">https://lazonarivista.example/articolo.html</guid>
+      <description>Appunti da una costa fuori stagione: il paesaggio come forma dell'attesa. Di Ada Bonfanti.</description>
+      <category>Prosa · Diario</category>
+      <pubDate>Wed, 28 Oct 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Le scale che scendono due volte</title>
+      <link>https://lazonarivista.example/articolo.html</link>
+      <guid isPermaLink="true">https://lazonarivista.example/articolo.html</guid>
+      <description>Una casa popolare dove ogni appartamento custodisce una versione diversa della stessa famiglia. Di Guido Ferraris.</description>
+      <category>Prosa · Racconto</category>
+      <pubDate>Sat, 19 Sep 2026 08:00:00 +0200</pubDate>
+    </item>
+    <item>
+      <title>Lettera al mese di novembre</title>
+      <link>https://lazonarivista.example/poesia.html</link>
+      <guid isPermaLink="true">https://lazonarivista.example/poesia.html</guid>
+      <description>Poesia inedita di Ilaria Benvenuti, numero 14.</description>
+      <category>Poesia</category>
+      <pubDate>Wed, 04 Nov 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>La casa dei padri, venduta a metà</title>
+      <link>https://lazonarivista.example/articolo.html</link>
+      <guid isPermaLink="true">https://lazonarivista.example/articolo.html</guid>
+      <description>Una sorella, un fratello, un rogito da firmare entro novembre. Cosa resta di una famiglia quando bisogna dividerla per metri quadri. Di Matteo Ferrandi.</description>
+      <category>Prosa · Racconto</category>
+      <pubDate>Thu, 12 Nov 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>L'astensione non è un silenzio</title>
+      <link>https://lazonarivista.example/articolo.html</link>
+      <guid isPermaLink="true">https://lazonarivista.example/articolo.html</guid>
+      <description>Si vota sempre meno e la parola «disaffezione» ci evita la domanda vera: a chi conviene non chiedere perché? Di Giulia Serafini.</description>
+      <category>Politica · Saggio</category>
+      <pubDate>Fri, 06 Nov 2026 08:00:00 +0100</pubDate>
+    </item>
+  </channel>
+</rss>
