@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
+  <!-- Replace example.org with the magazine production domain before publishing. -->
   <channel>
     <title>La Zona Rivista</title>
     <link>https://example.org/</link>
