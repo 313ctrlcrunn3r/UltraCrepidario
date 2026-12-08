@@ -1,41 +1,47 @@
 /* ==========================================================================
-   Soglia — foglio di stile della testata
+   La Zona Rivista — stylesheet
    --------------------------------------------------------------------------
-   Carta calda, inchiostro quasi nero, un solo accento rosso spento.
-   Nessun gradiente, nessuna ombra, nessun effetto decorativo.
+   Warm paper, near-black ink, one muted red accent.
+   No gradients, no shadows, no decorative effects.
 
-   Indice
-   1. Variabili e base
-   2. Tipografia di servizio (kicker, meta, sezioni)
-   3. Testata: wordmark e navigazione
-   4. Menu mobile (drawer)
-   5. Apertura (hero) — spread di copertina
-   6. In evidenza — composizione asimmetrica
-   7. Dai numeri scorsi (registro)
-   8. Poesia
-   9. Pagina articolo
-   10. Colophon (footer)
-   11. Accessibilità e utilità
-   12. Navigazione: pagina corrente e icona di ricerca
-   13. Pagine di sezione (politica, prosa, poesia, archivio)
-   14. Ricerca
-   15. Pagina 404
+   Editorial convention: italics are reserved for decks, epigraphs and pull
+   quotes. Service text (author bios, footer colophon) is set in roman and
+   separated from the body by size and the muted ink token instead.
+
+   Index
+   1. Tokens and base
+   2. Service typography (kicker, meta, section titles)
+   3. Masthead: wordmark and navigation
+   4. Mobile menu (drawer)
+   5. Hero — cover spread
+   6. In evidenza — asymmetric composition
+   7. From past issues (registro)
+   8. Poetry
+   9. Article page
+   10. Footer (colophon)
+   11. Newsletter (footer)
+   12. Accessibility and utilities
+   13. Navigation: current page and search icon
+   14. Section pages (politica, prosa, poesia, archivio)
+   15. Search
+   16. 404 page
    ========================================================================== */
 
 
 /* --------------------------------------------------------------------------
-   1. Variabili e base
+   1. Tokens and base
    -------------------------------------------------------------------------- */
 
 :root {
-  --paper:   #f3f0e9;                 /* fondo carta */
-  --ink:     #211f1c;                 /* inchiostro quasi nero */
-  --accent:  #8b2635;                 /* unico colore d'accento */
+  --paper:   #f3f0e9;                 /* paper used by overlay surfaces (drawer, skip link, hero text) */
+  --color-bg: #E6DED4;                /* page background, one shade deeper than --paper */
+  --ink:     #211f1c;                 /* near-black ink */
+  --accent:  #8b2635;                 /* the single accent colour */
 
-  --rule:        rgba(33, 31, 28, .18);   /* filetti sottili */
-  --rule-strong: rgba(33, 31, 28, .55);   /* filetti decisi */
-  --ink-soft:    rgba(33, 31, 28, .88);   /* testo leggermente attenuato */
-  --muted:       rgba(33, 31, 28, .66);   /* testo di servizio */
+  --rule:        rgba(33, 31, 28, .18);   /* thin rules */
+  --rule-strong: rgba(33, 31, 28, .55);   /* decided rules */
+  --ink-soft:    rgba(33, 31, 28, .88);   /* slightly softened text */
+  --muted:       rgba(33, 31, 28, .66);   /* service text */
 
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans:  -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -47,9 +53,9 @@ html {
 }
 
 body {
-  background: var(--paper);
+  background: var(--color-bg);
   color: var(--ink);
-  font-family: var(--serif);          /* corpo: serif, come sulla carta */
+  font-family: var(--serif);          /* body: serif, like on paper */
   font-size: 1.0625rem;
   line-height: 1.75;
 }
@@ -59,9 +65,9 @@ body {
   color: var(--paper);
 }
 
-/* Bootstrap colora i collegamenti di blu (#0d6efd): è l'unico punto
-   in cui va piegato alla nostra tavolozza. Ogni link non altrimenti
-   stilizzato resta rosso spento, sottolineato. */
+/* Bootstrap paints links blue (#0d6efd): the only place where it has to be
+   bent to our palette. Every link without its own styling stays muted red,
+   underlined. */
 a {
   color: var(--accent);
   text-underline-offset: 3px;
@@ -69,8 +75,8 @@ a {
 
 a:hover { color: var(--accent); }
 
-/* Bootstrap imposta un'ampiezza massima di 1320px da xxl in poi:
-   per una rivista è troppo largo. Fermiamo la gabbia a 1140px. */
+/* Bootstrap sets a maximum width of 1320px from xxl up: too wide for a
+   magazine. We stop the cage at 1140px. */
 @media (min-width: 1400px) {
   .container { max-width: 1140px; }
 }
@@ -81,14 +87,14 @@ img {
   height: auto;
 }
 
-figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
+figure { margin: 0; }   /* zeroes Bootstrap's default margin */
 
 
 /* --------------------------------------------------------------------------
-   2. Tipografia di servizio (kicker, meta, sezioni)
+   2. Service typography (kicker, meta, section titles)
    --------------------------------------------------------------------------
-   «Kicker»: etichetta di sezione in sans maiuscoletto, preceduta da un
-   breve filetto rosso. «Meta»: righe di servizio (firme, date, didascalie).
+   "Kicker": section label in small-caps sans, preceded by a short red rule.
+   "Meta": service lines (bylines, dates, captions).
    -------------------------------------------------------------------------- */
 
 .kicker {
@@ -111,7 +117,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
   margin-right: .55rem;
 }
 
-/* variante senza filetto, per gli elenchi fitti */
+/* Variant without the rule, for dense lists */
 .kicker--bare::before { content: none; }
 
 .meta {
@@ -122,7 +128,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
   margin: 0;
 }
 
-/* Titolo di sezione: maiuscoletto sans + filetto che prosegue a destra */
+/* Section title: small-caps sans + a rule running on to the right */
 .section-title {
   font-family: var(--sans);
   font-size: .74rem;
@@ -145,7 +151,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 
 
 /* --------------------------------------------------------------------------
-   3. Testata: wordmark e navigazione
+   3. Masthead: wordmark and navigation
    -------------------------------------------------------------------------- */
 
 .masthead {
@@ -158,7 +164,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
   font-weight: 500;
   line-height: 1;
   letter-spacing: .34em;
-  padding-left: .34em;              /* riequilibra l'ultima lettera */
+  padding-left: .34em;              /* rebalances the last letter */
   text-transform: uppercase;
   margin: 0 0 .8rem;
 }
@@ -180,7 +186,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
   margin: 0;
 }
 
-/* Fascia di navigazione con filetti, come su una pagina stampata */
+/* Navigation band with rules, like on a printed page */
 .site-nav {
   border-top: 1px solid var(--rule-strong);
   border-bottom: 1px solid var(--rule);
@@ -219,7 +225,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
   text-underline-offset: .45em;
 }
 
-/* Pulsante che apre il menu mobile: visibile solo sotto lg */
+/* Button that opens the mobile menu: visible only below lg */
 .burger {
   justify-self: end;
   display: inline-flex;
@@ -249,10 +255,10 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 
 
 /* --------------------------------------------------------------------------
-   4. Menu mobile (drawer)
+   4. Mobile menu (drawer)
    --------------------------------------------------------------------------
-   Pannello che scorre da destra, fondo carta, filetto a sinistra.
-   L'apertura/chiusura è gestita da js/soglia.js.
+   Panel sliding in from the right, paper background, rule on the left.
+   Opening and closing are handled by js/soglia.js.
    -------------------------------------------------------------------------- */
 
 .scrim {
@@ -296,7 +302,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 .drawer.is-open { transform: none; }
 
 @media (min-width: 992px) {
-  /* Su desktop il drawer non serve mai */
+  /* On desktop the drawer is never needed */
   .drawer, .scrim { display: none !important; }
 }
 
@@ -359,10 +365,10 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 
 
 /* --------------------------------------------------------------------------
-   5. Apertura (hero) — spread di copertina
+   5. Hero — cover spread
    --------------------------------------------------------------------------
-   La fotografia occupa due terzi della pagina; il blocco del titolo
-   scivola sopra la stampa con fondo carta, come sull'apertura di un numero.
+   The photograph takes two thirds of the page; the title block slides over
+   the print with a paper background, like the opening of an issue.
    -------------------------------------------------------------------------- */
 
 .hero { margin-top: 2.5rem; }
@@ -387,6 +393,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 
 .hero__title a:hover { color: var(--accent); }
 
+/* Deck of the cover piece: italic, by editorial convention */
 .hero__standfirst {
   font-size: 1.18rem;
   line-height: 1.55;
@@ -397,9 +404,9 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 
 @media (min-width: 992px) {
   .hero__text {
-    margin-left: -4.25rem;       /* il titolo scivola sulla fotografia */
+    margin-left: -4.25rem;       /* the title slides over the photograph */
     margin-top: 2.75rem;
-    background: var(--paper);    /* la carta tiene dietro al testo */
+    background: var(--paper);    /* the paper sits behind the text */
     padding: 1.6rem 0 0 2.1rem;
     position: relative;
   }
@@ -407,16 +414,16 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 
 
 /* --------------------------------------------------------------------------
-   6. In evidenza — composizione asimmetrica
+   6. In evidenza — asymmetric composition
    --------------------------------------------------------------------------
-   Tre colonne di larghezza diversa (5/12, 3/12, 4/12), disassate verso il
-   basso; la colonna di poesia è solo testo. Sotto, una «nota» fuori asse.
+   Three columns of different widths (5/12, 3/12, 4/12), staggered downwards;
+   the poetry column is text only. Below, an off-axis "nota".
    -------------------------------------------------------------------------- */
 
 .evidenza { margin-top: 5.5rem; }
 
 .evidenza__row {
-  --bs-gutter-x: 2.75rem;         /* respiro tipografico tra le colonne */
+  --bs-gutter-x: 2.75rem;         /* typographic breathing room between columns */
   align-items: flex-start;
 }
 
@@ -447,14 +454,14 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 @media (min-width: 992px) {
   .teaser--prosa .teaser__title { font-size: 1.65rem; }
 
-  .teaser--poesia { margin-top: 3.25rem; }     /* disassatura progressiva */
+  .teaser--poesia { margin-top: 3.25rem; }     /* progressive staggering */
   .teaser--poesia .teaser__title,
   .teaser--politica .teaser__title { font-size: 1.35rem; }
 
   .teaser--politica { margin-top: 6.75rem; }
 }
 
-/* La nota: striscia testuale fuori asse, chiusa da un filetto */
+/* The nota: off-axis text strip, closed by a rule */
 .teaser--nota {
   margin-top: 3.75rem;
   border-top: 1px solid var(--rule);
@@ -481,10 +488,14 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 
 
 /* --------------------------------------------------------------------------
-   7. Dai numeri scorsi (registro)
+   7. From past issues (registro)
    -------------------------------------------------------------------------- */
 
 .registro-block { margin-top: 5.5rem; }
+
+/* Modifier: registro block that follows another block on the same page
+   (search results), with a tighter gap */
+.registro-block--follow { margin-top: 3.75rem; }
 
 .registro {
   list-style: none;
@@ -537,18 +548,18 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 
 
 /* --------------------------------------------------------------------------
-   8. Poesia
+   8. Poetry
    --------------------------------------------------------------------------
-   I versi rispettano gli a capi originali (white-space: pre-line):
-   nel sorgente HTML vanno scritti flush a sinistra, senza indentazione.
-   Nessuna cornice: solo il bianco della pagina.
+   The lines keep their original breaks (white-space: pre-line): in the HTML
+   source they must be written flush left, without indentation.
+   No frame: only the white of the page.
    -------------------------------------------------------------------------- */
 
 .poesia-block { margin-top: 5.5rem; }
 
 .poesia-block__inner {
   max-width: 36ch;
-  margin-left: clamp(1rem, 14vw, 10rem);   /* ampio margine sinistro, come su un libro */
+  margin-left: clamp(1rem, 14vw, 10rem);   /* wide left margin, like in a book */
 }
 
 .poesia-block__title {
@@ -558,7 +569,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 }
 
 .poem {
-  white-space: pre-line;        /* gli a capi del sorgente sono significativi */
+  white-space: pre-line;        /* the source line breaks are meaningful */
   hyphens: none;
   font-size: 1.12rem;
   line-height: 1.66;
@@ -569,19 +580,19 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 
 
 /* --------------------------------------------------------------------------
-   9. Pagina articolo
+   9. Article page
    -------------------------------------------------------------------------- */
 
-/* Pagina articolo: la testata del pezzo e la colonna di lettura
-   condividono lo stesso scarto sinistro, così titoli e corpo filano. */
+/* Article page: the piece header and the reading column share the same left
+   gutter, so titles and body run in one line. */
 .article {
-  --gabbia-articolo: 3.25rem;      /* gutter della riga dell'articolo */
+  --gabbia-articolo: 3.25rem;      /* gutter of the article row */
 }
 
 .article__header {
   margin-top: 3rem;
   max-width: 50rem;
-  padding-left: calc(var(--gabbia-articolo) / 2);   /* allineato al corpo */
+  padding-left: calc(var(--gabbia-articolo) / 2);   /* aligned with the body */
 }
 
 .article__title {
@@ -593,6 +604,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
   margin: .4rem 0 1.4rem;
 }
 
+/* Deck of the piece: italic, by editorial convention */
 .article__standfirst {
   font-size: 1.25rem;
   line-height: 1.55;
@@ -614,11 +626,11 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 
 .article__row {
   --bs-gutter-x: var(--gabbia-articolo);
-  align-items: flex-start;       /* necessario perché lo sticky funzioni */
+  align-items: flex-start;       /* required for the sticky sidebar */
   margin-top: 2.75rem;
 }
 
-/* Colonna di lettura: battuta di 62–68 caratteri */
+/* Reading column: 62-68 character measure */
 .article-body { max-width: 66ch; }
 
 .article-body p {
@@ -629,7 +641,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
   margin: 0 0 1.4rem;
 }
 
-/* Capolettera: il primo carattere del saggio, in rosso, su tre righe */
+/* Drop cap: the first character of the essay, in red, over three lines */
 .article-body > p:first-of-type::first-letter {
   float: left;
   font-size: 3.35em;
@@ -639,7 +651,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
   color: var(--accent);
 }
 
-/* Epigrafe: citazione spostata a destra, prima del corpo */
+/* Epigraph: quotation shifted to the right, before the body */
 .epigraph {
   max-width: 30ch;
   margin: 0 0 2.8rem auto;
@@ -647,6 +659,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
   padding-left: 1.2rem;
 }
 
+/* Epigraph text: italic, by editorial convention */
 .epigraph__text {
   font-style: italic;
   font-size: 1rem;
@@ -663,7 +676,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
   margin: 0;
 }
 
-/* Citazione in evidenza (pull quote) */
+/* Pull quote: italic, by editorial convention */
 .pull {
   font-size: 1.42rem;
   line-height: 1.5;
@@ -675,7 +688,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
   max-width: 34ch;
 }
 
-/* Tavola fotografica dentro l'articolo */
+/* Photographic table inside the article */
 .article__figure { margin: 2.8rem 0; }
 
 .article__figure img { width: 100%; }
@@ -689,16 +702,22 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
   max-width: 64ch;
 }
 
+/* Author bio: roman, not italic — italics stay reserved for decks,
+   epigraphs and pull quotes. Size and the muted ink token separate it
+   from the reading column. */
 .article__bio {
-  font-style: italic;
-  font-size: .98rem;
+  font-size: .95rem;
   color: var(--muted);
   border-top: 1px solid var(--rule);
   padding-top: 1.1rem;
   margin: 2.4rem 0 0;
 }
 
-/* Barra laterale «Accanto»: quieta, resta ferma mentre si legge */
+/* Modifier: article-body block that follows the bio header on the author
+   page, with a tighter gap than the section default */
+.article-body--follow { margin-top: 2.5rem; }
+
+/* Sidebar "Accanto": quiet, stays still while you read */
 .article__aside { font-size: .95rem; }
 
 @media (min-width: 992px) {
@@ -762,7 +781,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 
 
 /* --------------------------------------------------------------------------
-   10. Colophon (footer)
+   10. Footer (colophon)
    -------------------------------------------------------------------------- */
 
 .site-footer {
@@ -791,9 +810,9 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
   margin: 0;
 }
 
+/* Colophon: roman, not italic — size and the muted ink token set it apart */
 .site-footer__colophon {
-  font-style: italic;
-  font-size: .95rem;
+  font-size: .9rem;
   color: var(--muted);
   margin: 1.5rem 0 0;
 }
@@ -807,10 +826,34 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 
 
 /* --------------------------------------------------------------------------
-   11. Accessibilità e utilità
+   11. Newsletter (footer)
+   --------------------------------------------------------------------------
+   One email per issue: the block lives in the footer, on every page.
+   The form reuses the search-form vocabulary (visible label, ruled row,
+   textual button); text is left-aligned inside the centred footer.
    -------------------------------------------------------------------------- */
 
-/* Salta al contenuto */
+.newsletter {
+  max-width: 30rem;
+  margin: 0 auto 3rem;
+  text-align: left;
+}
+
+.newsletter__title {
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0 0 .5rem;
+}
+
+.newsletter__desc { margin: 0 0 1.15rem; }
+
+
+/* --------------------------------------------------------------------------
+   12. Accessibility and utilities
+   -------------------------------------------------------------------------- */
+
+/* Skip to content */
 .skip-link {
   position: fixed;
   top: .9rem;
@@ -828,7 +871,7 @@ figure { margin: 0; }   /* azzera il margine di default di Bootstrap */
 
 .skip-link:focus { transform: none; }
 
-/* Anelli di messa a fuoco visibili e coerenti */
+/* Visible and consistent focus rings */
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
@@ -837,23 +880,23 @@ button:focus-visible {
 
 #content:focus { outline: none; }
 
-/* I collegamenti interni non finiscono sotto la testata */
+/* Internal anchors never end up under the masthead */
 [id] { scroll-margin-top: 5rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
 
-/* Corpo bloccato mentre il drawer è aperto (classe aggiunta da js/soglia.js) */
+/* Body locked while the drawer is open (class added by js/soglia.js) */
 body.has-locked-scroll { overflow: hidden; }
 
 
 /* --------------------------------------------------------------------------
-   12. Navigazione: pagina corrente e icona di ricerca
+   13. Navigation: current page and search icon
    --------------------------------------------------------------------------
-   La pagina in cui ci si trova è segnata in HTML con aria-current="page"
-   (nella fascia di navigazione e nel drawer); qui la evidenziamo con
-   l'unico colore d'accento, senza graspetto né sottolineatura.
+   The page you are on is marked in HTML with aria-current="page" (in the
+   navigation band and in the drawer); here we highlight it with the single
+   accent colour, without bold or underline.
    -------------------------------------------------------------------------- */
 
 .site-nav__link[aria-current="page"],
@@ -861,8 +904,8 @@ body.has-locked-scroll { overflow: hidden; }
   color: var(--accent);
 }
 
-/* Collegamento-icone: la lente di ricerca nella fascia di navigazione.
-   Il disegno si allinea al testo sans che lo circonda. */
+/* Icon link: the search lens in the navigation band.
+   The drawing aligns with the surrounding sans text. */
 .site-nav__link--icon {
   display: inline-flex;
   align-items: center;
@@ -873,16 +916,26 @@ body.has-locked-scroll { overflow: hidden; }
 
 
 /* --------------------------------------------------------------------------
-   13. Pagine di sezione (politica, prosa, poesia, archivio)
+   14. Section pages (politica, prosa, poesia, archivio)
    --------------------------------------------------------------------------
-   Ogni sezione apre con una testata breve: etichetta, titolo, una riga
-   di presentazione. I pezzi poi usano i componenti già esistenti
-   (hero, teaser, registro, poesia-block): nessun nuovo vocabolario.
+   Every section opens with a short head: label, title, one presentation
+   line. The pieces then use the existing components (hero, teaser,
+   registro, poesia-block): no new vocabulary.
    -------------------------------------------------------------------------- */
 
 .section-head {
   margin-top: 3rem;
   max-width: 46rem;
+}
+
+/* Presentation line of the section: italic, by editorial convention */
+.section-head__desc {
+  font-size: 1.22rem;
+  line-height: 1.55;
+  font-style: italic;
+  color: var(--ink-soft);
+  max-width: 44ch;
+  margin: 0;
 }
 
 .section-head__title {
@@ -894,26 +947,17 @@ body.has-locked-scroll { overflow: hidden; }
   margin: .4rem 0 1.2rem;
 }
 
-.section-head__desc {
-  font-size: 1.22rem;
-  line-height: 1.55;
-  font-style: italic;
-  color: var(--ink-soft);
-  max-width: 44ch;
-  margin: 0;
-}
-
-/* Un mese nell'archivio: i titoli di sezione si susseguono, gli item
-   del registro restano quelli del componente esistente. */
+/* One issue in the archive: section titles follow one another, the registro
+   items stay those of the existing component. */
 .mese { margin-top: 3.75rem; }
 
 
 /* --------------------------------------------------------------------------
-   14. Ricerca
+   15. Search
    --------------------------------------------------------------------------
-   Casella di ricerca: una riga, filetto sotto, bottone testuale.
-   L'etichetta è visibile, non un placeholder: serve anche a chi usa
-   il riconoscimento vocale o non vede il bordo del campo.
+   Search box: one line, rule underneath, textual button.
+   The label is visible, not a placeholder: it also serves people using
+   voice input or who cannot see the border of the field.
    -------------------------------------------------------------------------- */
 
 .ricerca-block { margin-top: 3.25rem; }
@@ -977,7 +1021,7 @@ body.has-locked-scroll { overflow: hidden; }
 
 
 /* --------------------------------------------------------------------------
-   15. Pagina 404
+   16. 404 page
    -------------------------------------------------------------------------- */
 
 .notfound { margin-top: 6.5rem; }

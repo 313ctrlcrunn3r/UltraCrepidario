@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prosa · Soglia</title>
-  <meta name="description" content="La sezione prosa di Soglia: racconti, ricordi, memoria di luoghi e di famiglie.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%23f3f0e9'/%3E%3Ctext%20x='16'%20y='23'%20font-family='Georgia,serif'%20font-size='20'%20text-anchor='middle'%20fill='%238b2635'%3ES%3C/text%3E%3C/svg%3E">
+  <title>Prosa · La Zona Rivista</title>
+  <meta name="description" content="La sezione prosa di La Zona: racconti, ricordi, memoria di luoghi e di famiglie.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%23E6DED4'/%3E%3Ctext%20x='16'%20y='23'%20font-family='Georgia,serif'%20font-size='20'%20text-anchor='middle'%20fill='%238b2635'%3EZ%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,20 +13,12 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/soglia.css">
 
+  <!-- Secondary faces serve the ?font= reading override (js/override.js) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
-  <style>
-    :root {
-      --font-body: 'Newsreader', Georgia, serif;
-      --color-bg: #E6DED4;
-    }
-    body {
-      font-family: var(--font-body);
-      background: var(--color-bg);
-    }
-  </style>
 
-  <!-- Override condiviso (?font= / ?bg=): la logica vive ora in js/override.js -->
+  <!-- Shared reading override (?font= / ?bg=): the logic lives in js/override.js,
+       loaded in the head so the choice applies before the first paint -->
   <script src="js/override.js"></script>
 </head>
 <body>
@@ -35,8 +27,8 @@
 
   <header class="site-header">
     <div class="masthead container">
-      <p class="wordmark"><a href="index.html">Soglia</a></p>
-      <p class="tagline">politica · prosa · poesia</p>
+      <p class="wordmark"><a href="index.html">La Zona</a></p>
+      <p class="tagline">prosa · poesia · politica</p>
     </div>
 
     <div class="site-nav">
@@ -44,9 +36,9 @@
         <p class="site-nav__issue meta d-none d-lg-block">Anno II · Numero 6 · Autunno 2026</p>
 
         <nav class="site-nav__links d-none d-lg-flex" aria-label="Sezioni del sito">
-          <a class="site-nav__link" href="politica.html">Politica</a>
           <a class="site-nav__link" aria-current="page" href="prosa.html">Prosa</a>
           <a class="site-nav__link" href="poesia.html">Poesia</a>
+          <a class="site-nav__link" href="politica.html">Politica</a>
           <a class="site-nav__link" href="archivio.html">Archivio</a>
           <a class="site-nav__link site-nav__link--icon" href="ricerca.html" aria-label="Ricerca nel sito">
             <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true" focusable="false">
@@ -124,10 +116,25 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p class="site-footer__word">Soglia</p>
-      <p class="site-footer__line">politica · prosa · poesia</p>
+
+      <!-- Newsletter: one email per issue (in production the form posts to
+           the site engine; js/soglia.js confirms the subscription in preview) -->
+      <section class="newsletter" aria-labelledby="newsletter-title">
+        <h2 class="newsletter__title" id="newsletter-title">Il nuovo numero, via email</h2>
+        <p class="newsletter__desc meta">La Zona esce ogni due mesi: una email per numero, con l'indice. Nient'altro, niente pubblicità.</p>
+        <form class="newsletter__form search-form" data-newsletter>
+          <label class="search-form__label" for="newsletter-email">La tua email</label>
+          <div class="search-form__row">
+            <input class="search-form__input" type="email" id="newsletter-email" name="email" autocomplete="email" required>
+            <button class="search-form__button" type="submit">Iscriviti</button>
+          </div>
+        </form>
+      </section>
+
+      <p class="site-footer__word">La Zona</p>
+      <p class="site-footer__line">prosa · poesia · politica</p>
       <p class="site-footer__colophon">Testata indipendente. Esce ogni due mesi.<br>Anno II · Numero 6 · Autunno 2026</p>
-      <p class="site-footer__legal">© 2026 Soglia — tutti i diritti riservati</p>
+      <p class="site-footer__legal">© 2026 La Zona Rivista — tutti i diritti riservati</p>
     </div>
   </footer>
 
@@ -135,7 +142,7 @@
 
   <nav class="drawer" id="menu-mobile" aria-label="Menu di navigazione" aria-hidden="true">
     <div class="drawer__head">
-      <p class="drawer__label">Soglia</p>
+      <p class="drawer__label">La Zona</p>
       <button class="drawer__close" type="button" aria-label="Chiudi il menu" data-menu-close>
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
           <path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.5" fill="none"/>
@@ -144,9 +151,9 @@
     </div>
 
     <div class="drawer__nav">
-      <a class="drawer__link" href="politica.html" data-menu-link>Politica</a>
       <a class="drawer__link" aria-current="page" href="prosa.html" data-menu-link>Prosa</a>
       <a class="drawer__link" href="poesia.html" data-menu-link>Poesia</a>
+      <a class="drawer__link" href="politica.html" data-menu-link>Politica</a>
       <a class="drawer__link" href="archivio.html" data-menu-link>Archivio</a>
       <a class="drawer__link" href="chi-siamo.html" data-menu-link>Chi siamo</a>
       <a class="drawer__link" href="ricerca.html" data-menu-link>Ricerca</a>
@@ -154,7 +161,7 @@
 
     <div class="drawer__foot">
       <p class="meta">Anno II · Numero 6 · Autunno 2026</p>
-      <p class="meta">politica · prosa · poesia</p>
+      <p class="meta">prosa · poesia · politica</p>
     </div>
   </nav>
 
