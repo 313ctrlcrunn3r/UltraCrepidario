@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe6">
+  <title>La Zona — politica, prosa, poesia</title>
+  <meta name="description" content="La Zona è una rivista indipendente di politica, prosa e poesia. Uno spazio di speranza e ricerca.">
+  <script src="js/launcher-overrides.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" as="image" href="../assets/img/periferia.jpg">
+  <script src="js/site.js" defer></script>
+</head>
+<body class="pagina-interna">
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <div class="shell">
+      <div class="edizione">
+        <p>Anno II · N. 07 · Autunno 2026</p>
+        <p>Genova · Italia</p>
+        <p><a href="archivio.html">Archivio</a></p>
+      </div>
+      <div class="masthead">
+        <a class="wordmark" href="index.html" aria-label="La Zona — prima pagina">La Zona</a>
+        <p class="tagline">uno spazio di speranza e ricerca</p>
+      </div>
+      <nav class="nav" aria-label="Navigazione principale">
+        <a href="index.html" aria-current="page">Prima pagina</a>
+        <a href="articolo.html">Politica</a>
+        <a href="articolo-2.html">Prosa</a>
+        <a href="articolo-3.html">Poesia</a>
+        <a href="archivio.html">Archivio</a>
+        <a href="#colophon">La rivista</a>
+      </nav>
+      <button class="menu-button" type="button" data-dialog-open="menu" aria-controls="menu" aria-expanded="false">
+        <span>Menu</span>
+        <span class="menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <dialog class="drawer" id="menu" aria-labelledby="menu-title" aria-modal="true">
+    <div class="drawer-inner">
+      <div class="drawer-top">
+        <p class="eyebrow" id="menu-title">La Zona · Indice</p>
+        <button class="drawer-close" type="button" data-dialog-close data-autofocus aria-label="Chiudi il menu">Chiudi <span aria-hidden="true">×</span></button>
+      </div>
+      <nav class="drawer-nav" aria-label="Navigazione mobile">
+        <a href="index.html" aria-current="page">Prima pagina</a>
+        <a href="articolo.html">Politica</a>
+        <a href="articolo-2.html">Prosa</a>
+        <a href="articolo-3.html">Poesia</a>
+        <a href="archivio.html">Archivio</a>
+        <a href="#colophon">La rivista</a>
+      </nav>
+      <div class="drawer-foot">
+        <p>Anno II · N. 07<br>Autunno 2026</p>
+        <p>Genova · Italia</p>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="contenuto">
+    <div class="shell">
+      <section class="prima-pagina" aria-labelledby="lead-title">
+        <article class="lead">
+          <p class="kicker">Politica · Inchiesta</p>
+          <h1 id="lead-title">Le città contano i loro vuoti</h1>
+          <p class="standfirst">Un censimento delle case spente, degli uffici che chiudono e delle persone che restano. Dentro la crisi abitativa che non fa più notizia, ma continua a disegnare il paesaggio italiano.</p>
+          <p class="byline">di Marta Ligorio <span>·</span> <time datetime="2026-11-12">12 novembre 2026</time> <span>·</span> 11 minuti</p>
+          <a class="arrow-link" href="articolo.html">Leggi l'inchiesta <span aria-hidden="true">→</span></a>
+          <figure class="figura-lead">
+            <div class="plate">
+              <img src="../assets/img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con strade diagonali e poche finestre illuminate." fetchpriority="high" decoding="async">
+            </div>
+            <figcaption>Periferia nord di Milano, novembre 2026. Foto: Archivio UltraCrepidario.</figcaption>
+          </figure>
+        </article>
+
+        <div class="secondary">
+          <article class="story">
+            <p class="kicker">Prosa · Racconto</p>
+            <h2><a href="articolo-2.html">Le mani che ricordano il ritmo</a></h2>
+            <p>Nella sartoria di via dei Carbonai la macchina da cucire è l'unico orologio che nessuno ha ancora smesso di caricare.</p>
+            <p class="byline">di Davide Pellizzari · 9 novembre 2026</p>
+          </article>
+          <article class="story">
+            <p class="kicker">Poesia · Inedito</p>
+            <h2><a href="articolo-3.html">Il mare d'inverno non è una metafora</a></h2>
+            <p>Tre testi brevi sul ritorno, la costa che si ritira e il rumore che resta quando nessuno si affaccia.</p>
+            <p class="byline">di Ilaria Benvenuti · 5 novembre 2026</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="brief" aria-label="In breve">
+        <p class="kicker">In breve</p>
+        <ul>
+          <li><span class="brief-date">7 nov</span> <a href="archivio.html">La notte delle finestre accese</a>, racconto di Elena Vescovi.</li>
+          <li><span class="brief-date">3 nov</span> <a href="archivio.html">La manutenzione delle cose piccole</a>, saggio di Anna Rosati.</li>
+          <li><span class="brief-date">28 ott</span> <a href="archivio.html">Il bordo della città</a>, nota di paesaggio di Anna Sorgato.</li>
+        </ul>
+      </section>
+
+      <figure class="pullquote">
+        <blockquote>
+          <p>Una casa vuota non è una pagina bianca: è una pagina già scritta e poi cancellata.</p>
+        </blockquote>
+        <figcaption>Dal reportage di copertina</figcaption>
+      </figure>
+
+      <section class="registro" aria-labelledby="registro-title">
+        <div class="registro-head">
+          <h2 id="registro-title">Registro</h2>
+          <a href="archivio.html" class="arrow-link">Tutto l'archivio <span aria-hidden="true">→</span></a>
+        </div>
+        <ol class="registro-lista">
+          <li>
+            <a href="articolo.html">
+              <span class="registro-data">12 nov</span>
+              <span class="registro-titolo">Le città contano i loro vuoti</span>
+              <span class="registro-autore">Marta Ligorio</span>
+              <span class="registro-meta">Politica · 11 min</span>
+            </a>
+          </li>
+          <li>
+            <a href="articolo-2.html">
+              <span class="registro-data">9 nov</span>
+              <span class="registro-titolo">Le mani che ricordano il ritmo</span>
+              <span class="registro-autore">Davide Pellizzari</span>
+              <span class="registro-meta">Prosa · 8 min</span>
+            </a>
+          </li>
+          <li>
+            <a href="articolo-3.html">
+              <span class="registro-data">5 nov</span>
+              <span class="registro-titolo">Il mare d'inverno non è una metafora</span>
+              <span class="registro-autore">Ilaria Benvenuti</span>
+              <span class="registro-meta">Poesia · 4 min</span>
+            </a>
+          </li>
+          <li>
+            <a href="archivio.html">
+              <span class="registro-data">3 nov</span>
+              <span class="registro-titolo">La manutenzione delle cose piccole</span>
+              <span class="registro-autore">Anna Rosati</span>
+              <span class="registro-meta">Prosa · 7 min</span>
+            </a>
+          </li>
+          <li>
+            <a href="archivio.html">
+              <span class="registro-data">28 ott</span>
+              <span class="registro-titolo">Il bordo della città</span>
+              <span class="registro-autore">Anna Sorgato</span>
+              <span class="registro-meta">Politica · 6 min</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer" id="colophon">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-wordmark">La Zona</p>
+          <p class="footer-tagline">Rivista indipendente di politica, prosa e poesia. Uno spazio di speranza e ricerca. Esce ogni quattro mesi.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Sezioni">
+          <a href="articolo.html">Politica</a>
+          <a href="articolo-2.html">Prosa</a>
+          <a href="articolo-3.html">Poesia</a>
+          <a href="archivio.html">Archivio</a>
+        </nav>
+        <div class="footer-note">
+          <p>Redazione: Genova.</p>
+          <p>Anno II · N. 07 · Autunno 2026.</p>
+          <p>Immagini: Archivio UltraCrepidario.</p>
+        </div>
+      </div>
+      <div class="colophon">
+        <p>© 2026 La Zona — tutti i diritti riservati.</p>
+        <p>Costruito con HTML, CSS e JavaScript vanilla.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
