@@ -1,4 +1,4 @@
-/* Soglia — stile. Bootstrap 5 fornisce reboot, container e utilità; qui solo ciò che serve. */
+/* La Zona Rivista — stile. Bootstrap 5 fornisce reboot, container e utilità; qui solo ciò che serve. */
 :root {
   --paper: #f3f0e9; --ink: #211f1c; --accent: #8b2635;
   --soft: color-mix(in srgb, var(--ink) 70%, var(--paper));   /* testo secondario */
@@ -41,6 +41,7 @@ ul { list-style: none; padding: 0; margin: 0; }
 .menu-toggle { font: 600 .75rem var(--sans); letter-spacing: .12em; text-transform: uppercase; background: none; border: 0; border-bottom: 1px solid var(--ink); padding: .3rem 0; color: var(--ink); }
 .sezioni ul { display: flex; justify-content: center; gap: 2.5rem; padding: .75rem 0; border-top: 1px solid var(--rule); }
 .sezioni a { font: 600 .78rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.sezioni a[aria-current="page"] { color: var(--accent); }
 @media (min-width: 992px) { .testata__bar { justify-content: center; padding: .4rem 0 1.1rem; } }
 
 /* Menu mobile (<dialog>) */
@@ -89,11 +90,48 @@ html:has(.drawer[open]) { overflow: hidden; }
 .poesia { white-space: pre-line; margin: 0 0 1.5em; line-height: 1.6; text-wrap: pretty; }
 .poeta { font: .8125rem var(--sans); color: var(--soft); }
 
+/* Poesia: colonna di versi, in pagina poesia la griglia li affianca senza spezzarli */
+.poesia-griglia { display: grid; gap: 2.5rem; padding-bottom: 4rem; }
+.poesia-griglia article { border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+.poesia-griglia h3 { font-size: 1.4rem; margin-bottom: 1.25rem; }
+@media (min-width: 768px) { .poesia-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 992px) { .poesia-griglia { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
 /* Elenco cronologico */
 .elenco li { display: grid; gap: .3rem 2rem; padding: 1.25rem 0; border-top: 1px solid var(--rule); }
 .elenco h3 { font-size: 1.5rem; }
 .elenco p { margin: .3rem 0 0; color: var(--soft); }
 @media (min-width: 768px) { .elenco li { grid-template-columns: 12rem 1fr; } }
+
+/* Archivio: ogni anno è un blocco elenco, con il suo anno come titolo */
+.anno { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 3rem 0 1rem; color: var(--accent); }
+section > h2.sezione-label + .anno { margin-top: 2rem; }
+.archivio__nota { padding-top: 1rem; }
+
+/* Form (ricerca e newsletter): campi e bottoni nello stesso registro tipografico, token condivisi */
+.campo { font: 1.05rem var(--serif); padding: .6rem .9rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); min-width: 0; }
+.campo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bottone { font: 600 .78rem var(--sans); letter-spacing: .12em; text-transform: uppercase; background: var(--ink); color: var(--paper); border: 0; padding: .7rem 1.4rem; cursor: pointer; }
+.bottone:hover { background: var(--accent); }
+
+/* Ricerca: modulo in pagina ricerca; l'accesso rapido è la voce di menu */
+.ricerca { padding: 2.5rem 0 2rem; }
+.ricerca h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 1rem; }
+.ricerca .standfirst { margin-bottom: 1.5rem; }
+.ricerca__form { display: flex; flex-wrap: wrap; gap: .75rem; max-width: 34rem; }
+.ricerca__form .campo { flex: 1 1 12rem; }
+
+/* Newsletter: blocco di iscrizione in fondo alla pagina, prima del piede */
+.newsletter { border-top: 1px solid var(--ink); margin-top: 1rem; padding: 2.5rem 0 3.5rem; }
+.newsletter__titolo { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: .5rem; }
+.newsletter p { color: var(--soft); max-width: 34rem; margin: 0 0 1.25rem; }
+.newsletter__form { display: flex; flex-wrap: wrap; gap: .75rem; max-width: 34rem; }
+.newsletter__form .campo { flex: 1 1 12rem; }
+
+/* Autore: testa bio e contributi, poi gli elenchi standard */
+.autore__testa { padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--ink); margin-bottom: 2rem; }
+.autore__testa h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 1rem; }
+.autore__testa .standfirst { max-width: 40rem; margin-bottom: 1rem; }
 
 /* Articolo */
 .articolo { display: grid; grid-template-columns: minmax(0, 1fr); padding: 2.5rem 0 4rem; }
@@ -124,3 +162,9 @@ html:has(.drawer[open]) { overflow: hidden; }
 .piede__nota { color: var(--soft); max-width: 34rem; }
 .piede__link { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1.25rem 0; }
 .piede__link a { color: var(--soft); }
+
+/* Errore 404: il codice come riga tipografica, poi le vie d'uscita reali */
+.errore { padding: 3rem 0 4rem; }
+.errore__codice { font-size: clamp(6rem, 18vw, 12rem); line-height: 1; color: var(--accent); margin: 0 0 1rem; }
+.errore h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1rem; }
+.errore .standfirst { margin-bottom: 2.5rem; }
