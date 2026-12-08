@@ -5,68 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<!-- Canonical Newsreader: one link only, full weight range -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+<!-- EB Garamond and Libre Baskerville serve the optional ?font= reading override (js/override.js) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 <link rel="stylesheet" href="css/soglia.css">
-<title>Soglia — politica, prosa, poesia</title>
-<meta name="description" content="Soglia è una rivista indipendente di politica, prosa e poesia.">
-
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
-  <style>
-    :root {
-      --font-body: 'Newsreader', Georgia, serif;
-      --color-bg: #E6DED4;
-    }
-    body {
-      font-family: var(--font-body);
-      background: var(--color-bg);
-    }
-  </style>
-  <script>
-  (function () {
-    var q = new URLSearchParams(location.search);
-    var f = q.get("font");
-    var b = q.get("bg");
-    if (f && /^(Newsreader|EB Garamond|Libre Baskerville)$/.test(f)) {
-      var s = document.createElement("style");
-      s.textContent = ":root{--font-body:'" + f + "',Georgia,serif;" +
-        "--font-serif:'" + f + "',Georgia,serif;" +
-        "--serif:'" + f + "',Georgia,serif;" +
-        "--font-display:'" + f + "',Georgia,serif;}";
-      document.head.appendChild(s);
-    }
-    if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
-      var p = document.createElement("style");
-      p.textContent = ":root{--color-bg:" + b + ";" +
-        "--paper:" + b + ";--color-paper:" + b + ";--page:" + b + ";" +
-        "--cream:" + b + ";--reading:" + b + ";}";
-      document.head.appendChild(p);
-    }
-  })();
-  </script>
+<link rel="alternate" type="application/rss+xml" title="La Zona Rivista — feed RSS" href="feed.xml">
+<title>La Zona Rivista — prosa, poesia, politica</title>
+<meta name="description" content="La Zona è una rivista indipendente di prosa, poesia e politica.">
+<!-- Shared reading-override script (?font= / ?bg=): loaded in the head so it applies before first paint -->
+<script src="js/override.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <header class="testata">
   <div class="container-xl">
     <p class="testata__meta meta d-none d-lg-flex justify-content-between">
-      <span>Rivista indipendente di politica, prosa e poesia</span>
+      <span>Rivista indipendente di prosa, poesia e politica</span>
       <span>Novembre 2026 · N. 14</span>
     </p>
     <div class="testata__bar">
-      <a class="testata__logo" href="index.html" aria-label="Soglia, pagina iniziale">Soglia</a>
+      <a class="testata__logo" href="index.html" aria-label="La Zona Rivista, pagina iniziale">La Zona</a>
       <button class="menu-toggle d-lg-none" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false" data-drawer-open>Menu</button>
     </div>
     <!-- Hugo: {{ range .Site.Menus.main }} -->
     <nav class="sezioni d-none d-lg-block" aria-label="Sezioni">
       <ul>
-        <li><a href="politica/">Politica</a></li>
-        <li><a href="prosa/">Prosa</a></li>
-        <li><a href="poesia/">Poesia</a></li>
-        <li><a href="archivio/">Archivio</a></li>
-        <li><a href="chi-siamo/">La rivista</a></li>
+        <li><a href="prosa.html">Prosa</a></li>
+        <li><a href="poesia.html">Poesia</a></li>
+        <li><a href="politica.html">Politica</a></li>
+        <li><a href="archivio.html">Archivio</a></li>
+        <li><a href="chi-siamo.html">La rivista</a></li>
+        <li><a href="ricerca.html">Ricerca</a></li>
       </ul>
     </nav>
   </div>
@@ -76,11 +48,12 @@
     <button class="drawer__close" type="button" data-drawer-close>Chiudi</button>
     <nav aria-label="Sezioni">
       <ul>
-        <li><a href="politica/">Politica</a></li>
-        <li><a href="prosa/">Prosa</a></li>
-        <li><a href="poesia/">Poesia</a></li>
-        <li><a href="archivio/">Archivio</a></li>
-        <li><a href="chi-siamo/">La rivista</a></li>
+        <li><a href="prosa.html">Prosa</a></li>
+        <li><a href="poesia.html">Poesia</a></li>
+        <li><a href="politica.html">Politica</a></li>
+        <li><a href="archivio.html">Archivio</a></li>
+        <li><a href="chi-siamo.html">La rivista</a></li>
+        <li><a href="ricerca.html">Ricerca</a></li>
       </ul>
     </nav>
     <p class="meta">Novembre 2026 · N. 14</p>
@@ -93,7 +66,7 @@
     <!-- APERTURA — Hugo: partial "apertura" (front matter: titolo, sommario, autore, immagine, didascalia) -->
     <article class="spread">
       <figure class="foto">
-        <img src="../assets/img/mare-inverno.jpg" width="1200" height="1400" fetchpriority="high"
+        <img src="../assets/img/mare-inverno.jpg" width="800" height="1000" fetchpriority="high"
              alt="Mare invernale agitato, con gabbiani; la costa sparisce nella nebbia.">
         <figcaption>La scuola di una frazione del Cadore, ottobre 2026. Foto di Marta Sebastiani</figcaption>
       </figure>
@@ -112,36 +85,36 @@
 
         <article class="t-a">
           <figure class="foto">
-            <img src="../assets/img/periferia.jpg" width="800" height="1000" loading="lazy" decoding="async"
+            <img src="../assets/img/periferia.jpg" width="1126" height="904" loading="lazy" decoding="async"
                  alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale.">
           </figure>
           <p class="kicker mt-3 mb-0">Prosa · Racconto</p>
-          <h3><a href="#">La casa dei padri, venduta a metà</a></h3>
+          <h3><a href="articolo.html">La casa dei padri, venduta a metà</a></h3>
           <p>Una sorella, un fratello, un rogito da firmare entro novembre. Cosa resta di una famiglia quando bisogna dividerla per metri quadri.</p>
           <p class="byline">di <strong>Matteo Ferrandi</strong> · 14 minuti</p>
         </article>
 
         <article class="t-b">
           <p class="kicker">Politica · Saggio</p>
-          <h3><a href="#">L'astensione non è un silenzio</a></h3>
+          <h3><a href="articolo.html">L'astensione non è un silenzio</a></h3>
           <p class="standfirst">Si vota sempre meno e la parola «disaffezione» ci evita la domanda vera: a chi conviene non chiedere perché?</p>
           <p class="byline">di <strong>Giulia Serafini</strong> · 11 minuti</p>
         </article>
 
         <article class="t-d">
           <figure class="foto">
-            <img src="../assets/img/mani-macchine.jpg" width="1200" height="800" loading="lazy" decoding="async"
+            <img src="../assets/img/mani-macchine.jpg" width="1200" height="900" loading="lazy" decoding="async"
                  alt="Un sarto al lavoro alla macchina da cucire dentro una bottega, visto dalla vetrina.">
           </figure>
           <p class="kicker mt-3 mb-0">Politica · Reportage</p>
-          <h3><a href="#">Porto Marghera, ultimo turno</a></h3>
+          <h3><a href="articolo.html">Porto Marghera, ultimo turno</a></h3>
           <p>Alla vigilia della chiusura dell'ultimo reparto, gli operai raccontano il lavoro come una lingua che sta per scomparire.</p>
           <p class="byline">di <strong>Davide Pellizzari</strong></p>
         </article>
 
         <article class="t-c">
           <p class="kicker">Poesia</p>
-          <h3><a href="#">Lettera al mese di novembre</a></h3>
+          <h3><a href="poesia.html">Lettera al mese di novembre</a></h3>
           <p class="poesia">Torna la luce bassa sui tetti,
 quella che non chiede niente,
 che si posa sulle cose
@@ -157,26 +130,37 @@ perché tacere è già una forma di ascolto.</p>
     </section>
 
     <!-- ULTIME PUBBLICAZIONI — Hugo: range first 4 (.Site.RegularPages.ByDate.Reverse) -->
-    <section aria-labelledby="ultime" class="pb-5">
-      <h2 id="ultime" class="sezione-label meta"><span>Ultime pubblicazioni</span><a href="archivio/">Archivio</a></h2>
+    <section aria-labelledby="ultime">
+      <h2 id="ultime" class="sezione-label meta"><span>Ultime pubblicazioni</span><a href="archivio.html">Archivio</a></h2>
       <ul class="elenco">
         <li>
           <p class="meta mb-0"><time datetime="2026-11-09">9 novembre 2026</time><br>Politica · Saggio</p>
-          <div><h3><a href="#">Il lavoro che non si vede</a></h3><p>Cura, turni e salari: chi tiene in piedi il paese mentre se ne discute altrove. Di Anna Rosati.</p></div>
+          <div><h3><a href="articolo.html">Il lavoro che non si vede</a></h3><p>Cura, turni e salari: chi tiene in piedi il paese mentre se ne discute altrove. Di Anna Rosati.</p></div>
         </li>
         <li>
           <p class="meta mb-0"><time datetime="2026-11-07">7 novembre 2026</time><br>Prosa · Racconto</p>
-          <div><h3><a href="#">Sette lettere da Trieste</a></h3><p>Un uomo scrive ogni sera alla città che sta per lasciare. Di Paolo Zanetti.</p></div>
+          <div><h3><a href="articolo.html">Sette lettere da Trieste</a></h3><p>Un uomo scrive ogni sera alla città che sta per lasciare. Di Paolo Zanetti.</p></div>
         </li>
         <li>
           <p class="meta mb-0"><time datetime="2026-11-05">5 novembre 2026</time><br>Poesia</p>
-          <div><h3><a href="#">Della pazienza dei fiumi</a></h3><p>Tre poesie inedite di Lucia Marenghi.</p></div>
+          <div><h3><a href="poesia.html">Della pazienza dei fiumi</a></h3><p>Tre poesie inedite di Lucia Marenghi.</p></div>
         </li>
         <li>
           <p class="meta mb-0"><time datetime="2026-11-03">3 novembre 2026</time><br>Politica · Intervista</p>
-          <div><h3><a href="#">Dopo il referendum, la lunga stagione dei comitati</a></h3><p>Conversazione con Franco Dall'Aglio sulla politica che nasce e muore in una sera.</p></div>
+          <div><h3><a href="articolo.html">Dopo il referendum, la lunga stagione dei comitati</a></h3><p>Conversazione con Franco Dall'Aglio sulla politica che nasce e muore in una sera.</p></div>
         </li>
       </ul>
+    </section>
+
+    <!-- NEWSLETTER — Hugo: partial "newsletter" (il form è collegato al servizio mailing in produzione) -->
+    <section class="newsletter" aria-labelledby="newsletter-titolo">
+      <h2 id="newsletter-titolo" class="newsletter__titolo">La Zona, una volta al mese</h2>
+      <p>Un sommario del numero in corso, un inedito e le notizie della redazione. Nessuna pubblicità, disiscrizione con un clic.</p>
+      <form class="newsletter__form" action="#" method="post">
+        <label class="visually-hidden" for="newsletter-email">Indirizzo e-mail</label>
+        <input class="campo" type="email" id="newsletter-email" name="email" placeholder="nome@esempio.it" autocomplete="email" required>
+        <button class="bottone" type="submit">Iscriviti</button>
+      </form>
     </section>
 
   </div>
@@ -184,16 +168,17 @@ perché tacere è già una forma di ascolto.</p>
 
 <footer class="piede">
   <div class="container-xl">
-    <p class="piede__logo">Soglia</p>
-    <p class="piede__nota">Rivista indipendente di politica, prosa e poesia. I testi restano degli autori.</p>
+    <p class="piede__logo">La Zona</p>
+    <p class="piede__nota">Rivista indipendente di prosa, poesia e politica. I testi restano degli autori.</p>
     <ul class="piede__link meta">
-      <li><a href="chi-siamo/">La rivista</a></li>
-      <li><a href="redazione/">Redazione</a></li>
-      <li><a href="archivio/">Archivio</a></li>
-      <li><a href="contatti/">Contatti</a></li>
-      <li><a href="colophon/">Colophon</a></li>
+      <li><a href="chi-siamo.html">La rivista</a></li>
+      <li><a href="chi-siamo.html#redazione">Redazione</a></li>
+      <li><a href="archivio.html">Archivio</a></li>
+      <li><a href="chi-siamo.html#contatti">Contatti</a></li>
+      <li><a href="chi-siamo.html#colophon">Colophon</a></li>
+      <li><a href="feed.xml">RSS</a></li>
     </ul>
-    <p class="meta">© 2026 Soglia</p>
+    <p class="meta">© 2026 La Zona Rivista</p>
   </div>
 </footer>
 <script src="js/soglia.js" defer></script>
