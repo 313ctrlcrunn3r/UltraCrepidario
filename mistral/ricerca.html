@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cerca tra gli articoli di Soglia, rivista letteraria e politica indipendente.">
-    <title>Ricerca — Soglia</title>
-    <link rel="alternate" type="application/rss+xml" title="Soglia — RSS" href="feed.xml">
+    <meta name="description" content="Cerca tra gli articoli di La Zona, rivista letteraria e politica indipendente.">
+    <title>Ricerca — La Zona Rivista</title>
+    <link rel="alternate" type="application/rss+xml" title="La Zona Rivista — RSS" href="feed.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -21,9 +21,9 @@
     <!-- Mobile Drawer Navigation -->
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="Navigazione mobile">
         <div class="mobile-drawer-nav">
-            <a href="politica.html">Politica</a>
             <a href="prosa.html">Prosa</a>
             <a href="poesia.html">Poesia</a>
+            <a href="politica.html">Politica</a>
             <a href="archivio.html">Archivio</a>
             <a href="chi-siamo.html">Chi siamo</a>
             <a href="ricerca.html">Ricerca</a>
@@ -33,13 +33,13 @@
     <!-- Navigation Container -->
     <header class="nav-container">
         <div class="masthead">
-            <a href="index.html" class="masthead-wordmark">Soglia</a>
+            <a href="index.html" class="masthead-wordmark">La Zona</a>
 
             <!-- Desktop Navigation -->
             <nav class="desktop-nav" aria-label="Navigazione principale">
-                <a href="politica.html">Politica</a>
                 <a href="prosa.html">Prosa</a>
                 <a href="poesia.html">Poesia</a>
+                <a href="politica.html">Politica</a>
                 <a href="archivio.html">Archivio</a>
                 <a href="chi-siamo.html">Chi siamo</a>
                 <a href="ricerca.html" class="active">Ricerca</a>
@@ -64,12 +64,12 @@
 
                 <form class="search-form" action="ricerca.html" method="get" role="search">
                     <label class="skip-link" for="q">Cerca negli articoli</label>
-                    <input class="search-input" type="search" id="q" name="q" value="periferia" placeholder="Cerca negli articoli…">
+                    <input class="search-input" type="search" id="q" name="q" placeholder="Cerca negli articoli…">
                     <button class="search-submit" type="submit">Cerca</button>
                 </form>
 
                 <div class="search-results reveal">
-                    <p class="search-result-summary">12 risultati per «periferia» — ordinati per data</p>
+                    <p class="search-result-summary" aria-live="polite">Demo statica: tutti gli articoli d’esempio sono mostrati. Con JavaScript attivo, la ricerca filtra questo elenco.</p>
 
                     <article class="article-card article-featured">
                         <img src="../assets/img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale." width="1126" height="904" loading="lazy" class="article-card-image">
@@ -116,7 +116,7 @@
         <div class="container">
             <div class="footer-content">
                 <div>
-                    <div class="footer-wordmark">Soglia</div>
+                    <div class="footer-wordmark">La Zona</div>
                     <p class="footer-tagline">Rivista letteraria e politica indipendente</p>
                 </div>
                 <div class="footer-links">
@@ -128,6 +128,9 @@
             </div>
         </div>
     </footer>
+
+    <!-- Search filter (progressive enhancement, ricerca.html only) -->
+    <script src="js/search.js" defer></script>
 
     <!-- Main JavaScript -->
     <script src="js/main.js" defer></script>

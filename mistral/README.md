@@ -1,12 +1,12 @@
-# Soglia — Rivista Letteraria e Politica
+# La Zona Rivista
 
-> *Un magazine indipendente italiano di cultura, politica e poesia*
+> *Un magazine indipendente italiano di prosa, poesia e politica*
 
 ---
 
 ## Overview
 
-**Soglia** (Threshold) is an independent Italian literary-political magazine designed with a serious, contemplative tone. It focuses on politics, prose, and contemporary poetry, evoking the feel of a carefully typeset printed quarterly.
+**La Zona Rivista** is an independent Italian literary-political magazine designed with a serious, contemplative tone. It focuses on politics, prose, and contemporary poetry, evoking the feel of a carefully typeset printed quarterly.
 
 This repository contains the complete design system, visual style guide, and front-end implementation for the magazine's digital presence.
 
@@ -18,13 +18,13 @@ This repository contains the complete design system, visual style guide, and fro
 mistral/
 ├── index.html                    # Homepage (hero + sections)
 ├── articolo.html                 # Article template (v2.0)
-├── politica.html                 # Section page (v2.0)
 ├── prosa.html                    # Section page (v2.0)
 ├── poesia.html                   # Section page (v2.0)
+├── politica.html                 # Section page (v2.0)
 ├── archivio.html                 # Archive rows (v2.0)
 ├── autore.html                   # Author card + articles (v2.0)
 ├── chi-siamo.html                # Mission, redazione, colophon (v2.0)
-├── ricerca.html                  # Static search mock (v2.0)
+├── ricerca.html                  # Search demo, client-side ?q= filter (v2.0)
 ├── 404.html                      # Error state (v2.0)
 ├── feed.xml                      # Static RSS 2.0 feed (v2.0)
 ├── README.md                     # This file
@@ -32,7 +32,8 @@ mistral/
 │   └── main.css                  # Tokens + components (already external)
 ├── js/
 │   ├── main.js                   # Nav, smooth scroll, list reveal (already external)
-│   └── override.js               # Override condiviso della presentazione (?font= / ?bg=)
+│   ├── override.js               # Override condiviso della presentazione (?font= / ?bg=)
+│   └── search.js                 # Client-side ?q= filter for the search demo
 ├── images/                       # Optional local images (photos live in ../assets/img/)
 └── docs/
     ├── design-system.md         # Complete design system specification
@@ -67,9 +68,9 @@ This implementation uses the **Classic Mid-Century European Literary Magazine** 
 - Traditional European intellectual journals
 
 ### Key Characteristics
-- Warm paper-like background (#f8f5f0)
+- Warm paper-like background (#E6DED4)
 - Deep burgundy accent color (#8b2635)
-- EB Garamond for serif typography
+- Newsreader for serif typography
 - Source Sans 3 for UI elements only
 - Generous whitespace and clear hierarchy
 - Observational, melancholic photography
@@ -84,16 +85,16 @@ Simply open `index.html` in any modern browser:
 
 ```bash
 # Option 1: Direct file opening
-explorer soglia/index.html  # Windows
-open soglia/index.html     # macOS
-xdg-open soglia/index.html # Linux
+explorer mistral/index.html  # Windows
+open mistral/index.html     # macOS
+xdg-open mistral/index.html # Linux
 
 # Option 2: Local server (recommended)
-python -m http.server 8000 --directory soglia
+python -m http.server 8000 --directory mistral
 # Then visit: http://localhost:8000
 
 # Option 3: Node.js
-npx http-server soglia -p 8000
+npx http-server mistral -p 8000
 ```
 
 ### Development Setup
@@ -124,13 +125,13 @@ The complete design system is documented in `docs/design-system.md`. Here's a qu
 
 | Name | Hex | Usage |
 |------|-----|-------|
-| Paper | `#f8f5f0` | Background |
+| Paper | `#E6DED4` | Background |
 | Ink | `#1a1a1a` | Primary text |
 | Ink 80% | `#4a4a4a` | Secondary text |
 | Ink 50% | `#8a8a8a` | Meta text |
-| **Soglia Red** | `#8b2635` | Accent, dividers |
-| Soglia Red Light | `#a54857` | Hover states |
-| Soglia Red Dark | `#6b1e2a` | Active states |
+| **La Zona Red** | `#8b2635` | Accent, dividers |
+| La Zona Red Light | `#a54857` | Hover states |
+| La Zona Red Dark | `#6b1e2a` | Active states |
 | Warm Gray | `#e8e0d5` | Borders, subtle dividers |
 | Deep Brown | `#3a2e28` | Dark accents |
 
@@ -138,12 +139,12 @@ The complete design system is documented in `docs/design-system.md`. Here's a qu
 
 | Element | Font | Size Range | Line Height |
 |---------|------|------------|-------------|
-| Masthead | EB Garamond Bold | 3rem - 8rem | 0.9 |
-| Section Headers | EB Garamond | 1.5rem - 2.5rem | 1.1 |
-| Article Titles | EB Garamond | 1.75rem - 3rem | 1.2 |
-| Body Copy | EB Garamond | 16px - 18px | 1.65 |
-| Poetry | EB Garamond | 1.1rem - 1.3rem | 1.8 |
-| UI Text | Source Sans 3 | 0.875rem - 1rem | 1.5 |
+| Masthead | Newsreader Bold | clamp(1.5rem, 4vw, 2.5rem) | 1.65 |
+| Section Titles | Newsreader | var(--text-xl) | 1.15 |
+| Article Titles | Newsreader | var(--text-4xl) | 1.15 |
+| Body Copy | Newsreader | 16px - 18px | 1.65 |
+| Poetry | Newsreader | 1.1rem - 1.3rem | 1.8 |
+| UI Text | Source Sans 3 | var(--text-xs) | 1.5 |
 
 ### Layout
 
@@ -162,7 +163,8 @@ The complete design system is documented in `docs/design-system.md`. Here's a qu
 Every page (`index.html`, `articolo.html`, the section pages, `archivio.html`,
 `autore.html`, `chi-siamo.html`, `ricerca.html`, `404.html`) shares the same
 masthead (including the Ricerca link), footer and RSS link, and links the
-same `css/main.css` and `js/main.js`. The HTML provides:
+same `css/main.css` and `js/main.js` (plus `js/search.js` on `ricerca.html`).
+The HTML provides:
 
 - Semantic HTML5 structure
 - Responsive design (mobile-first)
@@ -190,6 +192,9 @@ same `css/main.css` and `js/main.js`. The HTML provides:
 - Smooth scroll for in-page anchor links
 - Intersection Observer for scroll animations on **list containers only**
   (`.reveal` class), skipped entirely under `prefers-reduced-motion`
+- Client-side search filter (`js/search.js`, ricerca.html only): reads the
+  `?q=` GET parameter, filters the demo cards, updates the summary —
+  progressive enhancement, no framework
 - Keyboard navigation support (Escape to close drawer)
 
 ---
@@ -259,7 +264,7 @@ To change the visual style, modify the CSS variables in the `:root` selector:
     --color-paper: #f0f2f5;  /* Cooler tone */
     
     /* Change fonts */
-    --font-serif: 'Lora', serif;
+    --font-serif: 'EB Garamond', serif;
     --font-sans: 'Inter', sans-serif;
 }
 ```
@@ -361,7 +366,7 @@ npx lighthouse http://localhost:8000
 npx axe http://localhost:8000
 
 # HTML validation
-npx html-validate soglia/index.html
+npx html-validate mistral/index.html
 ```
 
 ---
@@ -387,7 +392,7 @@ git add .
 git commit -m "Initial commit"
 
 # Create GitHub repository and push
-git remote add origin https://github.com/your-username/soglia.git
+git remote add origin https://github.com/your-username/lazona-rivista.git
 git push -u origin main
 
 # Enable GitHub Pages in repository settings
@@ -410,9 +415,9 @@ git push -u origin main
 
 ## License
 
-This design system and implementation is provided as-is for the Soglia magazine project. 
+This design system and implementation is provided as-is for the La Zona magazine project. 
 
-© 2024 Soglia Magazine
+© 2024 La Zona Rivista
 
 ---
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Soglia — override condiviso della presentazione
+   La Zona — override condiviso della presentazione
    --------------------------------------------------------------------------
    Prima era uno script inline ripetuto identico nel <head> di ogni pagina:
    ora è un unico file, richiamato da tutte le pagine prima del </head>
