@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe6">
+  <title>Archivio — La Zona</title>
+  <meta name="description" content="Tutti gli articoli di La Zona: politica, prosa, poesia.">
+  <script src="js/launcher-overrides.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body class="pagina-interna">
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <div class="shell">
+      <div class="edizione">
+        <p>Anno II · N. 07 · Autunno 2026</p>
+        <p>Genova · Italia</p>
+        <p><a href="archivio.html" aria-current="page">Archivio</a></p>
+      </div>
+      <div class="masthead">
+        <a class="wordmark" href="index.html" aria-label="La Zona — prima pagina">La Zona</a>
+        <p class="tagline">uno spazio di speranza e ricerca</p>
+      </div>
+      <nav class="nav" aria-label="Navigazione principale">
+        <a href="index.html">Prima pagina</a>
+        <a href="articolo.html">Politica</a>
+        <a href="articolo-2.html">Prosa</a>
+        <a href="articolo-3.html">Poesia</a>
+        <a href="archivio.html" aria-current="page">Archivio</a>
+        <a href="#colophon">La rivista</a>
+      </nav>
+      <button class="menu-button" type="button" data-dialog-open="menu" aria-controls="menu" aria-expanded="false">
+        <span>Menu</span>
+        <span class="menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <dialog class="drawer" id="menu" aria-labelledby="menu-title" aria-modal="true">
+    <div class="drawer-inner">
+      <div class="drawer-top">
+        <p class="eyebrow" id="menu-title">La Zona · Indice</p>
+        <button class="drawer-close" type="button" data-dialog-close data-autofocus aria-label="Chiudi il menu">Chiudi <span aria-hidden="true">×</span></button>
+      </div>
+      <nav class="drawer-nav" aria-label="Navigazione mobile">
+        <a href="index.html">Prima pagina</a>
+        <a href="articolo.html">Politica</a>
+        <a href="articolo-2.html">Prosa</a>
+        <a href="articolo-3.html">Poesia</a>
+        <a href="archivio.html" aria-current="page">Archivio</a>
+        <a href="#colophon">La rivista</a>
+      </nav>
+      <div class="drawer-foot">
+        <p>Anno II · N. 07<br>Autunno 2026</p>
+        <p>Genova · Italia</p>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="contenuto">
+    <div class="shell">
+      <section class="archivio" aria-labelledby="archivio-title">
+        <h1 id="archivio-title">Archivio</h1>
+        <p class="archivio-intro">Tutti i pezzi pubblicati su La Zona, in ordine cronologico. Filtra per sezione o scorri l'elenco completo.</p>
+
+        <div class="filtri" role="group" aria-label="Filtra per sezione">
+          <button type="button" data-filtro="tutti" aria-pressed="true">Tutti</button>
+          <button type="button" data-filtro="politica" aria-pressed="false">Politica</button>
+          <button type="button" data-filtro="prosa" aria-pressed="false">Prosa</button>
+          <button type="button" data-filtro="poesia" aria-pressed="false">Poesia</button>
+        </div>
+
+        <ol class="archivio-lista">
+          <li data-sezione="politica">
+            <a href="articolo.html">
+              <span class="archivio-data">12 nov 2026</span>
+              <span class="archivio-titolo">Le città contano i loro vuoti</span>
+              <span class="archivio-sezione">Politica</span>
+              <span class="archivio-autore">Marta Ligorio</span>
+            </a>
+          </li>
+          <li data-sezione="prosa">
+            <a href="articolo-2.html">
+              <span class="archivio-data">9 nov 2026</span>
+              <span class="archivio-titolo">Le mani che ricordano il ritmo</span>
+              <span class="archivio-sezione">Prosa</span>
+              <span class="archivio-autore">Davide Pellizzari</span>
+            </a>
+          </li>
+          <li data-sezione="poesia">
+            <a href="articolo-3.html">
+              <span class="archivio-data">5 nov 2026</span>
+              <span class="archivio-titolo">Il mare d'inverno non è una metafora</span>
+              <span class="archivio-sezione">Poesia</span>
+              <span class="archivio-autore">Ilaria Benvenuti</span>
+            </a>
+          </li>
+          <li data-sezione="prosa">
+            <a href="archivio.html">
+              <span class="archivio-data">3 nov 2026</span>
+              <span class="archivio-titolo">La manutenzione delle cose piccole</span>
+              <span class="archivio-sezione">Prosa</span>
+              <span class="archivio-autore">Anna Rosati</span>
+            </a>
+          </li>
+          <li data-sezione="politica">
+            <a href="archivio.html">
+              <span class="archivio-data">28 ott 2026</span>
+              <span class="archivio-titolo">Il bordo della città</span>
+              <span class="archivio-sezione">Politica</span>
+              <span class="archivio-autore">Anna Sorgato</span>
+            </a>
+          </li>
+          <li data-sezione="prosa">
+            <a href="archivio.html">
+              <span class="archivio-data">21 ott 2026</span>
+              <span class="archivio-titolo">La notte delle finestre accese</span>
+              <span class="archivio-sezione">Prosa</span>
+              <span class="archivio-autore">Elena Vescovi</span>
+            </a>
+          </li>
+          <li data-sezione="politica">
+            <a href="archivio.html">
+              <span class="archivio-data">14 ott 2026</span>
+              <span class="archivio-titolo">Il tempo dei trasporti</span>
+              <span class="archivio-sezione">Politica</span>
+              <span class="archivio-autore">Paolo Menichetti</span>
+            </a>
+          </li>
+          <li data-sezione="poesia">
+            <a href="archivio.html">
+              <span class="archivio-data">7 ott 2026</span>
+              <span class="archivio-titolo">Tre poesie sul ritorno</span>
+              <span class="archivio-sezione">Poesia</span>
+              <span class="archivio-autore">Ilaria Benvenuti</span>
+            </a>
+          </li>
+          <li data-sezione="prosa">
+            <a href="archivio.html">
+              <span class="archivio-data">30 set 2026</span>
+              <span class="archivio-titolo">La scuola di via del Campo</span>
+              <span class="archivio-sezione">Prosa</span>
+              <span class="archivio-autore">Davide Pellizzari</span>
+            </a>
+          </li>
+          <li data-sezione="politica">
+            <a href="archivio.html">
+              <span class="archivio-data">23 set 2026</span>
+              <span class="archivio-titolo">Le mappe che non vediamo</span>
+              <span class="archivio-sezione">Politica</span>
+              <span class="archivio-autore">Marta Ligorio</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer" id="colophon">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-wordmark">La Zona</p>
+          <p class="footer-tagline">Rivista indipendente di politica, prosa e poesia. Uno spazio di speranza e ricerca.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Sezioni">
+          <a href="articolo.html">Politica</a>
+          <a href="articolo-2.html">Prosa</a>
+          <a href="articolo-3.html">Poesia</a>
+          <a href="archivio.html">Archivio</a>
+        </nav>
+        <div class="footer-note">
+          <p>Redazione: Genova.</p>
+          <p>Anno II · N. 07 · Autunno 2026.</p>
+          <p>Immagini: Archivio UltraCrepidario.</p>
+        </div>
+      </div>
+      <div class="colophon">
+        <p>© 2026 La Zona — tutti i diritti riservati.</p>
+        <p>Costruito con HTML, CSS e JavaScript vanilla.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
