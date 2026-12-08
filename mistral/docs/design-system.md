@@ -1,4 +1,4 @@
-# Soglia — Design System
+# La Zona Rivista — Design System
 
 *Un magazine letterario-politico italiano indipendente*
 
@@ -6,7 +6,7 @@
 
 ## Core Identity
 
-**Soglia** (Threshold) embodies the intellectual quiet at the boundary between thought and action. The design must feel like a carefully typeset printed quarterly—serious, contemplative, precise—while maintaining the accessibility and fluidity of digital reading.
+**La Zona Rivista** embodies the intellectual quiet at the boundary between thought and action. The design must feel like a carefully typeset printed quarterly—serious, contemplative, precise—while maintaining the accessibility and fluidity of digital reading.
 
 ### Tone Principles
 - **Serious**: No decorative noise, no trend-chasing aesthetics
@@ -32,7 +32,7 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 ### Primary
 | Name | Hex | Usage |
 |------|-----|-------|
-| **Paper** | `#f8f5f0` | Background (warm off-white) |
+| **Paper** | `#E6DED4` | Background (warm paper beige) |
 | **Ink** | `#1a1a1a` | Body text, primary type |
 | **Ink 80%** | `#4a4a4a` | Secondary text, captions |
 | **Ink 50%** | `#8a8a8a` | Meta, dates, subtle labels |
@@ -40,9 +40,9 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 ### Accent
 | Name | Hex | Usage |
 |------|-----|-------|
-| **Soglia Red** | `#8b2635` | Section dividers, interactive elements, highlights |
-| **Soglia Red Light** | `#a54857` | Hover states |
-| **Soglia Red Dark** | `#6b1e2a` | Active states |
+| **La Zona Red** | `#8b2635` | Section dividers, interactive elements, highlights |
+| **La Zona Red Light** | `#a54857` | Hover states |
+| **La Zona Red Dark** | `#6b1e2a` | Active states |
 
 ### Neutral Extensions
 | Name | Hex | Usage |
@@ -56,19 +56,22 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 
 ### Typefaces
 
-**Primary Serif**: *Newsreader* (Google Fonts), con *EB Garamond* e *Libre Baskerville* come alternative selezionabili
-- Weights: 400 (Regular), 500 (Medium), 700 (Bold)
+**Primary Serif**: *Newsreader* (Google Fonts), with *EB Garamond* and *Libre Baskerville* as selectable alternates through the `?font=` presentation override (`js/override.js`)
+- Weights: variable 400–700 (optical size axis 6..72)
 - Styles: Normal, Italic
 - Character: Classic, readable, slightly condensed proportions
-
-**Secondary Serif**: *Lora* (Google Fonts) - Fallback
+- Token: `--font-serif: 'Newsreader', 'EB Garamond', Georgia, 'Times New Roman', serif`
 
 **Sans-Serif for UI**: *Source Sans 3* (Google Fonts)
 - Weights: 400, 600
 - Usage: Navigation, buttons, meta labels ONLY
+- Token: `--font-sans: 'Source Sans 3', Helvetica, Arial, sans-serif`
 
-**Monospace for Code/Poetry**: *IBM Plex Mono* (Google Fonts)
-- Usage: Poetry blocks with special formatting, code excerpts
+No other typefaces are loaded. Poetry blocks use the primary serif at
+increased line-height; there is no monospace face in the stack. Both
+`--font-serif` and `--font-sans` are declared once in `:root` in
+`css/main.css` and loaded through a single Google Fonts stylesheet request
+in every page `<head>`.
 
 ### Type Scale
 
@@ -111,17 +114,17 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 
 | Element | Font | Size | Weight | Line Height | Letter Spacing |
 |---------|------|------|--------|-------------|----------------|
-| **Masthead (Soglia)** | EB Garamond | `clamp(3rem, 10vw, 8rem)` | 700 | 0.9 | -0.02em |
-| **Section Headers** | EB Garamond | `clamp(2rem, 6vw, 4rem)` | 700 | 1.1 | -0.01em |
-| **Article Titles (Hero)** | EB Garamond | `clamp(2.5rem, 8vw, 5rem)` | 500 | 1.15 | 0 |
-| **Article Titles** | EB Garamond | `clamp(1.75rem, 5vw, 3rem)` | 500 | 1.2 | 0 |
-| **Poetry Titles** | EB Garamond Italic | `clamp(1.5rem, 4vw, 2.5rem)` | 400 | 1.3 | 0.01em |
-| **Body Copy** | EB Garamond | `var(--text-base)` | 400 | 1.65 | 0.01em |
-| **Poetry Body** | EB Garamond | `clamp(1.1rem, 2vw, 1.3rem)` | 400 | 1.8 | 0 |
-| **Pull Quotes** | EB Garamond | `clamp(1.5rem, 4vw, 2.5rem)` | 400 | 1.3 | -0.01em |
-| **Navigation** | Source Sans 3 | `clamp(0.875rem, 2vw, 1rem)` | 600 | 1.5 | 0.05em |
-| **Meta Labels** | Source Sans 3 | `var(--text-xs)` | 400 | 1.5 | 0.05em |
-| **Captions** | Source Sans 3 | `var(--text-sm)` | 400 | 1.5 | 0 |
+| **Masthead (La Zona)** | Newsreader | `clamp(1.5rem, 4vw, 2.5rem)` | 700 | 1.65 (inherited) | -0.02em |
+| **Section Titles** | Newsreader | `var(--text-xl)` | 700 | 1.15 | 0.1em |
+| **Hero Title** | Newsreader | `clamp(2.5rem, 8vw, 5rem)` | 500 | 1.1 | -0.02em |
+| **Article Titles** | Newsreader | `var(--text-4xl)` | 500 | 1.15 | -0.01em |
+| **Poetry Titles** | Newsreader Italic | `var(--text-2xl)` | 400 | 1.15 | 0.01em |
+| **Body Copy** | Newsreader | `var(--text-base)` | 400 | 1.65 | 0 |
+| **Poetry Body** | Newsreader | `clamp(1.1rem, 2vw, 1.3rem)` | 400 | 1.8 | 0 |
+| **Pull Quotes** | Newsreader Italic | `var(--text-2xl)` | 400 | 1.3 | -0.01em |
+| **Navigation** | Source Sans 3 | `var(--text-sm)` | 600 | 1.5 | 0.05em |
+| **Meta Labels** | Source Sans 3 | `var(--text-xs)` | 400 | 1.5 | 0.02em |
+| **Captions** | Source Sans 3 | `var(--text-xs)` | 400 | 1.5 | 0.02em |
 
 ---
 
@@ -159,11 +162,6 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 |  - Featured image (observational photography)   |
 |                                                  |
 +--------------------------------------------------+
-|  SECTION: POLITICA                                |
-|  +--------------------------------------------+  |
-|  | Article 1 | Article 2 | Article 3       |  |
-|  +--------------------------------------------+  |
-+--------------------------------------------------+
 |  SECTION: PROSA                                  |
 |  +--------------------------------------------+  |
 |  | Long-form essay or fiction excerpt        |  |
@@ -172,6 +170,11 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 |  SECTION: POESIA                                 |
 |  +--------------------------------------------+  |
 |  | Poetry block with special formatting      |  |
+|  +--------------------------------------------+  |
++--------------------------------------------------+
+|  SECTION: POLITICA                                |
+|  +--------------------------------------------+  |
+|  | Article 1 | Article 2 | Article 3       |  |
 |  +--------------------------------------------+  |
 +--------------------------------------------------+
 |  FOOTER                                          |
@@ -183,9 +186,9 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 ## Visual Language
 
 ### Paper Texture
-- Subtle noise overlay: `background: #f8f5f0 url('noise.png') repeat`
-- Opacity: 2-3% for digital paper feel
-- Alternative: CSS-only noise using gradients
+- CSS-only noise: two overlapping `radial-gradient` dot grids on `body::before`
+- Opacity: 2% for digital paper feel (no image asset needed)
+- Background color: `--color-paper` (`#E6DED4`)
 
 ### Photography Style
 - **Subject**: Observational, industrial-poetic, slightly melancholic
@@ -195,7 +198,7 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 - **Borders**: Thin warm gray border (1px `#e8e0d5`)
 
 ### Borders & Dividers
-- **Section Dividers**: 1px solid `#8b2635` (Soglia Red) with 80px margin
+- **Section Dividers**: 1px solid `#8b2635` (La Zona Red) with 80px margin
 - **Article Separators**: 1px solid `#e8e0d5` (Warm Gray)
 - **Image Borders**: 1px solid `#e8e0d5`
 
@@ -212,14 +215,14 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 ```
 +--------------------------------------------------+
 |                                                  |
-|  SOGLIA                                          |
+|  LA ZONA                                          |
 |  -----------------------                         |
-|  Politica  Prosa  Poesia  Archivio  Info          |
+|  Prosa  Poesia  Politica  Archivio  Info          |
 |                                                  |
 +--------------------------------------------------+
 ```
 
-- **Wordmark**: Custom or EB Garamond Bold at massive scale
+- **Wordmark**: Newsreader Bold (`--font-serif`, 700)
 - **Navigation**: Source Sans 3, uppercase, letter-spacing 0.05em
 - **Position**: Sticky on scroll (desktop), collapses to hamburger (mobile)
 
@@ -294,14 +297,14 @@ Inspired by *Il Mulino*, *Les Temps Modernes*, and the golden age of European in
 ### 6. Mobile Navigation
 ```
 +--------------------------------------------------+
-|  ☰  SOGLIA                           [Search]      |
+|  ☰  LA ZONA                           [Search]      |
 +--------------------------------------------------+
 |                                                  |
 |  [Drawer opens from left]                         |
 |  +--------------------------------------------+  |
-|  | Politica                                      |  |
 |  | Prosa                                         |  |
 |  | Poesia                                        |  |
+|  | Politica                                      |  |
 |  | Archivio                                      |  |
 |  | Chi siamo                                     |  |
 |  | Ricerca                                       |  |
@@ -337,7 +340,7 @@ article grid ("Dall'archivio") and on the author page.
 
 **States**:
 - Default: title in ink, category in accent, meta in ink 50%
-- Hover: title link turns Soglia Red
+- Hover: title link turns La Zona Red
 - Focus: global `:focus-visible` 2px red outline
 
 ---
@@ -362,7 +365,7 @@ Table-like compact row for `archivio.html`. One row = date | title | category ·
 
 **States**:
 - Default: static row, warm-gray bottom border
-- Hover: title link turns Soglia Red (row itself has no background change)
+- Hover: title link turns La Zona Red (row itself has no background change)
 - Focus: global `:focus-visible` 2px red outline
 
 ---
@@ -396,14 +399,19 @@ hover/focus states.
 
 ### 10. Search Result & Search Form (v2.0)
 
-Static search mock on `ricerca.html`: a form plus a results container
-that reuses the documented `.article-card`.
+Search demo on `ricerca.html`: a form plus a results container that
+reuses the documented `.article-card`. `js/search.js` (progressive
+enhancement, no framework) reads the `?q=` GET parameter, filters the demo
+cards by their text content and image `alt` attributes and updates
+`.search-result-summary`. Without
+JavaScript the page shows the full demo list, clearly labeled as a static
+demo.
 
 ```
 +--------------------------------------------------+
 |  [ Cerca negli articoli…          ]  [ CERCA ]  |
 |                                                  |
-|  12 risultati per «periferia» — ordinati per data |
+|  N risultati per «q» — demo statica, ordinati per data |
 |                                                  |
 |  [ article-card ]  [ article-card ] ...          |
 +--------------------------------------------------+
@@ -421,7 +429,7 @@ that reuses the documented `.article-card`.
 **States**:
 - Input default: paper background, warm-gray border
 - Input focus: accent border + 2px red `:focus-visible` outline
-- Submit default: Soglia Red background, paper text
+- Submit default: La Zona Red background, paper text
 - Submit hover: `--color-accent-light`
 - Submit active: `--color-accent-dark`
 - Result cards: inherit all documented `.article-card` states
@@ -469,7 +477,7 @@ footer of every page, on `poesia.html`, `archivio.html` and the colophon.
 
 **States**:
 - Default: ink 50%
-- Hover: Soglia Red
+- Hover: La Zona Red
 - Focus: global `:focus-visible` 2px red outline
 
 ---
@@ -485,7 +493,7 @@ footer of every page, on `poesia.html`, `archivio.html` and the colophon.
 
 1. **Page Load**: Fade in from paper color to content (0.5s ease-out)
 2. **Navigation**: Slide down from top on scroll reveal (0.3s ease-out)
-3. **Link Hover**: Underline grows from center (0.2s ease-out)
+3. **Link Hover**: Underline grows from the left, `width` 0 → 100% on `.link-underline::after` (0.2s ease-out)
 4. **Image Load**: Fade in with slight scale up (0.4s ease-out)
 5. **Mobile Drawer**: Slide in from left with overlay fade (0.3s ease-out)
 6. **List Reveal (v2.0)**: list containers (`.article-grid`, `.section-list`,
@@ -512,18 +520,6 @@ footer of every page, on `poesia.html`, `archivio.html` and the colophon.
   }
 }
 
-@keyframes underlineGrow {
-  from { 
-    width: 0;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  to { 
-    width: 100%;
-    left: 0;
-    transform: none;
-  }
-}
 ```
 
 ---
@@ -600,19 +596,21 @@ All component breakpoints in `css/main.css` use only these four values.
 mistral/
 ├── index.html                  # Homepage (hero + sections)
 ├── articolo.html               # Article template (v2.0)
-├── politica.html               # Section page (v2.0)
 ├── prosa.html                  # Section page (v2.0)
 ├── poesia.html                 # Section page (v2.0)
+├── politica.html               # Section page (v2.0)
 ├── archivio.html               # Archive rows (v2.0)
 ├── autore.html                 # Author card + articles (v2.0)
 ├── chi-siamo.html              # Mission, redazione, colophon (v2.0)
-├── ricerca.html                # Static search mock (v2.0)
+├── ricerca.html                # Search demo, client-side ?q= filter (v2.0)
 ├── 404.html                    # Error state (v2.0)
 ├── feed.xml                    # Static RSS 2.0 feed (v2.0)
 ├── css/
 │   └── main.css                # All styles: tokens + components
 ├── js/
-│   └── main.js                 # Nav, smooth scroll, list reveal observer
+│   ├── main.js                 # Nav, smooth scroll, list reveal observer
+│   ├── override.js             # Shared presentation override (?font= / ?bg=)
+│   └── search.js               # Client-side ?q= filter for the search demo
 └── docs/
     ├── design-system.md
     └── visual-style-guide.md
@@ -624,7 +622,7 @@ Photos live in the shared repo folder `../assets/img/`
 with explicit `width`/`height` attributes to prevent layout shift.
 
 ### Performance
-- **Fonts**: Preload EB Garamond and Source Sans 3
+- **Fonts**: preconnect to Google Fonts, one stylesheet request for Newsreader, EB Garamond, Libre Baskerville, Source Sans 3
 - **Images**: Lazy loading, modern formats (WebP with JPEG fallback)
 - **Critical CSS**: Inline above-the-fold styles
 - **JavaScript**: Defer non-critical scripts
@@ -634,14 +632,14 @@ with explicit `width`/`height` attributes to prevent layout shift.
 ## Brand Assets
 
 ### Wordmark
-- **Primary**: EB Garamond Bold, custom kerning
+- **Primary**: Newsreader Bold (`--font-serif` at 700)
 - **Fallback**: System serif bold
 - **Minimum Size**: 24px for readability
 - **Clear Space**: 0.5x width on all sides
 
 ### Logo Variations
-1. **Full**: "SOGLIA" + subtitle "Rivista letteraria e politica"
-2. **Short**: "SOGLIA" only
+1. **Full**: "LA ZONA" + subtitle "Rivista letteraria e politica"
+2. **Short**: "LA ZONA" only
 3. **Icon**: Custom threshold/doorway symbol (optional)
 
 ---

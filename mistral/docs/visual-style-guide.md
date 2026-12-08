@@ -1,4 +1,4 @@
-# Soglia — Visual Style Guide
+# La Zona Rivista — Visual Style Guide
 
 *Guida visiva rapida per la rivista letteraria e politica*
 
@@ -10,15 +10,15 @@
 
 ```
 PAPER BACKGROUND
-├── Primary:   #f8f5f0  (Warm off-white)
-└── Texture:   Subtle noise overlay (2-3% opacity)
+├── Primary:   #E6DED4  (Warm paper beige)
+└── Texture:   CSS-only noise overlay (2% opacity)
 
 INK (Text)
 ├── Primary:   #1a1a1a  (Deep black)
 ├── 80%:       #4a4a4a  (Dark gray)
 └── 50%:       #8a8a8a  (Medium gray)
 
-ACCENT (Soglia Red)
+ACCENT (La Zona Red)
 ├── Primary:   #8b2635  (Deep burgundy)
 ├── Light:     #a54857  (Hover state)
 └── Dark:      #6b1e2a  (Active state)
@@ -28,14 +28,14 @@ NEUTRALS
 └── Deep Brown: #3a2e28 (Dark accents)
 ```
 
-**Visual Swatches:**
+**Visual Swatches** (values from the `:root` tokens in `css/main.css`):
 
 | Color | Hex | Usage |
 |-------|-----|-------|
-| ![#f8f5f0](https://via.placeholder.com/50/f8f5f0/000000?text=+) `#f8f5f0` | Background |
-| ![#1a1a1a](https://via.placeholder.com/50/1a1a1a/ffffff?text=+) `#1a1a1a` | Primary Text |
-| ![#8b2635](https://via.placeholder.com/50/8b2635/ffffff?text=+) `#8b2635` | Accent |
-| ![#e8e0d5](https://via.placeholder.com/50/e8e0d5/000000?text=+) `#e8e0d5` | Borders |
+| Paper | `#E6DED4` | Background |
+| Ink | `#1a1a1a` | Primary text |
+| La Zona Red | `#8b2635` | Accent |
+| Warm Gray | `#e8e0d5` | Borders |
 
 ---
 
@@ -44,8 +44,8 @@ NEUTRALS
 ### Font Families
 ```
 Serif (Body & Headlines):
-├── Primary: EB Garamond
-└── Fallback: Georgia, Times New Roman
+├── Primary: Newsreader
+└── Fallback: EB Garamond, Georgia, Times New Roman
 
 Sans-Serif (UI Only):
 ├── Primary: Source Sans 3
@@ -126,14 +126,14 @@ Poetry:        ~50 characters per line (centered)
 ```
 +--------------------------------------------------+
 |                                                  |
-|  SOGLIA                                          |
+|  LA ZONA                                          |
 |  -----------------------                         |
-|  Politica  Prosa  Poesia  Archivio  Info          |
+|  Prosa  Poesia  Politica  Archivio  Info          |
 |                                                  |
 +--------------------------------------------------+
 └─ Sticky on scroll (desktop)
 └─ Collapses to hamburger (mobile)
-└─ Wordmark: EB Garamond Bold, custom kerning
+└─ Wordmark: Newsreader Bold (--font-serif at 700)
 └─ Nav: Source Sans 3, uppercase, 0.05em tracking
 ```
 
@@ -175,7 +175,7 @@ Poetry:        ~50 characters per line (centered)
 +--------------------------------------------------+
 └─ Image: Thin warm gray border (1px #e8e0d5)
 └─ Read link: Accent color, uppercase
-└─ Hover: Underline grows from center
+└─ Hover: Underline grows from the left (width 0 → 100%)
 ```
 
 ### Poetry Block
@@ -196,7 +196,7 @@ Poetry:        ~50 characters per line (centered)
 +--------------------------------------------------+
 └─ Max-width: 50ch
 └─ Centered in container
-└─ Font: EB Garamond, 1.1-1.3rem, 1.8 line-height
+└─ Font: Newsreader, 1.1-1.3rem, 1.8 line-height
 └─ First line can be accent-colored for emphasis
 ```
 
@@ -213,7 +213,7 @@ Poetry:        ~50 characters per line (centered)
 |                                                  |
 +--------------------------------------------------+
 └─ Left border: 2px solid #8b2635
-└─ Font: EB Garamond Italic, 1.5-2.5rem
+└─ Font: Newsreader Italic, --text-2xl
 └─ Attribution: Source Sans 3, 0.875rem, #8a8a8a
 ```
 
@@ -225,7 +225,7 @@ Poetry:        ~50 characters per line (centered)
 |                                                  |
 +--------------------------------------------------+
 └─ Divider lines: 1px solid #e8e0d5
-└─ Title: EB Garamond, 1.5-2.5rem, accent color
+└─ Title: Newsreader, --text-xl, accent color
 └─ Letter-spacing: 0.1em
 └─ Margin-bottom: 3rem (xl)
 ```
@@ -234,7 +234,7 @@ Poetry:        ~50 characters per line (centered)
 ```
 +--------------------------------------------------+
 |                                                  |
-|  SOGLIA              Archivio  Collabora  Info    |
+|  LA ZONA              Archivio  Collabora  Info    |
 |  Rivista letteraria e politica                   |
 |                                                  |
 +--------------------------------------------------+
@@ -284,12 +284,14 @@ di Marco Revelli · 10 Dic 2026 · 6 min
 ### Search Result & Search Form (v2.0)
 ```
 [ Cerca negli articoli…          ] [ CERCA ]
-12 risultati per «periferia» — ordinati per data
+N risultati per «q» — demo statica, ordinati per data
 [ article-card ] [ article-card ] [ article-card ]
 ```
 └─ Input: paper bg, 1px #e8e0d5; focus → #8b2635 border + outline
 └─ Submit: #8b2635 bg → hover #a54857 → active #6b1e2a
 └─ Results reuse the documented `.article-card`
+└─ `js/search.js` filters the demo cards (text + image `alt`) from the `?q=` GET parameter
+└─ Without JavaScript the full demo list is shown, labeled as a static demo
 
 ### Error State (v2.0)
 ```
@@ -375,7 +377,7 @@ RSS
 |---------|-----------|----------|---------|
 | Page Load | Fade in | 0.5s | On load |
 | List container (`.reveal`) | Slide up + fade | 0.6s | Intersection Observer |
-| Link Underline | Grow from center | 0.2s | Hover |
+| Link Underline | Grow from the left (`.link-underline::after`) | 0.2s | Hover |
 | Mobile Drawer | Slide from left | 0.3s | Click |
 
 ### Reveal scope (v2.0)
@@ -423,7 +425,7 @@ RSS
 
 ### Wordmark
 ```
-Primary:    "SOGLIA" in EB Garamond Bold
+Primary:    "La Zona" in Newsreader Bold
 Subtitle:   "Rivista letteraria e politica" (optional)
 Clear Space: 0.5x width on all sides
 Minimum Size: 24px for readability
@@ -435,7 +437,7 @@ Minimum Size: 24px for readability
 3. **Icon**: Custom threshold/doorway symbol (optional, for social media)
 
 ### Color Usage
-- **Primary**: Black (#1a1a1a) on paper (#f8f5f0)
+- **Primary**: Black (#1a1a1a) on paper (#E6DED4)
 - **Accent**: Red (#8b2635) for emphasis
 - **Reverse**: Paper on black (for dark mode, if implemented)
 
@@ -444,7 +446,7 @@ Minimum Size: 24px for readability
 ## File Organization
 
 ```
-soglia/
+mistral/
 ├── index.html                    # Main HTML file
 ├── css/
 │   ├── main.css                 # Primary styles
@@ -467,7 +469,7 @@ soglia/
 ## Quality Assurance Checklist
 
 ### Before Launch
-- [ ] All fonts loaded (preload EB Garamond, Source Sans 3)
+- [ ] All fonts loaded (preconnect + single stylesheet: Newsreader, EB Garamond, Libre Baskerville, Source Sans 3)
 - [ ] Images optimized (WebP with JPEG fallback)
 - [ ] Lazy loading implemented
 - [ ] Critical CSS inlined
