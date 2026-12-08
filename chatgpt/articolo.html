@@ -1,13 +1,11 @@
 <!doctype html>
 <html lang="it">
-<!doctype html>
-<html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f0e9">
-  <meta name="description" content="Soglia — rivista indipendente di politica, prosa e poesia.">
-  <title>Il tempo comune — Soglia</title>
+  <meta name="description" content="La Zona Rivista — rivista indipendente di prosa, poesia e politica.">
+  <title>Il tempo comune — La Zona Rivista</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -352,28 +350,17 @@
   </style>
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap">
-  <style>
-    :root {
-      --font-body: 'Newsreader', Georgia, serif;
-      --color-bg: #E6DED4;
-    }
-    body {
-      font-family: var(--font-body);
-      background: var(--color-bg);
-    }
-  </style>
-  <script>
+    <script>
   (function () {
     var q = new URLSearchParams(location.search);
     var f = q.get("font");
     var b = q.get("bg");
-    if (f && /^(Newsreader|EB Garamond|Libre Baskerville)$/.test(f)) {
+    if (f && /^(Newsreader|Libre Baskerville)$/.test(f)) {
       var s = document.createElement("style");
       s.textContent = ":root{--font-body:'" + f + "',Georgia,serif;" +
         "--font-serif:'" + f + "',Georgia,serif;" +
         "--serif:'" + f + "',Georgia,serif;" +
-        "--font-display:'" + f + "',Georgia,serif;}";
+        "--font-display:'" + f + "',Georgia,serif;--sans:'" + f + "',Georgia,serif;}";
       document.head.appendChild(s);
     }
     if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
@@ -390,22 +377,22 @@
   <a class="skip-link" href="#contenuto">Salta al contenuto</a>
   <header class="site-header">
     <div class="shell masthead">
-      <a class="wordmark" href="index.html#home" aria-label="Soglia, pagina iniziale">
-        <span class="wordmark-mark" aria-hidden="true">s.</span><span>soglia</span>
+      <a class="wordmark" href="index.html" aria-label="La Zona Rivista, pagina iniziale">
+        <span class="wordmark-mark" aria-hidden="true">z.</span><span>La Zona</span>
       </a>
       <div class="header-actions">
-        <a class="search-link" href="index.html#newsletter" aria-label="Vai alla ricerca e alla newsletter">
+        <a class="search-link" href="search.html" aria-label="Cerca nella rivista">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
         </a>
-        <a class="subscribe-link" href="#sostieni">Abbonati</a>
+        <a class="subscribe-link" href="about.html#sostieni">Abbonati</a>
       </div>
       <div class="nav-wrap">
         <nav class="primary-nav nav" aria-label="Navigazione principale">
-          <a href="index.html#home" aria-current="page">Home</a>
-          <a href="index.html#politica">Politica</a>
-          <a href="index.html#prosa">Prosa</a>
-          <a href="index.html#poesia">Poesia</a>
-          <a href="index.html#rubriche">Rubriche</a>
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="prosa.html">Prosa</a>
+          <a href="poesia.html">Poesia</a>
+          <a href="politica.html">Politica</a>
+          <a href="archivio.html">Rubriche</a>
           <a href="#sostieni">Sostieni</a>
         </nav>
       </div>
@@ -416,7 +403,7 @@
       <div class="shell">
         <div class="article-topline">
           <span class="eyebrow">Letture · Numero 01</span>
-          <a href="index.html#home">← Torna alla copertina</a>
+          <a href="index.html">← Torna alla copertina</a>
         </div>
         <header class="article-header">
           <span class="category">Politica · Saggio</span>
@@ -428,7 +415,7 @@
         </header>
         <figure>
           <div class="article-hero">
-            <img src="../assets/img/finestre-notte.jpg" alt="Facciata scura di un edificio di notte, con poche finestre accese.">
+            <img width="1260" height="637" src="../assets/img/finestre-notte.jpg" alt="Facciata scura di un edificio di notte, con poche finestre accese.">
           </div>
           <figcaption class="article-hero-caption">Una città al crepuscolo. Immagine d’archivio.</figcaption>
         </figure>
@@ -466,16 +453,16 @@
               <div class="author-monogram" aria-hidden="true">ER</div>
               <div>
                 <h3>Elena Rinaldi</h3>
-                <p>Saggista e ricercatrice indipendente. Si occupa di istituzioni democratiche, trasformazioni del lavoro e culture politiche contemporanee. Scrive su Soglia dal 2024.</p>
+                <p>Saggista e ricercatrice indipendente. Si occupa di istituzioni democratiche, trasformazioni del lavoro e culture politiche contemporanee. Scrive su La Zona Rivista dal 2024.</p>
               </div>
             </div>
 
-            <section class="support" id="sostieni" aria-label="Sostieni Soglia">
+            <section class="support" id="sostieni" aria-label="Sostieni La Zona Rivista">
               <div>
                 <h3>La cultura ha bisogno di tempo. E di sostegno.</h3>
-                <p>Soglia è indipendente: il tuo contributo sostiene ricerca, scrittura e accesso libero alle idee.</p>
+                <p>La Zona Rivista è indipendente: il tuo contributo sostiene ricerca, scrittura e accesso libero alle idee.</p>
               </div>
-              <a href="mailto:redazione@soglia.example">Sostieni la rivista ↗</a>
+              <a href="mailto:redazione@La Zona.example">Sostieni la rivista ↗</a>
             </section>
           </div>
 
@@ -483,12 +470,12 @@
             <section class="aside-section">
               <h2>Articoli correlati</h2>
               <div class="aside-story">
-                <img src="../assets/img/periferia.jpg" alt="">
-                <div><span>Prosa</span><a href="index.html#prosa">La città che resta quando smettiamo di attraversarla</a></div>
+                <img width="1126" height="904" src="../assets/img/periferia.jpg" alt="">
+                <div><span>Prosa</span><a href="prosa.html">La città che resta quando smettiamo di attraversarla</a></div>
               </div>
               <div class="aside-story">
-                <img src="../assets/img/mani-macchine.jpg" alt="">
-                <div><span>Politica</span><a href="index.html#politica">Le parole che mancano al dibattito pubblico</a></div>
+                <img width="1200" height="900" src="../assets/img/mani-macchine.jpg" alt="">
+                <div><span>Politica</span><a href="politica.html">Le parole che mancano al dibattito pubblico</a></div>
               </div>
             </section>
             <section class="aside-section">
@@ -508,23 +495,23 @@
     <div class="shell">
       <div class="footer-main">
         <div class="footer-brand">
-          <a class="wordmark" href="index.html#home"><span class="wordmark-mark" aria-hidden="true">s.</span><span>soglia</span></a>
+          <a class="wordmark" href="index.html"><span class="wordmark-mark" aria-hidden="true">s.</span><span>La Zona</span></a>
           <p>Una rivista indipendente per attraversare il presente con gli strumenti della politica, della prosa e della poesia. Senza scorciatoie, senza rumore.</p>
           <div class="socials">
-            <a href="index.html#footer">Instagram</a><a href="index.html#footer">Mastodon</a><a href="index.html#footer">Telegram</a>
+            <a href="https://www.instagram.com/" aria-label="Instagram — canale ufficiale da attivare">Instagram</a><a href="https://mastodon.social/" aria-label="Mastodon — canale ufficiale da attivare">Mastodon</a><a href="https://t.me/" aria-label="Telegram — canale ufficiale da attivare">Telegram</a>
           </div>
         </div>
         <div class="footer-col">
           <h2>La rivista</h2>
-          <a href="index.html#politica">Politica</a><a href="index.html#prosa">Prosa</a><a href="index.html#poesia">Poesia</a><a href="index.html#rubriche">Rubriche</a><a href="index.html#newsletter">La newsletter</a>
+          <a href="prosa.html">Prosa</a><a href="poesia.html">Poesia</a><a href="politica.html">Politica</a><a href="archivio.html">Rubriche</a><a href="search.html">La newsletter</a>
         </div>
         <div class="footer-col">
           <h2>Partecipa</h2>
-          <a href="#sostieni">Abbonati e sostieni</a><a href="mailto:redazione@soglia.example">Scrivi alla redazione</a><a href="index.html#footer">Note legali</a><a href="index.html#footer">Privacy</a>
+          <a href="#sostieni">Abbonati e sostieni</a><a href="mailto:redazione@La Zona.example">Scrivi alla redazione</a><a href="about.html#colophon">Note legali</a><a href="about.html#colophon">Privacy</a>
         </div>
       </div>
       <div class="footer-bottom" id="footer">
-        <span>© 2026 Soglia — Tutti i diritti riservati</span>
+        <span>© 2026 La Zona Rivista — Tutti i diritti riservati</span>
         <span>Una pubblicazione indipendente · Italia</span>
       </div>
     </div>
