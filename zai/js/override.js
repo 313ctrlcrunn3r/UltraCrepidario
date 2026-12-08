@@ -1,18 +1,17 @@
 /* ==========================================================================
-   Soglia — override condiviso della presentazione
+   La Zona Rivista — shared reading-override script
    --------------------------------------------------------------------------
-   Prima era uno script inline ripetuto identico nel <head> di ogni pagina:
-   ora è un unico file, richiamato da tutte le pagine prima del </head>
-   così il font o il fondo scelto sono applicati prima della prima
-   pittura della pagina.
+   This used to be an identical inline script repeated in the <head> of every
+   page: it is now a single file, loaded by every page before </head> so the
+   chosen font or background applies before the first paint.
 
-   Legge due parametri facoltativi nell'URL:
+   It reads two optional URL parameters:
 
      ?font=Newsreader|EB Garamond|Libre Baskerville
      ?bg=#rrggbb
 
-   e applica la scelta sovrascrivendo le variabili CSS della testata.
-   Niente dipendenze: la pagina funziona anche senza questo file.
+   and applies the choice by overriding the CSS variables of the masthead.
+   No dependencies: the page also works without this file.
    ========================================================================== */
 
 (function () {
@@ -22,7 +21,7 @@
   var f = q.get("font");
   var b = q.get("bg");
 
-  /* Font di lettura: solo i caratteri dichiarati nel <head> di ogni pagina */
+  /* Reading font: only the faces declared in the <head> of every page */
   if (f && /^(Newsreader|EB Garamond|Libre Baskerville)$/.test(f)) {
     var s = document.createElement("style");
     s.textContent = ":root{--font-body:'" + f + "',Georgia,serif;" +
@@ -32,7 +31,7 @@
     document.head.appendChild(s);
   }
 
-  /* Fondo carta: solo esadecimale a sei cifre, niente iniezioni */
+  /* Paper background: six-digit hex only, no injection */
   if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
     var p = document.createElement("style");
     p.textContent = ":root{--color-bg:" + b + ";" +
