@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Canonical Newsreader: one link only, full weight range -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+<!-- EB Garamond and Libre Baskerville serve the optional ?font= reading override (js/override.js) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/soglia.css">
+<link rel="alternate" type="application/rss+xml" title="La Zona Rivista — feed RSS" href="feed.xml">
+<title>Politica — La Zona Rivista</title>
+<meta name="description" content="Reportage, saggi e interviste pubblicati da La Zona, rivista indipendente di prosa, poesia e politica.">
+<!-- Shared reading-override script (?font= / ?bg=): loaded in the head so it applies before first paint -->
+<script src="js/override.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<header class="testata">
+  <div class="container-xl">
+    <p class="testata__meta meta d-none d-lg-flex justify-content-between">
+      <span>Rivista indipendente di prosa, poesia e politica</span>
+      <span>Novembre 2026 · N. 14</span>
+    </p>
+    <div class="testata__bar">
+      <a class="testata__logo" href="index.html" aria-label="La Zona Rivista, pagina iniziale">La Zona</a>
+      <button class="menu-toggle d-lg-none" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false" data-drawer-open>Menu</button>
+    </div>
+    <!-- Hugo: {{ range .Site.Menus.main }} -->
+    <nav class="sezioni d-none d-lg-block" aria-label="Sezioni">
+      <ul>
+        <li><a href="prosa.html">Prosa</a></li>
+        <li><a href="poesia.html">Poesia</a></li>
+        <li><a href="politica.html" aria-current="page">Politica</a></li>
+        <li><a href="archivio.html">Archivio</a></li>
+        <li><a href="chi-siamo.html">La rivista</a></li>
+        <li><a href="ricerca.html">Ricerca</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<dialog class="drawer" id="drawer" aria-label="Menu">
+  <div class="drawer__inner">
+    <button class="drawer__close" type="button" data-drawer-close>Chiudi</button>
+    <nav aria-label="Sezioni">
+      <ul>
+        <li><a href="prosa.html">Prosa</a></li>
+        <li><a href="poesia.html">Poesia</a></li>
+        <li><a href="politica.html" aria-current="page">Politica</a></li>
+        <li><a href="archivio.html">Archivio</a></li>
+        <li><a href="chi-siamo.html">La rivista</a></li>
+        <li><a href="ricerca.html">Ricerca</a></li>
+      </ul>
+    </nav>
+    <p class="meta">Novembre 2026 · N. 14</p>
+  </div>
+</dialog>
+
+<main id="contenuto">
+  <div class="container-xl">
+
+    <!-- APERTURA DI SEZIONE — Hugo: partial "apertura" con la pagina in evidenza della sezione politica -->
+    <article class="spread">
+      <figure class="foto">
+        <img src="../assets/img/periferia.jpg" width="1126" height="904" fetchpriority="high"
+             alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale.">
+        <figcaption>La scuola di una frazione del Cadore, ottobre 2026. Foto di Marta Sebastiani</figcaption>
+      </figure>
+      <div class="spread__testo">
+        <p class="kicker">Politica · Reportage</p>
+        <h1><a href="articolo.html">Il paese che si svuota piano</a></h1>
+        <p class="standfirst">Nelle valli del Cadore le scuole chiudono una alla volta, senza proclami. Viaggio tra i municipi che amministrano l'assenza.</p>
+        <p class="byline">di <strong>Chiara Montalbano</strong> · 12 minuti di lettura</p>
+      </div>
+    </article>
+
+    <!-- POLITICA DEL NUMERO — Hugo: range (where .Pages "Params.evidenza" true) della sezione politica -->
+    <section aria-labelledby="numero">
+      <h2 id="numero" class="sezione-label meta"><span>In questo numero</span><span>Numero 14</span></h2>
+      <div class="tavola">
+
+        <article class="t-a">
+          <figure class="foto">
+            <img src="../assets/img/mani-macchine.jpg" width="1200" height="900" loading="lazy" decoding="async"
+                 alt="Un sarto al lavoro alla macchina da cucire dentro una bottega, visto dalla vetrina.">
+          </figure>
+          <p class="kicker mt-3 mb-0">Politica · Reportage</p>
+          <h3><a href="articolo.html">Porto Marghera, ultimo turno</a></h3>
+          <p>Alla vigilia della chiusura dell'ultimo reparto, gli operai raccontano il lavoro come una lingua che sta per scomparire. Di Davide Pellizzari.</p>
+        </article>
+
+        <article class="t-b">
+          <p class="kicker">Politica · Saggio</p>
+          <h3><a href="articolo.html">L'astensione non è un silenzio</a></h3>
+          <p class="standfirst">Si vota sempre meno e la parola «disaffezione» ci evita la domanda vera: a chi conviene non chiedere perché? Di Giulia Serafini.</p>
+        </article>
+
+        <article class="t-d">
+          <p class="kicker">Politica · Saggio</p>
+          <h3><a href="articolo.html">Il lavoro che non si vede</a></h3>
+          <p>Cura, turni e salari: chi tiene in piedi il paese mentre se ne discute altrove. Di Anna Rosati.</p>
+          <p class="byline">11 minuti</p>
+        </article>
+
+        <article class="t-c">
+          <p class="kicker">Politica · Intervista</p>
+          <h3><a href="articolo.html">Dopo il referendum, la lunga stagione dei comitati</a></h3>
+          <p>Conversazione con Franco Dall'Aglio sulla politica che nasce e muore in una sera: assemblee, striscioni, annunci e poi il silenzio dei giorni dopo.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- POLITICA DALL'ARCHIVIO — Hugo: range .Pages della sezione politica, numeri precedenti -->
+    <section aria-labelledby="precedenti" class="pb-5">
+      <h2 id="precedenti" class="sezione-label meta"><span>Dai numeri precedenti</span><a href="archivio.html">Archivio</a></h2>
+      <ul class="elenco">
+        <li>
+          <p class="meta mb-0"><time datetime="2026-11-02">2 novembre 2026</time><br>Saggio</p>
+          <div><h3><a href="articolo.html">Il voto che non cambia niente, e invece cambia</a></h3><p>Sui referendum come unica forma rimasta di dissenso civile. Di Elena Mancuso.</p></div>
+        </li>
+        <li>
+          <p class="meta mb-0"><time datetime="2026-10-21">21 ottobre 2026</time><br>Reportage</p>
+          <div><h3><a href="articolo.html">Confini e umanità</a></h3><p>Tre giorni lungo le rotte balcaniche, con chi accoglie e chi respinge. Di Sara Vinardi.</p></div>
+        </li>
+        <li>
+          <p class="meta mb-0"><time datetime="2026-09-08">8 settembre 2026</time><br>Saggio</p>
+          <div><h3><a href="articolo.html">La fine dell'illusione tecnocratica</a></h3><p>Quando la politica si riduce a gestione, qualcuno la raccoglie altrove. Di Guido Ferraris.</p></div>
+        </li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer class="piede">
+  <div class="container-xl">
+    <p class="piede__logo">La Zona</p>
+    <p class="piede__nota">Rivista indipendente di prosa, poesia e politica. I testi restano degli autori.</p>
+    <ul class="piede__link meta">
+      <li><a href="chi-siamo.html">La rivista</a></li>
+      <li><a href="chi-siamo.html#redazione">Redazione</a></li>
+      <li><a href="archivio.html">Archivio</a></li>
+      <li><a href="chi-siamo.html#contatti">Contatti</a></li>
+      <li><a href="chi-siamo.html#colophon">Colophon</a></li>
+      <li><a href="feed.xml">RSS</a></li>
+    </ul>
+    <p class="meta">© 2026 La Zona Rivista</p>
+  </div>
+</footer>
+<script src="js/soglia.js" defer></script>
+</body>
+</html>
