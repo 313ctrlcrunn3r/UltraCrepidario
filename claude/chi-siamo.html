@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Canonical Newsreader: one link only, full weight range -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+<!-- EB Garamond and Libre Baskerville serve the optional ?font= reading override (js/override.js) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/soglia.css">
+<link rel="alternate" type="application/rss+xml" title="La Zona Rivista — feed RSS" href="feed.xml">
+<title>La rivista — La Zona Rivista</title>
+<meta name="description" content="Chi siamo, redazione, contatti e colophon di La Zona, rivista indipendente di prosa, poesia e politica.">
+<!-- Shared reading-override script (?font= / ?bg=): loaded in the head so it applies before first paint -->
+<script src="js/override.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<header class="testata">
+  <div class="container-xl">
+    <p class="testata__meta meta d-none d-lg-flex justify-content-between">
+      <span>Rivista indipendente di prosa, poesia e politica</span>
+      <span>Novembre 2026 · N. 14</span>
+    </p>
+    <div class="testata__bar">
+      <a class="testata__logo" href="index.html" aria-label="La Zona Rivista, pagina iniziale">La Zona</a>
+      <button class="menu-toggle d-lg-none" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false" data-drawer-open>Menu</button>
+    </div>
+    <!-- Hugo: {{ range .Site.Menus.main }} -->
+    <nav class="sezioni d-none d-lg-block" aria-label="Sezioni">
+      <ul>
+        <li><a href="prosa.html">Prosa</a></li>
+        <li><a href="poesia.html">Poesia</a></li>
+        <li><a href="politica.html">Politica</a></li>
+        <li><a href="archivio.html">Archivio</a></li>
+        <li><a href="chi-siamo.html" aria-current="page">La rivista</a></li>
+        <li><a href="ricerca.html">Ricerca</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<dialog class="drawer" id="drawer" aria-label="Menu">
+  <div class="drawer__inner">
+    <button class="drawer__close" type="button" data-drawer-close>Chiudi</button>
+    <nav aria-label="Sezioni">
+      <ul>
+        <li><a href="prosa.html">Prosa</a></li>
+        <li><a href="poesia.html">Poesia</a></li>
+        <li><a href="politica.html">Politica</a></li>
+        <li><a href="archivio.html">Archivio</a></li>
+        <li><a href="chi-siamo.html" aria-current="page">La rivista</a></li>
+        <li><a href="ricerca.html">Ricerca</a></li>
+      </ul>
+    </nav>
+    <p class="meta">Novembre 2026 · N. 14</p>
+  </div>
+</dialog>
+
+<main id="contenuto">
+  <div class="container-xl">
+
+    <!-- CHI SIAMO — Hugo: layouts/_default/about.html; il corpo è il Markdown reso, come negli articoli -->
+    <section aria-labelledby="rivista-titolo" class="articolo">
+      <header class="articolo__testata">
+        <p class="kicker">La rivista</p>
+        <h1 id="rivista-titolo">Una zona, non un'enciclopedia</h1>
+        <p class="standfirst">La Zona è una rivista indipendente di prosa, poesia e politica. Nasce nel 2019 da un'associazione di lettori e da una libreria di quartiere, esce ogni due mesi e non ha un editore alle spalle.</p>
+      </header>
+      <div class="corpo">
+        <p>Chiamarla «rivista culturale» sarebbe troppo, chiamarla «gazzetta di quartiere» sarebbe poco. La Zona sta nel mezzo: pubblica racconti e poesie accanto a reportage e saggi, con la convinzione che la politica si racconti bene solo se convive con la letteratura che la nomina.</p>
+        <p>Ogni numero ha il suo territorio — una valle, un porto, una periferia, una linea ferroviaria — e cerca di trattenerlo prima che passi altrove. Non accettiamo pubblicità: la rivista esiste grazie agli abbonamenti, alle fiere di piccolo fondo e a una sovvenzione triennale del nostro fondo regionale per l'editoria indipendente.</p>
+        <p>I testi restano degli autori. Se vuoi proporre un pezzo, scrivi in anticipo due righe di progetto prima del testo compiuto: rispondiamo a tutti, anche per dire di no.</p>
+      </div>
+    </section>
+
+    <!-- REDAZIONE — Hugo: range dei membri (Params.autori); i nomi con pagina dedicata sono collegati -->
+    <section id="redazione" aria-labelledby="redazione-titolo">
+      <h2 id="redazione-titolo" class="sezione-label meta"><span>Redazione</span><span>Chi ci lavora davvero</span></h2>
+      <ul class="elenco">
+        <li>
+          <p class="meta mb-0">Direzione</p>
+          <div><h3><a href="autore.html">Chiara Montalbano</a></h3><p>Reportage di politica e montagna. Firma il numero 14 con il viaggio nel Cadore.</p></div>
+        </li>
+        <li>
+          <p class="meta mb-0">Prosa</p>
+          <div><h3>Matteo Ferrandi</h3><p>A cura della sezione racconti; seleziona e corrisponde con gli autori inediti.</p></div>
+        </li>
+        <li>
+          <p class="meta mb-0">Poesia</p>
+          <div><h3>Ilaria Benvenuti</h3><p>A cura della sezione poesia e del taccuino poetico bimestrale.</p></div>
+        </li>
+        <li>
+          <p class="meta mb-0">Politica</p>
+          <div><h3>Giulia Serafini</h3><p>Saggi e analisi; coordina le interviste e la pagina dei comitati.</p></div>
+        </li>
+        <li>
+          <p class="meta mb-0">Redazione tecnica</p>
+          <div><h3>Paolo Zanetti</h3><p>Impaginazione, sito e archivio digitale; risponde del colophon e dei feed.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONTATTI -->
+    <section id="contatti" aria-labelledby="contatti-titolo">
+      <h2 id="contatti-titolo" class="sezione-label meta"><span>Contatti</span><span>Rispondiamo a tutti</span></h2>
+      <div class="corpo">
+        <p>Proposte redazionali e collaborazione: <a href="mailto:redazione@lazonarivista.example">redazione@lazonarivista.example</a>.<br>
+        Abbonamenti e numeri arretrati: <a href="mailto:abbonamenti@lazonarivista.example">abbonamenti@lazonarivista.example</a>.<br>
+        Sede: via dei Mille 14, Milano — aperta il giovedì pomeriggio, su appuntamento.</p>
+      </div>
+    </section>
+
+    <!-- COLPHON — il registro tecnico della rivista -->
+    <section id="colophon" aria-labelledby="colophon-titolo" class="pb-5">
+      <h2 id="colophon-titolo" class="sezione-label meta"><span>Colophon</span><span>Come è fatto questo sito</span></h2>
+      <div class="corpo">
+        <p>Questo sito è costruito con Bootstrap 5.3.3 e il carattere Newsreader, con un ulteriore livello editoriale (css/soglia.css) che gestisce le tipologie di pagina: apertura, tavola in evidenza, elenco cronologico, articolo. Il menu mobile usa l'elemento nativo <code>&lt;dialog&gt;</code>, senza librerie. In produzione la pubblicazione è generata in modo statico; le pagine che vedete qui sono le sue maquette.</p>
+        <p>Lettura personalizzata: aggiungi <code>?font=EB Garamond</code> o <code>?bg=#1c1c1c</code> all'indirizzo di una pagina per provare il carattere o il fondo alternativi, senza toccare il codice.</p>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER — Hugo: partial "newsletter" (il form è collegato al servizio mailing in produzione) -->
+    <section class="newsletter" aria-labelledby="newsletter-titolo">
+      <h2 id="newsletter-titolo" class="newsletter__titolo">La Zona, una volta al mese</h2>
+      <p>Un sommario del numero in corso, un inedito e le notizie della redazione. Nessuna pubblicità, disiscrizione con un clic.</p>
+      <form class="newsletter__form" action="#" method="post">
+        <label class="visually-hidden" for="newsletter-email">Indirizzo e-mail</label>
+        <input class="campo" type="email" id="newsletter-email" name="email" placeholder="nome@esempio.it" autocomplete="email" required>
+        <button class="bottone" type="submit">Iscriviti</button>
+      </form>
+    </section>
+
+  </div>
+</main>
+
+<footer class="piede">
+  <div class="container-xl">
+    <p class="piede__logo">La Zona</p>
+    <p class="piede__nota">Rivista indipendente di prosa, poesia e politica. I testi restano degli autori.</p>
+    <ul class="piede__link meta">
+      <li><a href="chi-siamo.html">La rivista</a></li>
+      <li><a href="chi-siamo.html#redazione">Redazione</a></li>
+      <li><a href="archivio.html">Archivio</a></li>
+      <li><a href="chi-siamo.html#contatti">Contatti</a></li>
+      <li><a href="chi-siamo.html#colophon">Colophon</a></li>
+      <li><a href="feed.xml">RSS</a></li>
+    </ul>
+    <p class="meta">© 2026 La Zona Rivista</p>
+  </div>
+</footer>
+<script src="js/soglia.js" defer></script>
+</body>
+</html>
