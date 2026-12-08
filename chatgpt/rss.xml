@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>La Zona Rivista</title>
+    <link>https://example.org/</link>
+    <description>Una rivista indipendente di prosa, poesia e politica.</description>
+    <language>it-IT</language>
+    <lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Il tempo comune. Contro la politica dell’urgenza</title>
+      <link>https://example.org/chatgpt/articolo.html</link>
+      <guid>https://example.org/chatgpt/articolo.html</guid>
+      <description>La democrazia è anche il tempo che una società riesce a concedersi per discutere le proprie decisioni.</description>
+      <pubDate>Tue, 10 Nov 2026 09:00:00 +0100</pubDate>
+      <category>Politica</category>
+    </item>
+    <item>
+      <title>La città che resta quando smettiamo di attraversarla</title>
+      <link>https://example.org/chatgpt/prosa.html</link>
+      <guid>https://example.org/chatgpt/prosa.html</guid>
+      <description>Un itinerario a piedi tra le tracce di una città che cambia nome alle proprie assenze.</description>
+      <pubDate>Mon, 09 Nov 2026 09:00:00 +0100</pubDate>
+      <category>Prosa</category>
+    </item>
+  </channel>
+</rss>
