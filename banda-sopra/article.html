@@ -16,7 +16,6 @@
 <header class="site-header">
   <div class="logo-band">
     <img src="../assets/img/logo/Mark+Type_Orange_Bandiera.png" alt="La Zona Rivista" width="3508" height="2480">
-    <p class="tagline">Prosa · Poesia · Politica</p>
   </div>
   <nav class="nav-band" aria-label="Navigazione principale">
     <div class="shell">
@@ -28,10 +27,9 @@
         <a href="politica.html">Politica</a>
         <a href="archivio.html">Archivio</a>
       </ul>
-      <form class="search-box" action="search.html" method="get" role="search">
-        <input type="search" name="q" placeholder="Cerca nella rivista" aria-label="Cerca nella rivista">
-        <button class="s-go" type="submit" aria-label="Cerca">Cerca</button>
-      </form>
+      <a class="search-icon" href="search.html" aria-label="Cerca nella rivista">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      </a>
     </div>
   </nav>
 </header>
@@ -39,11 +37,13 @@
 <a class="skip-link" href="#contenuto">Salta al contenuto</a>
 <div class="shell">
     <article class="article-page" aria-labelledby="article-title">
+      <div class="article-body-grid">
+        <div class="article-body">
       <span class="kicker">Politica · Saggio</span>
       <h1 id="article-title">Le rovine del consenso e il vuoto della provincia d'Europa</h1>
       <p class="article-lede">Tra disgregazione dei margini e nuove forme di astensionismo strutturale: un'indagine nei territori dimenticati dalla trasformazione industriale italiana.</p>
       <div class="meta">
-        <span class="avatar" aria-hidden="true">LG</span>
+        <img class="avatar" alt="Mark de La Zona" width="48" height="48" src="../assets/img/logo/Mark_black.png">
         <div class="meta-info">
           <a class="author-name" href="autore.html">Lorenzo Giusti</a>
           <span class="meta-line"><time datetime="2026-11-29">29 novembre 2026</time> · 18 min di lettura · Politica</span>
@@ -60,14 +60,36 @@
         <p>Che fare? Diciamolo in italiano: serve un patto nuovo tra i territori. Non per far tornare le vecchie alleanze, ma per inventare un'alleanza che tenga conto del vuoto. Il vuoto — la fine dell'attesa — non è una mancanza: è una soglia.</p>
         <p>La città è più che mai il luogo della politica. Ma oggi la città abbandona i margini. La domanda che resta è se la politica possa colpire quella soglia che separa il controllo dal conforto.</p>
       </div>
-      <div class="author-box">
-        <span class="avatar" aria-hidden="true">LG</span>
-        <div>
-          <div class="who">Lorenzo Giusti</div>
-          <p>Giornalista e scrittore. Scrive di politica dei territori e di margini. Ha pubblicato saggi su Milano, Bolzano e la Pianura Padana.</p>
-          <a class="more" href="autore.html">Altri articoli di Lorenzo</a>
-        </div>
       </div>
+        <aside class="article-aside" aria-label="Articoli correlati">
+          <section class="aside-section">
+            <h2>Articoli correlati</h2>
+            <div class="aside-story">
+              <img src="../assets/img/periferia.jpg" alt="" width="1126" height="904">
+              <div><span class="k">Prosa</span><a href="prosa.html">La città che resta quando smettiamo di attraversarla</a></div>
+            </div>
+            <div class="aside-story">
+              <img src="../assets/img/mani-macchine.jpg" alt="" width="1200" height="900">
+              <div><span class="k">Politica</span><a href="politica.html">Le parole che mancano al dibattito pubblico</a></div>
+            </div>
+          </section>
+          <section class="aside-section">
+            <h2>Dallo stesso autore</h2>
+            <a class="aside-link" href="autore.html">La democrazia e il suo margine di silenzio</a>
+            <a class="aside-link" href="autore.html">Appunti per un lessico della cura pubblica</a>
+            <a class="aside-link" href="autore.html">La promessa delle cose ordinarie</a>
+          </section>
+        </aside>
+      </div>
+      <aside class="author-box" aria-label="Autore">
+        <img class="avatar avatar-lg" alt="Mark de La Zona" width="72" height="72" src="../assets/img/logo/Mark_black.png">
+        <div class="body">
+          <div class="kicker">L'autore</div>
+          <div class="name">Lorenzo Giusti</div>
+          <p>Giornalista e scrittore. Scrive di politica dei territori e di margini. Ha pubblicato saggi su Milano, Bolzano e la Pianura Padana.</p>
+          <a class="more" href="autore.html">Tutti gli articoli di Lorenzo Giusti</a>
+        </div>
+      </aside>
     </article>
   </div>
 </main>
