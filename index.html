@@ -23,6 +23,21 @@
     margin-top: 0;
     color: #666;
   }
+  .toggle-archivio {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+    color: #555;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-archivio input {
+    cursor: pointer;
+    margin: 0;
+  }
   h2.sezione-titolo {
     margin-top: 3rem;
     margin-bottom: 1rem;
@@ -59,6 +74,37 @@
   #lista-strumenti a:focus {
     background: #222;
     color: #fff;
+  }
+  /* Cartelle archiviate: stile attenuato + etichetta "archiviata" */
+  #lista a.archiviata {
+    border-style: dashed;
+    border-color: #999;
+    color: #777;
+    background: #fafafa;
+  }
+  #lista a.archiviata:hover,
+  #lista a.archiviata:focus {
+    background: #999;
+    color: #fff;
+  }
+  #lista a.archiviata::after {
+    content: "archiviata";
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #999;
+  }
+  #lista a.archiviata:hover::after,
+  #lista a.archiviata:focus::after {
+    color: rgba(255, 255, 255, 0.85);
+  }
+  /* Di default le versioni archiviate sono nascoste; si mostrano
+     solo quando <body> ha la classe "mostra-archiviate" (toggle attivo). */
+  body:not(.mostra-archiviate) #lista a.archiviata {
+    display: none;
   }
   #stato {
     margin-top: 2rem;
@@ -161,6 +207,12 @@
 <main>
   <h1>Versioni del sito</h1>
   <p class="sub">Scegli una versione.</p>
+
+  <label class="toggle-archivio" for="mostra-archiviate">
+    <input type="checkbox" id="mostra-archiviate">
+    Mostra versioni archiviate
+  </label>
+
   <div id="lista"></div>
 
   <h2 class="sezione-titolo" id="titolo-strumenti">Strumenti</h2>
@@ -212,7 +264,12 @@
 
 <script>
   // Cartelle da non mostrare (le cartelle che iniziano con "." sono già escluse)
-  var ESCLUDI = ["assets", "img", "images", "css", "js", "zona_old_test1", "zona_old_test2"];
+  var ESCLUDI = ["zona_old_test1", "zona_old_test2","assets", "img", "images", "css", "js"];
+
+  // Cartelle archiviate (copie di iterazioni precedenti). Non mostrate di
+  // default, ma visibili attivando il toggle "Mostra versioni archiviate".
+  // I nomi sono confrontati in minuscolo.
+  var ARCHIVIATE = ["deepseek", "soglia", "claude", "zai", "mistral"];
 
   // Cartelle che sono strumenti di lavoro, non versioni del sito
   var STRUMENTI = ["colori", "riferimento_colori"];
@@ -248,6 +305,9 @@
     var a = document.createElement("a");
     a.href = c.name + "/";
     a.textContent = c.name;
+    if (ARCHIVIATE.indexOf(c.name.toLowerCase()) !== -1) {
+      a.classList.add("archiviata");
+    }
     contenitore.appendChild(a);
   }
 
@@ -297,6 +357,25 @@
     .catch(function (e) {
       mostraErrore("Impossibile leggere le cartelle (" + e.message + ").");
     });
+</script>
+
+<script>
+  // Toggle "Mostra versioni archiviate": aggiunge/rimuove la classe
+  // "mostra-archiviate" su <body> e ne memorizza lo stato in localStorage.
+  (function () {
+    var chk = document.getElementById("mostra-archiviate");
+    var CHIAVE = "mostra-archiviate";
+    var salvato = null;
+    try { salvato = localStorage.getItem(CHIAVE); } catch (e) {}
+    var mostra = salvato === "1";
+    chk.checked = mostra;
+    document.body.classList.toggle("mostra-archiviate", mostra);
+    chk.addEventListener("change", function () {
+      var on = chk.checked;
+      document.body.classList.toggle("mostra-archiviate", on);
+      try { localStorage.setItem(CHIAVE, on ? "1" : "0"); } catch (e) {}
+    });
+  })();
 </script>
 
 <script>
