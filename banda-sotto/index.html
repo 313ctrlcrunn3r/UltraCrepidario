@@ -11,36 +11,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
 </head>
-
-
-<header class="site-header">
-  <nav class="nav-band top-strip" aria-label="Navigazione principale">
-    <div class="shell">
-      <a class="brand-text" href="index.html">LA <em>ZONA</em></a>
-      <ul aria-label="Sezioni">
-        
-        <a href="index.html">Home</a>
-        <a href="prosa.html">Prosa</a>
-        <a href="poesia.html">Poesia</a>
-        <a href="politica.html">Politica</a>
-        <a href="archivio.html">Archivio</a>
+<body>
+<a class="skip-link" href="#contenuto">Salta al contenuto</a>
+<nav class="nav-band" aria-label="Navigazione principale">
+  <div class="shell">
+    <ul class="nav-links" aria-label="Sezioni">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="prosa.html">Prosa</a></li>
+      <li><a href="poesia.html">Poesia</a></li>
+      <li><a href="politica.html">Politica</a></li>
+      <li><a href="archivio.html">Archivio</a></li>
+    </ul>
+    <details class="nav-menu">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="prosa.html">Prosa</a></li>
+        <li><a href="poesia.html">Poesia</a></li>
+        <li><a href="politica.html">Politica</a></li>
+        <li><a href="archivio.html">Archivio</a></li>
       </ul>
-      <a class="search-icon" href="search.html" aria-label="Cerca nella rivista">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-      </a>
-    </div>
-  </nav>
+    </details>
+    <a class="search-icon" href="search.html" aria-label="Cerca nella rivista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></a>
+  </div>
+</nav>
+<header class="site-header">
   <div class="logo-band">
     <img src="../assets/img/logo/Mark+Type_Orange_Bandiera.png" alt="La Zona Rivista" width="3508" height="2480">
   </div>
 </header>
 <main id="contenuto" role="main">
-<a class="skip-link" href="#contenuto">Salta al contenuto</a>
 <div class="shell">
     <section class="lead-grid" aria-labelledby="lead-title">
       <div class="lead-image">
         <img src="../assets/img/periferia.jpg" alt="Condomini di periferia sotto un cielo coperto, con le strade che tagliano in diagonale." width="1126" height="904">
-        <p class="caption">Pianura Padana, marzo 2026. Fotografia di Marco Bellocchio.</p>
+        <p class="caption">Pianura Padana, marzo 2026. Fotografia di Sara Galli.</p>
       </div>
       <article class="lead">
         <div>
@@ -62,7 +67,7 @@
           <img src="../assets/img/finestre-notte.jpg" alt="Facciata scura di un edificio di notte, con poche finestre accese." width="1260" height="637" loading="lazy">
           <span class="kicker">Poesia</span>
           <h3><a href="article.html">Dalla serie «Nel fango del Po»</a></h3>
-          <p>Valerio Magrelli, inedito per La Zona.</p>
+          <p>Una serie inedita per La Zona.</p>
         </article>
         <article>
           <img src="../assets/img/mani-macchine.jpg" alt="Un sarto al lavoro alla macchina da cucire dentro una bottega, visto dalla vetrina." width="1200" height="900" loading="lazy">
@@ -74,7 +79,7 @@
           <img src="../assets/img/mare-inverno.jpg" alt="Mare invernale agitato, con gabbiani; la costa sparisce nella nebbia." width="800" height="1000" loading="lazy">
           <span class="kicker">Politica</span>
           <h3><a href="article.html">Sul concetto di soglia nella filosofia italiana</a></h3>
-          <p>Da Giorgio Agamben a Massimo Cacciari: il confine come luogo di fondazione.</p>
+          <p>Il confine come luogo di fondazione: rassegna di posizioni.</p>
         </article>
       </div>
     </section>
@@ -96,7 +101,7 @@
         <article>
           <div>
             <span class="kicker">Prosa</span>
-            <h3><a href="article.html">Fortini e Pasolini: il carteggio ritrovato sull'impegno</a></h3>
+            <h3><a href="article.html">Il carteggio ritrovato sull'impegno</a></h3>
             <p class="byline">di Silvia De Sanctis</p>
           </div>
           <span class="date">24 novembre 2026</span>
@@ -104,8 +109,8 @@
         <article>
           <div>
             <span class="kicker">Poesia</span>
-            <h3><a href="article.html">Restano le pietre calcine lungo le argini asciutte</a></h3>
-            <p class="byline">di Valerio Magrelli</p>
+            <h3><a href="article.html">Restano le pietre calcine lungo gli argini asciutti</a></h3>
+            <p class="byline">di Elisa Ronchi</p>
           </div>
           <span class="date">21 novembre 2026</span>
         </article>
@@ -113,7 +118,7 @@
           <div>
             <span class="kicker">Politica</span>
             <h3><a href="article.html">Dove il fiume si secca: antropocene e memorie contadine</a></h3>
-            <p class="byline">di Corrado Stajano</p>
+            <p class="byline">di Paolo Guarino</p>
           </div>
           <span class="date">17 novembre 2026</span>
         </article>
