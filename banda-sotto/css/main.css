@@ -302,3 +302,19 @@ h3 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.2; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Poesia: pagina del componimento ---------- */
+.poesia-pagina { padding-block: 48px 56px; }
+.poesia-pagina__testata { max-width: 40rem; }
+.poesia-pagina h1 { font-size: clamp(40px, 6vw, 60px); margin-bottom: 14px; }
+.poesia-pagina .byline { font-size: 15px; margin-top: 14px; }
+.poema { max-width: 34rem; margin-top: 48px; font-size: clamp(19px, 2.4vw, 22px); line-height: 1.8; }
+.poema .strofa { margin: 0 0 2.2em; }
+.poema .strofa:last-child { margin-bottom: 0; }
+.poesia-pagina__nota { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.poesia-pagina__nota a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font: 700 13px/1 var(--ui); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none;
+}
+.poesia-pagina__nota a:hover { color: var(--red); }
