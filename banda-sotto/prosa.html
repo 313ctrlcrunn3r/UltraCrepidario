@@ -11,61 +11,65 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
 </head>
-
-
-<header class="site-header">
-  <nav class="nav-band top-strip" aria-label="Navigazione principale">
-    <div class="shell">
-      <a class="brand-text" href="index.html">LA <em>ZONA</em></a>
-      <ul aria-label="Sezioni">
-        
-        <a href="index.html">Home</a>
-        <a href="prosa.html">Prosa</a>
-        <a href="poesia.html">Poesia</a>
-        <a href="politica.html">Politica</a>
-        <a href="archivio.html">Archivio</a>
+<body>
+<a class="skip-link" href="#contenuto">Salta al contenuto</a>
+<nav class="nav-band" aria-label="Navigazione principale">
+  <div class="shell">
+    <ul class="nav-links" aria-label="Sezioni">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="prosa.html" aria-current="page">Prosa</a></li>
+      <li><a href="poesia.html">Poesia</a></li>
+      <li><a href="politica.html">Politica</a></li>
+      <li><a href="archivio.html">Archivio</a></li>
+    </ul>
+    <details class="nav-menu">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="prosa.html" aria-current="page">Prosa</a></li>
+        <li><a href="poesia.html">Poesia</a></li>
+        <li><a href="politica.html">Politica</a></li>
+        <li><a href="archivio.html">Archivio</a></li>
       </ul>
-      <a class="search-icon" href="search.html" aria-label="Cerca nella rivista">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-      </a>
-    </div>
-  </nav>
+    </details>
+    <a class="search-icon" href="search.html" aria-label="Cerca nella rivista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></a>
+  </div>
+</nav>
+<header class="site-header">
   <div class="logo-band">
     <img src="../assets/img/logo/Mark+Type_Orange_Bandiera.png" alt="La Zona Rivista" width="3508" height="2480">
   </div>
 </header>
 <main id="contenuto" role="main">
-<a class="skip-link" href="#contenuto">Salta al contenuto</a>
 <div class="shell">
     <section class="section-hero" aria-labelledby="s-title">
-      <span class="kicker">Prosa</span>
       <h1 id="s-title">Prosa</h1>
       <p class="stand">Letteratura, critica e saggistica: le pagine dedicate alla prosa e alla critica letteraria della rivista.</p>
     </section>
     <section class="section-grid" aria-label="Prosa">
         <article>
-          <span class="kicker">Prosa</span>
-          <h2><a href="article.html">Fortini e Pasolini: il carteggio ritrovato sull'impegno</a></h2>
+          <span class="kicker">Racconto</span>
+          <h2><a href="article.html">Le lettere di un giorno senza sole</a></h2>
+          <p>Appunti brevi di uno scrittore in esilio.</p>
+          <div class="byline">di Giulia Mastrantoni · <time datetime="2026-12-02">2 dicembre 2026</time></div>
+        </article>
+        <article>
+          <span class="kicker">Saggio</span>
+          <h2><a href="article.html">Il carteggio ritrovato sull'impegno</a></h2>
           <p>Le lettere inedite tra il 1968 e il 1974 rivelano uno scontro etico che parla al presente.</p>
           <div class="byline">di Silvia De Sanctis · <time datetime="2026-11-24">24 novembre 2026</time></div>
         </article>
         <article>
-          <span class="kicker">Prosa</span>
+          <span class="kicker">Racconto</span>
           <h2><a href="article.html">Nostalgia delle cose non accadute</a></h2>
           <p>Rileggere il lessico famigliare come sintassi del silenzio.</p>
-          <div class="byline">di Elena Ferrante-Sarti · <time datetime="2026-04-08">8 aprile 2026</time></div>
+          <div class="byline">di Irene Mazzola · <time datetime="2026-04-08">8 aprile 2026</time></div>
         </article>
         <article>
-          <span class="kicker">Prosa</span>
+          <span class="kicker">Reportage</span>
           <h2><a href="article.html">La solitudine della catena di montaggio digitale</a></h2>
           <p>Un viaggio tra i magazzini automatizzati e i lavoratori dell'algoritmo.</p>
           <div class="byline">di Andrea Bizzarri · <time datetime="2026-03-03">3 marzo 2026</time></div>
-        </article>
-        <article>
-          <span class="kicker">Prosa</span>
-          <h2><a href="article.html">Le lettere di un giorno senza sole</a></h2>
-          <p>Appunti brevi di uno scrittore in esilio.</p>
-          <div class="byline">di Giulia Mastrantoni · <time datetime="2026-12-02">2 dicembre 2026</time></div>
         </article>
     </section>
   </div>
