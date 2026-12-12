@@ -12,210 +12,98 @@
     margin: 0;
     padding: 2rem 1rem;
   }
-  main {
-    max-width: 640px;
-    margin: 0 auto;
-  }
-  h1 {
-    margin-bottom: 0.25rem;
-  }
-  p.sub {
-    margin-top: 0;
-    color: #666;
-  }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { margin-bottom: 0.25rem; }
+  p.sub { margin-top: 0; color: #666; }
   .toggle-archivio {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
-    margin-bottom: 0.25rem;
-    font-size: 0.9rem;
-    color: #555;
-    cursor: pointer;
-    user-select: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    margin-top: 1.25rem; margin-bottom: 0.25rem;
+    font-size: 0.9rem; color: #555; cursor: pointer; user-select: none;
   }
-  .toggle-archivio input {
-    cursor: pointer;
-    margin: 0;
-  }
+  .toggle-archivio input { cursor: pointer; margin: 0; }
   h2.sezione-titolo {
-    margin-top: 3rem;
-    margin-bottom: 1rem;
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: #666;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 0.5rem;
+    margin-top: 3rem; margin-bottom: 1rem;
+    font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: #666; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem;
   }
-  #lista,
-  #lista-strumenti {
+  #lista, #lista-strumenti {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
+    gap: 1rem; margin-top: 1rem;
   }
-  #lista a,
-  #lista-strumenti a {
-    display: block;
-    padding: 1.25rem 1rem;
-    background: #fff;
-    border: 2px solid #222;
-    border-radius: 8px;
-    color: #222;
-    text-decoration: none;
-    text-align: center;
-    font-weight: 600;
-    text-transform: capitalize;
+  #lista a, #lista-strumenti a {
+    display: block; padding: 1.25rem 1rem;
+    background: #fff; border: 2px solid #222; border-radius: 8px;
+    color: #222; text-decoration: none; text-align: center;
+    font-weight: 600; text-transform: capitalize;
   }
-  #lista a:hover,
-  #lista a:focus,
-  #lista-strumenti a:hover,
-  #lista-strumenti a:focus {
-    background: #222;
-    color: #fff;
+  #lista a:hover, #lista a:focus,
+  #lista-strumenti a:hover, #lista-strumenti a:focus {
+    background: #222; color: #fff;
   }
-  /* Cartelle archiviate: stile attenuato + etichetta "archiviata" */
   #lista a.archiviata {
-    border-style: dashed;
-    border-color: #999;
-    color: #777;
-    background: #fafafa;
+    border-style: dashed; border-color: #999;
+    color: #777; background: #fafafa;
   }
-  #lista a.archiviata:hover,
-  #lista a.archiviata:focus {
-    background: #999;
-    color: #fff;
+  #lista a.archiviata:hover, #lista a.archiviata:focus {
+    background: #999; color: #fff;
   }
   #lista a.archiviata::after {
-    content: "archiviata";
-    display: block;
-    margin-top: 0.35rem;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: #999;
+    content: "archiviata"; display: block; margin-top: 0.35rem;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; color: #999;
   }
-  #lista a.archiviata:hover::after,
-  #lista a.archiviata:focus::after {
+  #lista a.archiviata:hover::after, #lista a.archiviata:focus::after {
     color: rgba(255, 255, 255, 0.85);
   }
-  /* Di default le versioni archiviate sono nascoste; si mostrano
-     solo quando <body> ha la classe "mostra-archiviate" (toggle attivo). */
-  body:not(.mostra-archiviate) #lista a.archiviata {
-    display: none;
-  }
-  #stato {
-    margin-top: 2rem;
-    color: #666;
-  }
-  #selettore {
-    max-width: 1100px;
-    margin: 4rem auto 0;
-  }
+  body:not(.mostra-archiviate) #lista a.archiviata { display: none; }
+  #stato { margin-top: 2rem; color: #666; }
+  #selettore { max-width: 1100px; margin: 4rem auto 0; }
   #selettore .card {
-    background: #fff;
-    border: 2px solid #222;
-    border-radius: 8px;
+    background: #fff; border: 2px solid #222; border-radius: 8px;
     padding: 1.25rem 1.5rem;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1rem 1.5rem;
   }
   #selettore label {
-    display: block;
-    font-weight: 600;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #666;
+    display: block; font-weight: 600; font-size: 0.85rem;
+    text-transform: uppercase; letter-spacing: 0.08em; color: #666;
   }
-  #selettore select,
-  #selettore input[type="text"] {
-    display: block;
-    width: 100%;
-    margin-top: 0.35rem;
-    padding: 0.5rem 0.6rem;
-    font: 400 1rem system-ui, sans-serif;
-    color: #222;
-    background: #fff;
-    border: 2px solid #222;
-    border-radius: 6px;
+  #selettore select, #selettore input[type="text"] {
+    display: block; width: 100%; margin-top: 0.35rem;
+    padding: 0.5rem 0.6rem; font: 400 1rem system-ui, sans-serif;
+    color: #222; background: #fff; border: 2px solid #222; border-radius: 6px;
   }
   .swatch-riga {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.25rem;
-    align-items: center;
-    font-size: 0.85rem;
-    color: #444;
+    grid-column: 1 / -1; display: flex; flex-wrap: wrap;
+    gap: 0.75rem 1.25rem; align-items: center;
+    font-size: 0.85rem; color: #444;
   }
-  .swatch {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
+  .swatch { display: inline-flex; align-items: center; gap: 0.4rem; }
   .swatch i {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    border: 1px solid rgba(0, 0, 0, 0.25);
-    display: inline-block;
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.25); display: inline-block;
   }
-  #hex-errore,
-  #gfonts-errore {
-    grid-column: 1 / -1;
-    margin: 0;
-    color: #b00020;
-    font-size: 0.85rem;
+  #hex-errore, #gfonts-errore {
+    grid-column: 1 / -1; margin: 0;
+    color: #b00020; font-size: 0.85rem; min-height: 1em;
   }
-  #hex-errore:empty,
-  #gfonts-errore:empty {
-    display: none;
-  }
-  #apri-riga {
-    margin: 0.75rem 0 0;
-    font-size: 0.9rem;
-  }
-  #apri-versione {
-    color: #222;
-    font-weight: 600;
-  }
-  #apri-versione:hover,
-  #apri-versione:focus {
-    color: #000;
-  }
+  #hex-errore:empty, #gfonts-errore:empty { display: none; }
+  #apri-riga { margin: 0.75rem 0 0; font-size: 0.9rem; }
+  #apri-versione { color: #222; font-weight: 600; }
+  #apri-versione:hover, #apri-versione:focus { color: #000; }
   #bottone-selettore {
-    background: none;
-    border: none;
-    padding: 0;
-    margin: 0;
-    font: inherit;
-    color: inherit;
-    letter-spacing: inherit;
-    text-transform: inherit;
-    cursor: pointer;
+    background: none; border: none; padding: 0; margin: 0;
+    font: inherit; color: inherit; letter-spacing: inherit;
+    text-transform: inherit; cursor: pointer;
   }
-  #bottone-selettore:hover,
-  #bottone-selettore:focus {
-    color: #222;
-  }
-  #indicatore-selettore {
-    display: inline-block;
-    width: 1em;
-    text-align: center;
-  }
+  #bottone-selettore:hover, #bottone-selettore:focus { color: #222; }
+  #indicatore-selettore { display: inline-block; width: 1em; text-align: center; }
   #anteprima {
-    display: block;
-    width: 100%;
-    max-width: 1100px;
-    aspect-ratio: 16 / 10;
-    margin-top: 1rem;
-    background: #fff;
-    border: 2px solid #222;
-    border-radius: 8px;
+    display: block; width: 100%; max-width: 1100px;
+    aspect-ratio: 16 / 10; margin-top: 1rem;
+    background: #fff; border: 2px solid #222; border-radius: 8px;
   }
 </style>
 </head>
@@ -256,10 +144,6 @@
       </select>
     </div>
     <div>
-      <label for="inp-gfonts">Link Google Fonts</label>
-      <input type="text" id="inp-gfonts" placeholder="https://fonts.googleapis.com/css2?family=…" autocomplete="off" spellcheck="false">
-    </div>
-    <div>
       <label for="sel-bg">Sfondo</label>
       <select id="sel-bg">
         <option value="#f8f5f0" style="background:#f8f5f0">Carta calda (#f8f5f0)</option>
@@ -270,6 +154,10 @@
     <div>
       <label for="inp-hex">Colore personalizzato</label>
       <input type="text" id="inp-hex" placeholder="#E6DED4" autocomplete="off" spellcheck="false">
+    </div>
+    <div>
+      <label for="inp-gfonts">Link Google Fonts</label>
+      <input type="text" id="inp-gfonts" placeholder="https://fonts.googleapis.com/css2?family=…" autocomplete="off" spellcheck="false">
     </div>
     <p class="swatch-riga" aria-hidden="true">
       <span class="swatch"><i style="background:#f8f5f0"></i>Carta calda</span>
@@ -349,24 +237,24 @@
     var CHIAVE = "selettore-ultracrepidario";
 
     var selVersione = document.getElementById("sel-versione");
-    var selFont = document.getElementById("sel-font");
-    var selBg = document.getElementById("sel-bg");
-    var inpHex = document.getElementById("inp-hex");
-    var inpGf = document.getElementById("inp-gfonts");
-    var errHex = document.getElementById("hex-errore");
-    var errGf = document.getElementById("gfonts-errore");
-    var frame = document.getElementById("anteprima");
-    var apri = document.getElementById("apri-versione");
-    var lista = document.getElementById("lista");
-    var listaStrumenti = document.getElementById("lista-strumenti");
-    var statoEl = document.getElementById("stato");
+    var selFont     = document.getElementById("sel-font");
+    var selBg       = document.getElementById("sel-bg");
+    var inpHex      = document.getElementById("inp-hex");
+    var inpGf       = document.getElementById("inp-gfonts");
+    var errHex      = document.getElementById("hex-errore");
+    var errGf       = document.getElementById("gfonts-errore");
+    var frame       = document.getElementById("anteprima");
+    var apri        = document.getElementById("apri-versione");
+    var lista       = document.getElementById("lista");
+    var listaStr    = document.getElementById("lista-strumenti");
+    var statoEl     = document.getElementById("stato");
 
     // I preset si leggono dall'HTML: niente doppioni da tenere allineati.
     var FONT_PRESET = [];
     var PRESET_BG = [];
     var k;
     for (k = 0; k < selFont.options.length; k++) FONT_PRESET.push(selFont.options[k].value);
-    for (k = 0; k < selBg.options.length; k++) PRESET_BG.push(selBg.options[k].value);
+    for (k = 0; k < selBg.options.length; k++)   PRESET_BG.push(selBg.options[k].value);
 
     var stato = { versione: "", font: FONT_PRESET[0], bg: "#E6DED4", gfonts: "" };
     var urlFont = {}; // famiglia -> URL del CSS di Google Fonts
@@ -382,11 +270,8 @@
     // Ripristina un eventuale font custom salvato in precedenza.
     if (stato.gfonts) urlFont[stato.font] = stato.gfonts;
     if (FONT_PRESET.indexOf(stato.font) === -1) {
-      if (stato.gfonts) {
-        aggiungiOpzioneFont(stato.font);
-      } else {
-        stato.font = FONT_PRESET[0];
-      }
+      if (stato.gfonts) aggiungiOpzioneFont(stato.font);
+      else stato.font = FONT_PRESET[0];
     }
 
     selFont.value = stato.font;
@@ -428,7 +313,7 @@
     }
 
     // Aggiorna i link delle card: ogni versione si apre già con font e sfondo
-    // scelti (funziona anche fuori dall'anteprima).
+    // scelti (funziona anche fuori dall'anteprima, in una nuova scheda).
     function aggiornaLink() {
       var qs = queryString();
       var links = lista.querySelectorAll("a[data-base]");
@@ -448,6 +333,10 @@
         var href = stato.versione + "/" + qs;
         if (frame.getAttribute("src") !== href) frame.setAttribute("src", href);
         apri.setAttribute("href", href);
+        apri.removeAttribute("aria-disabled");
+      } else {
+        apri.setAttribute("href", "#");
+        apri.setAttribute("aria-disabled", "true");
       }
       salva();
     }
@@ -472,9 +361,15 @@
       var t = testo.trim();
       if (t === "") { errGf.textContent = ""; return; }
 
-      var m = t.match(/(?:https?:)?\/\/fonts\.googleapis\.com\/css[^\s"'<>]*/i);
+      // Accetta sia l'URL nudo sia l'intero <link href="…">.
+      var m = t.match(/(?:https?:)?\/\/fonts\.googleapis\.com\/css2?[^\s"'<>]*/i);
       if (!m) {
-        errGf.textContent = "Link non riconosciuto: incolla un URL di Google Fonts (fonts.googleapis.com/css2?family=…).";
+        // Mostra l'errore solo se sembra un URL, per non disturbare mentre si digita.
+        if (/^https?:\/\//i.test(t)) {
+          errGf.textContent = "Link non riconosciuto: serve un URL fonts.googleapis.com/css2?family=…";
+        } else {
+          errGf.textContent = "";
+        }
         return;
       }
 
@@ -485,7 +380,7 @@
       try {
         var u = new URL(href, location.href);
         var fam = u.searchParams.getAll("family");
-        if (fam.length) famiglia = fam[0].split(":")[0].trim();
+        if (fam.length) famiglia = fam[0].split(":")[0].replace(/\+/g, " ").trim();
       } catch (e) {}
 
       if (!famiglia) {
@@ -555,7 +450,11 @@
       var doc = null;
       try { doc = frame.contentDocument; } catch (e) { return; }
       if (!doc || !doc.head) return;
-      if (doc.querySelector('link[data-uc-gfonts="1"]')) return;
+      var prev = doc.querySelector('link[data-uc-gfonts="1"]');
+      if (prev) {
+        if (prev.href !== stato.gfonts) prev.href = stato.gfonts;
+        return;
+      }
       var link = doc.createElement("link");
       link.rel = "stylesheet";
       link.href = stato.gfonts;
@@ -584,11 +483,8 @@
         var versioni = [];
         var strumenti = [];
         cartelle.forEach(function (c) {
-          if (STRUMENTI.indexOf(c.name.toLowerCase()) !== -1) {
-            strumenti.push(c);
-          } else {
-            versioni.push(c);
-          }
+          if (STRUMENTI.indexOf(c.name.toLowerCase()) !== -1) strumenti.push(c);
+          else versioni.push(c);
         });
 
         if (versioni.length === 0) {
@@ -596,16 +492,61 @@
           return;
         }
 
-        versioni.forEach(function (c) { creaLink(lista, c, true); });
-        strumenti.forEach(function (c) { creaLink(listaStrumenti, c, false); });
-        if (strumenti.length === 0) {
-          listaStrumenti.style.display = "none";
-          document.getElementById("titolo-strumenti").style.display = "none";
-        }
-
-        // Il menù delle versioni si costruisce da ciò che c'è davvero nel repo:
-        // nessun elenco fisso da aggiornare a mano.
+        // Popola il menù delle versioni con ciò che c'è davvero nel repo.
         versioni.forEach(function (c) {
           var o = document.createElement("option");
           o.value = c.name;
-          o.textContent = c
+          o.textContent = c.name.charAt(0).toUpperCase() + c.name.slice(1);
+          selVersione.appendChild(o);
+        });
+
+        // Fallback: se la versione salvata non esiste più, prendi la prima.
+        var nomi = versioni.map(function (c) { return c.name; });
+        if (nomi.indexOf(stato.versione) === -1) stato.versione = nomi[0];
+        selVersione.value = stato.versione;
+
+        // Link delle card con i parametri correnti già inclusi.
+        versioni.forEach(function (c) { creaLink(lista, c, true); });
+        strumenti.forEach(function (c) { creaLink(listaStr, c, false); });
+        if (strumenti.length === 0) {
+          listaStr.style.display = "none";
+          document.getElementById("titolo-strumenti").style.display = "none";
+        }
+
+        statoEl.textContent = "";
+        applica();
+      })
+      .catch(function (e) {
+        statoEl.textContent = "Impossibile leggere le cartelle (" + e.message + ").";
+      });
+
+    // ---------------------------------------------------------------
+    // Apri/chiudi pannello selettore
+    // ---------------------------------------------------------------
+
+    var corpo = document.getElementById("selettore-corpo");
+    var bottone = document.getElementById("bottone-selettore");
+    var indicatore = document.getElementById("indicatore-selettore");
+
+    function impostaAperto(aperto) {
+      corpo.hidden = !aperto;
+      bottone.setAttribute("aria-expanded", aperto ? "true" : "false");
+      indicatore.textContent = aperto ? "\u2212" : "+";
+      try {
+        localStorage.setItem(CHIAVE + "-aperto", aperto ? "1" : "0");
+      } catch (e) {}
+    }
+
+    bottone.addEventListener("click", function () {
+      impostaAperto(corpo.hidden);
+    });
+
+    var apertoSalvato = null;
+    try {
+      apertoSalvato = localStorage.getItem(CHIAVE + "-aperto");
+    } catch (e) {}
+    impostaAperto(apertoSalvato !== "0");
+  })();
+</script>
+</body>
+</html>
