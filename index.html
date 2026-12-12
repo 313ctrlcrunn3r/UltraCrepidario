@@ -608,4 +608,22 @@
         versioni.forEach(function (c) {
           var o = document.createElement("option");
           o.value = c.name;
-          o.textContent = c
+          o.textContent = c.name.charAt(0).toUpperCase() + c.name.slice(1);
+          selVersione.appendChild(o);
+        });
+
+        var nomi = versioni.map(function (c) { return c.name; });
+        if (nomi.indexOf(stato.versione) === -1) {
+          stato.versione = nomi[0];
+        }
+        selVersione.value = stato.versione;
+        applica();
+        statoEl.textContent = "";
+      })
+      .catch(function (e) {
+        statoEl.textContent = "Impossibile leggere le cartelle (" + e.message + ").";
+      });
+  })();
+</script>
+</body>
+</html>
