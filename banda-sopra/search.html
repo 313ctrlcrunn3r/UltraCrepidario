@@ -10,6 +10,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
+<script>
+  // Parametri del launcher in homepage: ?font=<famiglia>&bg=%23<hex>&gfonts=<url css>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var f = q.get("font");
+    var b = q.get("bg");
+    var g = q.get("gfonts");
+    if (f && /^[A-Za-z0-9 _-]{1,64}$/.test(f)) {
+      var fam = "'" + f + "', Georgia, serif";
+      document.documentElement.style.setProperty("--font-body", fam);
+      document.documentElement.style.setProperty("--font-display", fam);
+      document.documentElement.style.setProperty("--serif", fam);
+    }
+    if (b && /^#[0-9a-fA-F]{6}$/.test(b)) {
+      document.documentElement.style.setProperty("--color-bg", b);
+    }
+    if (g && /^https:\/\/fonts\.googleapis\.com\/css/.test(g)) {
+      var link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = g;
+      document.head.appendChild(link);
+    }
+  })();
+</script>
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Salta al contenuto</a>
