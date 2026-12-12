@@ -46,10 +46,11 @@ a { color: inherit; }
 /* ---------- Header ---------- */
 .logo-band {
   display: flex; flex-direction: column; align-items: center; gap: 14px;
-  padding: 20px var(--gutter) 12px;
+  padding: 16px var(--gutter) 12px;
   text-align: center;
 }
-.logo-band img { width: clamp(160px, 22vw, 260px); height: auto; }
+/*.logo-band img { width: clamp(160px, 22vw, 260px); height: auto; }*/
+.logo-band img { width: clamp(280px, 22vw, 380px); height: auto; }
 .nav-band {
   position: sticky; top: 0; z-index: 20;
   background: var(--paper);
@@ -182,7 +183,7 @@ h3 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.2; }
 .aside-section h2 { font-size: 18px; font-weight: 400; margin-bottom: 14px; letter-spacing: .01em; }
 .aside-story { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; margin-bottom: 16px; }
 .aside-story img { width: 64px; height: 64px; object-fit: cover; border: 1px solid var(--rule); }
-.aside-story .k { font: 700 12px/1.4 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.aside-story .k { display: block; font: 700 12px/1.4 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
 .aside-story a { font: 400 14px/1.35 var(--serif); text-decoration: none; color: var(--ink); }
 .aside-story a:hover { color: var(--red); }
 .aside-story { grid-template-columns: 64px 1fr; }

@@ -164,12 +164,28 @@
     border: 1px solid rgba(0, 0, 0, 0.25);
     display: inline-block;
   }
-  #hex-errore {
+  #hex-errore,
+  #gfonts-errore {
     grid-column: 1 / -1;
     margin: 0;
     color: #b00020;
     font-size: 0.85rem;
-    min-height: 1em;
+  }
+  #hex-errore:empty,
+  #gfonts-errore:empty {
+    display: none;
+  }
+  #apri-riga {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+  }
+  #apri-versione {
+    color: #222;
+    font-weight: 600;
+  }
+  #apri-versione:hover,
+  #apri-versione:focus {
+    color: #000;
   }
   #bottone-selettore {
     background: none;
@@ -240,6 +256,10 @@
       </select>
     </div>
     <div>
+      <label for="inp-gfonts">Link Google Fonts</label>
+      <input type="text" id="inp-gfonts" placeholder="https://fonts.googleapis.com/css2?family=…" autocomplete="off" spellcheck="false">
+    </div>
+    <div>
       <label for="sel-bg">Sfondo</label>
       <select id="sel-bg">
         <option value="#f8f5f0" style="background:#f8f5f0">Carta calda (#f8f5f0)</option>
@@ -257,14 +277,18 @@
       <span class="swatch"><i style="background:#E6DED4"></i>Crema sorgente</span>
     </p>
     <p id="hex-errore" role="status"></p>
+    <p id="gfonts-errore" role="status"></p>
   </div>
   <iframe id="anteprima" title="Anteprima della versione selezionata"></iframe>
+  <p id="apri-riga">
+    <a id="apri-versione" href="#" target="_blank" rel="noopener">Apri la versione selezionata in una nuova scheda ↗</a>
+  </p>
   </div>
 </section>
 
 <script>
   // Cartelle da non mostrare (le cartelle che iniziano con "." sono già escluse)
-  var ESCLUDI = ["zona_old_test1", "zona_old_test2","assets", "img", "images", "css", "js"];
+  var ESCLUDI = ["zona_old_test1", "zona_old_test2", "assets", "img", "images", "css", "js"];
 
   // Cartelle archiviate (copie di iterazioni precedenti). Non mostrate di
   // default, ma visibili attivando il toggle "Mostra versioni archiviate".
@@ -296,67 +320,6 @@
       REPO = host;            // repo utente: utente.github.io
     }
   }
-
-  function mostraErrore(testo) {
-    document.getElementById("stato").textContent = testo;
-  }
-
-  function creaLink(contenitore, c) {
-    var a = document.createElement("a");
-    a.href = c.name + "/";
-    a.textContent = c.name;
-    if (ARCHIVIATE.indexOf(c.name.toLowerCase()) !== -1) {
-      a.classList.add("archiviata");
-    }
-    contenitore.appendChild(a);
-  }
-
-  rilevaRepo();
-
-  var url = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
-
-  fetch(url)
-    .then(function (r) {
-      if (!r.ok) throw new Error("Errore " + r.status);
-      return r.json();
-    })
-    .then(function (voci) {
-      var cartelle = voci.filter(function (v) {
-        return v.type === "dir" &&
-               v.name.charAt(0) !== "." &&
-               ESCLUDI.indexOf(v.name.toLowerCase()) === -1;
-      });
-
-      if (cartelle.length === 0) {
-        mostraErrore("Nessuna cartella trovata.");
-        return;
-      }
-
-      var versioni = [];
-      var strumenti = [];
-      cartelle.forEach(function (c) {
-        if (STRUMENTI.indexOf(c.name.toLowerCase()) !== -1) {
-          strumenti.push(c);
-        } else {
-          versioni.push(c);
-        }
-      });
-
-      var lista = document.getElementById("lista");
-      versioni.forEach(function (c) { creaLink(lista, c); });
-
-      var listaStrumenti = document.getElementById("lista-strumenti");
-      strumenti.forEach(function (c) { creaLink(listaStrumenti, c); });
-      if (strumenti.length === 0) {
-        listaStrumenti.style.display = "none";
-        document.getElementById("titolo-strumenti").style.display = "none";
-      }
-
-      document.getElementById("stato").textContent = "";
-    })
-    .catch(function (e) {
-      mostraErrore("Impossibile leggere le cartelle (" + e.message + ").");
-    });
 </script>
 
 <script>
@@ -380,9 +343,8 @@
 
 <script>
   (function () {
-    var VERSIONI = ["agente", "chatgpt", "claude", "mistral", "soglia", "zai"];
-    var FONT = ["Newsreader", "EB Garamond", "Libre Baskerville"];
-    var PRESET = ["#f8f5f0", "#f3f0e9", "#E6DED4"];
+    "use strict";
+
     var HEX_RE = /^#[0-9a-fA-F]{6}$/;
     var CHIAVE = "selettore-ultracrepidario";
 
@@ -390,41 +352,159 @@
     var selFont = document.getElementById("sel-font");
     var selBg = document.getElementById("sel-bg");
     var inpHex = document.getElementById("inp-hex");
-    var errore = document.getElementById("hex-errore");
+    var inpGf = document.getElementById("inp-gfonts");
+    var errHex = document.getElementById("hex-errore");
+    var errGf = document.getElementById("gfonts-errore");
     var frame = document.getElementById("anteprima");
+    var apri = document.getElementById("apri-versione");
+    var lista = document.getElementById("lista");
+    var listaStrumenti = document.getElementById("lista-strumenti");
+    var statoEl = document.getElementById("stato");
 
-    VERSIONI.forEach(function (v) {
-      var o = document.createElement("option");
-      o.value = v;
-      o.textContent = v.charAt(0).toUpperCase() + v.slice(1);
-      selVersione.appendChild(o);
-    });
+    // I preset si leggono dall'HTML: niente doppioni da tenere allineati.
+    var FONT_PRESET = [];
+    var PRESET_BG = [];
+    var k;
+    for (k = 0; k < selFont.options.length; k++) FONT_PRESET.push(selFont.options[k].value);
+    for (k = 0; k < selBg.options.length; k++) PRESET_BG.push(selBg.options[k].value);
 
-    var stato = { versione: "agente", font: "Newsreader", bg: "#E6DED4" };
+    var stato = { versione: "", font: FONT_PRESET[0], bg: "#E6DED4", gfonts: "" };
+    var urlFont = {}; // famiglia -> URL del CSS di Google Fonts
 
     try {
       var salvato = JSON.parse(localStorage.getItem(CHIAVE) || "{}");
-      if (VERSIONI.indexOf(salvato.versione) !== -1) stato.versione = salvato.versione;
-      if (FONT.indexOf(salvato.font) !== -1) stato.font = salvato.font;
+      if (typeof salvato.versione === "string") stato.versione = salvato.versione;
+      if (typeof salvato.font === "string" && salvato.font) stato.font = salvato.font;
+      if (typeof salvato.gfonts === "string") stato.gfonts = salvato.gfonts;
       if (typeof salvato.bg === "string" && HEX_RE.test(salvato.bg)) stato.bg = salvato.bg;
     } catch (e) {}
 
-    selVersione.value = stato.versione;
-    selFont.value = stato.font;
-    if (PRESET.indexOf(stato.bg) !== -1) {
-      selBg.value = stato.bg;
-    } else {
-      selBg.value = "";
+    // Ripristina un eventuale font custom salvato in precedenza.
+    if (stato.gfonts) urlFont[stato.font] = stato.gfonts;
+    if (FONT_PRESET.indexOf(stato.font) === -1) {
+      if (stato.gfonts) {
+        aggiungiOpzioneFont(stato.font);
+      } else {
+        stato.font = FONT_PRESET[0];
+      }
     }
+
+    selFont.value = stato.font;
+    selBg.value = presetBg(stato.bg);
     inpHex.value = stato.bg;
 
-    function applica() {
-      frame.src = stato.versione + "/?font=" + encodeURIComponent(stato.font) +
-                  "&bg=" + encodeURIComponent(stato.bg);
-      try {
-        localStorage.setItem(CHIAVE, JSON.stringify(stato));
-      } catch (e) {}
+    // ---------------------------------------------------------------
+    // Helper
+    // ---------------------------------------------------------------
+
+    function presetBg(v) {
+      for (var j = 0; j < PRESET_BG.length; j++) {
+        if (PRESET_BG[j].toLowerCase() === v.toLowerCase()) return PRESET_BG[j];
+      }
+      return "";
     }
+
+    function esisteOpzione(sel, valore) {
+      for (var j = 0; j < sel.options.length; j++) {
+        if (sel.options[j].value === valore) return true;
+      }
+      return false;
+    }
+
+    function aggiungiOpzioneFont(famiglia) {
+      if (esisteOpzione(selFont, famiglia)) return;
+      var o = document.createElement("option");
+      o.value = famiglia;
+      o.textContent = famiglia;
+      selFont.appendChild(o);
+    }
+
+    // Parametri passati alle versioni: ?font=…&bg=%23…&gfonts=…
+    function queryString() {
+      var q = "font=" + encodeURIComponent(stato.font) +
+              "&bg=" + encodeURIComponent(stato.bg);
+      if (stato.gfonts) q += "&gfonts=" + encodeURIComponent(stato.gfonts);
+      return "?" + q;
+    }
+
+    // Aggiorna i link delle card: ogni versione si apre già con font e sfondo
+    // scelti (funziona anche fuori dall'anteprima).
+    function aggiornaLink() {
+      var qs = queryString();
+      var links = lista.querySelectorAll("a[data-base]");
+      for (var j = 0; j < links.length; j++) {
+        links[j].setAttribute("href", links[j].getAttribute("data-base") + "/" + qs);
+      }
+    }
+
+    function salva() {
+      try { localStorage.setItem(CHIAVE, JSON.stringify(stato)); } catch (e) {}
+    }
+
+    function applica() {
+      var qs = queryString();
+      aggiornaLink();
+      if (stato.versione) {
+        var href = stato.versione + "/" + qs;
+        if (frame.getAttribute("src") !== href) frame.setAttribute("src", href);
+        apri.setAttribute("href", href);
+      }
+      salva();
+    }
+
+    function creaLink(contenitore, c, conQuery) {
+      var a = document.createElement("a");
+      a.setAttribute("data-base", c.name);
+      a.textContent = c.name;
+      a.setAttribute("href", c.name + "/" + (conQuery ? queryString() : ""));
+      if (ARCHIVIATE.indexOf(c.name.toLowerCase()) !== -1) {
+        a.classList.add("archiviata");
+      }
+      contenitore.appendChild(a);
+    }
+
+    // ---------------------------------------------------------------
+    // Google Fonts: incolla un link, si aggiunge al menù e viene passato
+    // alle versioni con ?gfonts=…
+    // ---------------------------------------------------------------
+
+    function leggiGoogleFonts(testo) {
+      var t = testo.trim();
+      if (t === "") { errGf.textContent = ""; return; }
+
+      var m = t.match(/(?:https?:)?\/\/fonts\.googleapis\.com\/css[^\s"'<>]*/i);
+      if (!m) {
+        errGf.textContent = "Link non riconosciuto: incolla un URL di Google Fonts (fonts.googleapis.com/css2?family=…).";
+        return;
+      }
+
+      var href = m[0].replace(/&amp;/g, "&");
+      if (href.indexOf("//") === 0) href = "https:" + href;
+
+      var famiglia = "";
+      try {
+        var u = new URL(href, location.href);
+        var fam = u.searchParams.getAll("family");
+        if (fam.length) famiglia = fam[0].split(":")[0].trim();
+      } catch (e) {}
+
+      if (!famiglia) {
+        errGf.textContent = "Nel link non trovo il nome del font (parametro family).";
+        return;
+      }
+
+      errGf.textContent = "";
+      urlFont[famiglia] = href;
+      aggiungiOpzioneFont(famiglia);
+      stato.font = famiglia;
+      stato.gfonts = href;
+      selFont.value = famiglia;
+      applica();
+    }
+
+    // ---------------------------------------------------------------
+    // Eventi
+    // ---------------------------------------------------------------
 
     selVersione.addEventListener("change", function () {
       stato.versione = selVersione.value;
@@ -433,57 +513,99 @@
 
     selFont.addEventListener("change", function () {
       stato.font = selFont.value;
+      stato.gfonts = urlFont[stato.font] || "";
+      errGf.textContent = "";
       applica();
     });
 
     selBg.addEventListener("change", function () {
       stato.bg = selBg.value;
       inpHex.value = selBg.value;
-      errore.textContent = "";
+      errHex.textContent = "";
       applica();
     });
 
     inpHex.addEventListener("input", function () {
       var v = inpHex.value.trim();
       if (v === "") {
-        errore.textContent = "Inserisci un colore nel formato #RRGGBB.";
+        errHex.textContent = "Inserisci un colore nel formato #RRGGBB.";
         return;
       }
       if (!HEX_RE.test(v)) {
-        errore.textContent = "Colore non valido: usa il formato #RRGGBB (es. #E6DED4).";
+        errHex.textContent = "Colore non valido: usa il formato #RRGGBB (es. #E6DED4).";
         return;
       }
-      errore.textContent = "";
+      errHex.textContent = "";
       stato.bg = v;
-      selBg.value = PRESET.indexOf(v) !== -1 ? v : "";
+      selBg.value = presetBg(v);
       applica();
     });
 
-    applica();
-
-    var corpo = document.getElementById("selettore-corpo");
-    var bottone = document.getElementById("bottone-selettore");
-    var indicatore = document.getElementById("indicatore-selettore");
-
-    function impostaAperto(aperto) {
-      corpo.hidden = !aperto;
-      bottone.setAttribute("aria-expanded", aperto ? "true" : "false");
-      indicatore.textContent = aperto ? "\u2212" : "+";
-      try {
-        localStorage.setItem(CHIAVE + "-aperto", aperto ? "1" : "0");
-      } catch (e) {}
-    }
-
-    bottone.addEventListener("click", function () {
-      impostaAperto(corpo.hidden);
+    var timerGf = null;
+    inpGf.addEventListener("input", function () {
+      clearTimeout(timerGf);
+      timerGf = setTimeout(function () { leggiGoogleFonts(inpGf.value); }, 400);
     });
 
-    var apertoSalvato = null;
-    try {
-      apertoSalvato = localStorage.getItem(CHIAVE + "-aperto");
-    } catch (e) {}
-    impostaAperto(apertoSalvato !== "0");
-  })();
-</script>
-</body>
-</html>
+    // Se la versione non carica da sola il foglio di Google Fonts, lo
+    // inseriamo noi nell'anteprima (stessa origine): così il font si vede
+    // subito anche nelle versioni che leggono solo ?font=.
+    frame.addEventListener("load", function () {
+      if (!stato.gfonts) return;
+      var doc = null;
+      try { doc = frame.contentDocument; } catch (e) { return; }
+      if (!doc || !doc.head) return;
+      if (doc.querySelector('link[data-uc-gfonts="1"]')) return;
+      var link = doc.createElement("link");
+      link.rel = "stylesheet";
+      link.href = stato.gfonts;
+      link.setAttribute("data-uc-gfonts", "1");
+      doc.head.appendChild(link);
+    });
+
+    // ---------------------------------------------------------------
+    // Elenco cartelle dal repository
+    // ---------------------------------------------------------------
+
+    rilevaRepo();
+
+    fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/")
+      .then(function (r) {
+        if (!r.ok) throw new Error("Errore " + r.status);
+        return r.json();
+      })
+      .then(function (voci) {
+        var cartelle = voci.filter(function (v) {
+          return v.type === "dir" &&
+                 v.name.charAt(0) !== "." &&
+                 ESCLUDI.indexOf(v.name.toLowerCase()) === -1;
+        });
+
+        var versioni = [];
+        var strumenti = [];
+        cartelle.forEach(function (c) {
+          if (STRUMENTI.indexOf(c.name.toLowerCase()) !== -1) {
+            strumenti.push(c);
+          } else {
+            versioni.push(c);
+          }
+        });
+
+        if (versioni.length === 0) {
+          statoEl.textContent = "Nessuna versione trovata.";
+          return;
+        }
+
+        versioni.forEach(function (c) { creaLink(lista, c, true); });
+        strumenti.forEach(function (c) { creaLink(listaStrumenti, c, false); });
+        if (strumenti.length === 0) {
+          listaStrumenti.style.display = "none";
+          document.getElementById("titolo-strumenti").style.display = "none";
+        }
+
+        // Il menù delle versioni si costruisce da ciò che c'è davvero nel repo:
+        // nessun elenco fisso da aggiornare a mano.
+        versioni.forEach(function (c) {
+          var o = document.createElement("option");
+          o.value = c.name;
+          o.textContent = c
