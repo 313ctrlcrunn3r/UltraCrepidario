@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
 <script>
   // Parametri del launcher in homepage: ?font=<famiglia>&bg=%23<hex>&gfonts=<url css>
@@ -31,6 +33,30 @@
       link.rel = "stylesheet";
       link.href = g;
       document.head.appendChild(link);
+    }
+
+    // Propaga la scelta a ogni link interno, così la selezione regge
+    // la navigazione tra le pagine della versione.
+    var qs = q.toString();
+    if (!qs) return;
+    function propaga() {
+      var links = document.getElementsByTagName("a");
+      for (var i = 0; i < links.length; i++) {
+        var h = links[i].getAttribute("href") || "";
+        if (!h || h.charAt(0) === "#" ||
+            /^(?:https?:)?\/\//i.test(h) || /^(?:mailto|tel):/i.test(h)) continue;
+        if (!/\.html(?:$|[?#])/i.test(h)) continue;
+        var hash = h.indexOf("#");
+        var percorso = hash === -1 ? h : h.slice(0, hash);
+        var punto = percorso.indexOf("?");
+        if (punto !== -1) percorso = percorso.slice(0, punto);
+        links[i].setAttribute("href", percorso + "?" + qs + (hash === -1 ? "" : h.slice(hash)));
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", propaga);
+    } else {
+      propaga();
     }
   })();
 </script>
