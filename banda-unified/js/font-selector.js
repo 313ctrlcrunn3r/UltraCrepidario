@@ -1,0 +1,334 @@
+/**
+ * Font Selector UI for La Zona Rivista
+ * Handles font family, background color, and Google Fonts URL selection
+ * Persists choices to localStorage and applies URL params on load
+ * Reads URL params first (priority), then localStorage
+ */
+(function() {
+  'use strict';
+
+  // Default values
+  var DEFAULTS = {
+    font: '',
+    bg: '',
+    gfonts: ''
+  };
+
+  // Available font presets
+  var FONT_PRESETS = [
+    { value: '', label: 'Default (Newsreader)', name: 'Newsreader' },
+    { value: 'Georgia', label: 'Georgia', name: 'Georgia' },
+    { value: 'Times New Roman', label: 'Times New Roman', name: 'Times New Roman' },
+    { value: 'Palatino', label: 'Palatino', name: 'Palatino' },
+    { value: 'Merriweather', label: 'Merriweather', name: 'Merriweather' },
+    { value: 'Source Serif Pro', label: 'Source Serif Pro', name: 'Source Serif Pro' },
+    { value: 'Crimson Text', label: 'Crimson Text', name: 'Crimson Text' },
+    { value: 'Libre Baskerville', label: 'Libre Baskerville', name: 'Libre Baskerville' },
+    { value: 'PT Serif', label: 'PT Serif', name: 'PT Serif' },
+    { value: 'Spectral', label: 'Spectral', name: 'Spectral' }
+  ];
+
+  // Background color presets
+  var BG_PRESETS = [
+    { value: '', label: 'Default (Paper)', color: '#E6DED4' },
+    { value: '#14050c', label: 'Dark (Ink)', color: '#14050c' },
+    { value: '#F5F0EB', label: 'Light Cream', color: '#F5F0EB' },
+    { value: '#E8E0D8', label: 'Warm Gray', color: '#E8E0D8' },
+    { value: '#FFFEF7', label: 'Off White', color: '#FFFEF7' },
+    { value: '#DCD1C3', label: 'Paper Deep', color: '#DCD1C3' }
+  ];
+
+  // Google Fonts preset URLs
+  var GFONTS_PRESETS = [
+    { value: '', label: 'None (use system/Newsreader)' },
+    { value: 'https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&display=swap', label: 'Merriweather' },
+    { value: 'https://fonts.googleapis.com/css2?family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400;1,600&display=swap', label: 'Source Serif Pro' },
+    { value: 'https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap', label: 'Crimson Text' },
+    { value: 'https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap', label: 'Libre Baskerville' },
+    { value: 'https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap', label: 'PT Serif' },
+    { value: 'https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400;1,600&display=swap', label: 'Spectral' },
+    { value: 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap', label: 'Playfair Display' },
+    { value: 'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap', label: 'Lora' }
+  ];
+
+  // Get settings from URL params (priority) or localStorage
+  function getSettings() {
+    // First check URL params
+    var urlParams = new URLSearchParams(location.search);
+    var urlFont = urlParams.get('font');
+    var urlBg = urlParams.get('bg');
+    var urlGfonts = urlParams.get('gfonts');
+
+    var hasUrlParams = urlFont || urlBg || urlGfonts;
+
+    if (hasUrlParams) {
+      var settings = DEFAULTS;
+      if (urlFont && /^[A-Za-z0-9 _-]{1,64}$/.test(urlFont)) {
+        settings.font = urlFont;
+      }
+      if (urlBg && /^#[0-9a-fA-F]{6}$/.test(urlBg)) {
+        settings.bg = urlBg;
+      }
+      if (urlGfonts && /^https:\/\/fonts\.googleapis\.com\/css/.test(urlGfonts)) {
+        settings.gfonts = urlGfonts;
+      }
+      // Save URL params to localStorage for persistence across navigation
+      saveSettings(settings);
+      return settings;
+    }
+
+    // Fall back to localStorage
+    try {
+      var stored = localStorage.getItem('lazona-font-settings');
+      return stored ? JSON.parse(stored) : DEFAULTS;
+    } catch (e) {
+      return DEFAULTS;
+    }
+  }
+
+  // Save settings to localStorage
+  function saveSettings(settings) {
+    try {
+      localStorage.setItem('lazona-font-settings', JSON.stringify(settings));
+    } catch (e) {
+      console.warn('Could not save font settings to localStorage');
+    }
+  }
+
+  // Apply font settings to document
+  function applySettings(settings) {
+    var root = document.documentElement;
+
+    if (settings.font) {
+      var fam = "'" + settings.font + "', Georgia, serif";
+      root.style.setProperty('--font-body', fam);
+      root.style.setProperty('--font-display', fam);
+      root.style.setProperty('--serif', fam);
+    } else {
+      // Reset to defaults
+      root.style.removeProperty('--font-body');
+      root.style.removeProperty('--font-display');
+      root.style.removeProperty('--serif');
+    }
+
+    if (settings.bg && /^#[0-9a-fA-F]{6}$/.test(settings.bg)) {
+      root.style.setProperty('--color-bg', settings.bg);
+    } else {
+      root.style.removeProperty('--color-bg');
+    }
+
+    if (settings.gfonts && /^https:\/\/fonts\.googleapis\.com\/css/.test(settings.gfonts)) {
+      // Remove existing Google Fonts link if any
+      var existing = document.querySelector('link[data-gfonts="true"]');
+      if (existing) existing.remove();
+
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = settings.gfonts;
+      link.setAttribute('data-gfonts', 'true');
+      document.head.appendChild(link);
+    } else {
+      var existing = document.querySelector('link[data-gfonts="true"]');
+      if (existing) existing.remove();
+    }
+  }
+
+  // Build URL with current settings
+  function buildUrl(settings) {
+    var params = new URLSearchParams();
+    if (settings.font) params.set('font', settings.font);
+    if (settings.bg) params.set('bg', settings.bg);
+    if (settings.gfonts) params.set('gfonts', settings.gfonts);
+    return params.toString();
+  }
+
+  // Update all internal links with current settings
+  function propagateSettings(settings) {
+    var qs = buildUrl(settings);
+    if (!qs) return;
+
+    var links = document.getElementsByTagName('a');
+    for (var i = 0; i < links.length; i++) {
+      var h = links[i].getAttribute('href') || '';
+      if (!h || h.charAt(0) === '#' ||
+          /^(?:https?:)?\/\//i.test(h) || /^(?:mailto|tel):/i.test(h)) continue;
+      if (!/\.html(?:$|[?#])/i.test(h)) continue;
+      var hash = h.indexOf('#');
+      var percorso = hash === -1 ? h : h.slice(0, hash);
+      var punto = percorso.indexOf('?');
+      if (punto !== -1) percorso = percorso.slice(0, punto);
+      links[i].setAttribute('href', percorso + '?' + qs + (hash === -1 ? '' : h.slice(hash)));
+    }
+  }
+
+  // Create font selector panel HTML
+  function createPanel() {
+    var settings = getSettings();
+    var panel = document.createElement('div');
+    panel.className = 'font-selector-panel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'Impostazioni carattere e sfondo');
+    panel.innerHTML =
+      '<button class="font-selector-toggle" aria-expanded="false" aria-controls="font-selector-content" title="Impostazioni carattere e sfondo">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' +
+          '<circle cx="12" cy="12" r="3"/>' +
+          '<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>' +
+        '</svg>' +
+      '</button>' +
+      '<div id="font-selector-content" class="font-selector-content" hidden>' +
+        '<div class="font-selector-header">' +
+          '<h3>Impostazioni lettura</h3>' +
+          '<button class="font-selector-close" aria-label="Chiudi pannello">&times;</button>' +
+        '</div>' +
+        '<div class="font-selector-body">' +
+          '<fieldset class="font-selector-field">' +
+            '<legend>Font carattere</legend>' +
+            '<select id="font-select" aria-label="Scegli font">' +
+              FONT_PRESETS.map(function(f) {
+                return '<option value="' + f.value + '"' + (settings.font === f.value ? ' selected' : '') + '>' + f.label + '</option>';
+              }).join('') +
+            '</select>' +
+          '</fieldset>' +
+          '<fieldset class="font-selector-field">' +
+            '<legend>Colore sfondo</legend>' +
+            '<div class="bg-presets" role="radiogroup" aria-label="Preset colori sfondo">' +
+              BG_PRESETS.map(function(b) {
+                return '<button type="button" class="bg-preset' + (settings.bg === b.value ? ' active' : '') + '" data-value="' + b.value + '" style="background:' + b.color + '" aria-pressed="' + (settings.bg === b.value ? 'true' : 'false') + '" aria-label="' + b.label + '" title="' + b.label + '"></button>';
+              }).join('') +
+            '</div>' +
+            '<input type="color" id="bg-custom" value="' + (settings.bg || '#E6DED4') + '" aria-label="Colore sfondo personalizzato">' +
+          '</fieldset>' +
+          '<fieldset class="font-selector-field">' +
+            '<legend>Google Fonts</legend>' +
+            '<select id="gfonts-select" aria-label="Scegli Google Fonts">' +
+              GFONTS_PRESETS.map(function(g) {
+                return '<option value="' + g.value + '"' + (settings.gfonts === g.value ? ' selected' : '') + '>' + g.label + '</option>';
+              }).join('') +
+            '</select>' +
+            '<p class="font-selector-hint">Seleziona un font Google per caricarlo automaticamente</p>' +
+          '</fieldset>' +
+          '<div class="font-selector-actions">' +
+            '<button type="button" id="font-reset" class="font-selector-btn secondary">Ripristina default</button>' +
+            '<button type="button" id="font-apply" class="font-selector-btn primary">Applica e salva</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    return panel;
+  }
+
+  // Initialize font selector
+  function init() {
+    var settings = getSettings();
+    applySettings(settings);
+    propagateSettings(settings);
+
+    // Create and append panel
+    var panel = createPanel();
+    document.body.appendChild(panel);
+
+    var toggle = panel.querySelector('.font-selector-toggle');
+    var content = panel.querySelector('.font-selector-content');
+    var closeBtn = panel.querySelector('.font-selector-close');
+    var fontSelect = panel.querySelector('#font-select');
+    var bgPresets = panel.querySelectorAll('.bg-preset');
+    var bgCustom = panel.querySelector('#bg-custom');
+    var gfontsSelect = panel.querySelector('#gfonts-select');
+    var resetBtn = panel.querySelector('#font-reset');
+    var applyBtn = panel.querySelector('#font-apply');
+
+    // Toggle panel
+    toggle.addEventListener('click', function() {
+      var expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', !expanded);
+      content.hidden = expanded;
+    });
+
+    // Close panel
+    closeBtn.addEventListener('click', function() {
+      toggle.setAttribute('aria-expanded', 'false');
+      content.hidden = true;
+    });
+
+    // Close on outside click
+    document.addEventListener('click', function(e) {
+      if (!panel.contains(e.target)) {
+        toggle.setAttribute('aria-expanded', 'false');
+        content.hidden = true;
+      }
+    });
+
+    // Font selection
+    fontSelect.addEventListener('change', function() {
+      settings.font = this.value;
+    });
+
+    // Background presets
+    bgPresets.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var value = this.getAttribute('data-value');
+        settings.bg = value;
+        bgCustom.value = value || '#E6DED4';
+        bgPresets.forEach(function(b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        this.classList.add('active');
+        this.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    // Custom background color
+    bgCustom.addEventListener('input', function() {
+      settings.bg = this.value;
+      bgPresets.forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+    });
+
+    // Google Fonts selection
+    gfontsSelect.addEventListener('change', function() {
+      settings.gfonts = this.value;
+    });
+
+    // Reset to defaults
+    resetBtn.addEventListener('click', function() {
+      settings = DEFAULTS;
+      fontSelect.value = '';
+      gfontsSelect.value = '';
+      bgCustom.value = '#E6DED4';
+      bgPresets.forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-value') === '');
+        b.setAttribute('aria-pressed', b.getAttribute('data-value') === 'true');
+      });
+      applySettings(settings);
+      propagateSettings(settings);
+      saveSettings(settings);
+    });
+
+    // Apply and save
+    applyBtn.addEventListener('click', function() {
+      applySettings(settings);
+      propagateSettings(settings);
+      saveSettings(settings);
+      toggle.setAttribute('aria-expanded', 'false');
+      content.hidden = true;
+    });
+
+    // Keyboard navigation
+    panel.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        toggle.setAttribute('aria-expanded', 'false');
+        content.hidden = true;
+        toggle.focus();
+      }
+    });
+  }
+
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
