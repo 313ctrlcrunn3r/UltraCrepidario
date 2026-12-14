@@ -95,6 +95,51 @@
     }
   }
 
+  // ---- Colour helpers for custom backgrounds ----
+  var INK = '#14050c';
+  var PAPER = '#E6DED4';
+
+  function hexToRgb(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function luminance(rgb) {
+    var c = rgb.map(function(v) {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+
+  function contrast(a, b) {
+    var x = luminance(a), y = luminance(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+
+  // Pick ink or paper text, whichever reads better on the chosen background.
+  function readablePair(bgHex) {
+    var bg = hexToRgb(bgHex);
+    var useInk = contrast(hexToRgb(INK), bg) >= contrast(hexToRgb(PAPER), bg);
+    var text = useInk ? INK : PAPER;
+    var mutedHex = useInk ? '#4A3E42' : '#A79D98';
+    var muted = contrast(hexToRgb(mutedHex), bg) >= 4.5 ? mutedHex : text;
+    // Brand red for text and accents: the first shade that passes on this background.
+    var red = contrast(hexToRgb('#BB241D'), bg) >= 4.5 ? '#BB241D'
+      : contrast(hexToRgb('#E5524B'), bg) >= 4.5 ? '#E5524B' : text;
+    var blue = contrast(hexToRgb('#154492'), bg) >= 4.5 ? '#154492'
+      : contrast(hexToRgb('#8FB1EA'), bg) >= 4.5 ? '#8FB1EA' : text;
+    var rgb = hexToRgb(text);
+    return {
+      text: text,
+      muted: muted,
+      red: red,
+      blue: blue,
+      rule: 'rgba(' + rgb.join(', ') + ', 0.22)',
+      scheme: useInk ? 'light' : 'dark'
+    };
+  }
+
   // Apply font settings to document
   function applySettings(settings) {
     var root = document.documentElement;
@@ -111,10 +156,23 @@
       root.style.removeProperty('--serif');
     }
 
+    // Background and text are one pair. A custom background sets its own
+    // readable text colours, so the OS dark/light scheme cannot pair light
+    // text with a light background (or dark text with a dark one).
+    var THEME_VARS = ['--color-bg', '--color-text', '--color-muted', '--color-rule', '--color-red', '--color-blue', 'color-scheme'];
     if (settings.bg && /^#[0-9a-fA-F]{6}$/.test(settings.bg)) {
+      var pair = readablePair(settings.bg);
       root.style.setProperty('--color-bg', settings.bg);
+      root.style.setProperty('--color-text', pair.text);
+      root.style.setProperty('--color-muted', pair.muted);
+      root.style.setProperty('--color-rule', pair.rule);
+      root.style.setProperty('--color-red', pair.red);
+      root.style.setProperty('--color-blue', pair.blue);
+      root.style.setProperty('color-scheme', pair.scheme);
+      root.setAttribute('data-custom-bg', '');
     } else {
-      root.style.removeProperty('--color-bg');
+      THEME_VARS.forEach(function(p) { root.style.removeProperty(p); });
+      root.removeAttribute('data-custom-bg');
     }
 
     if (settings.gfonts && /^https:\/\/fonts\.googleapis\.com\/css/.test(settings.gfonts)) {

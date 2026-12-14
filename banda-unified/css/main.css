@@ -123,7 +123,7 @@ a { color: inherit; }
 .search-icon svg { width: 20px; height: 20px; }
 
 /* ---------- Footer (dark) ---------- */
-.site-footer { background: var(--color-text); color: var(--color-bg); border-top: 1px solid var(--rule-on-dark); }
+.site-footer { background: var(--ink); color: var(--paper); border-top: 1px solid var(--rule-on-dark); }
 .footer-grid {
   display: flex; flex-wrap: wrap; gap: 32px 56px; justify-content: space-between;
   padding-block: 48px 28px;
@@ -138,10 +138,10 @@ a { color: inherit; }
 }
 .footer-col a {
   display: flex; align-items: center; min-height: 44px;
-  color: var(--color-bg); text-decoration: none; font: 400 15px/1.4 var(--serif);
+  color: var(--paper); text-decoration: none; font: 400 15px/1.4 var(--serif);
 }
 .footer-col a:hover { color: var(--red-on-ink); }
-.site-footer :focus-visible { outline-color: var(--color-bg); }
+.site-footer :focus-visible { outline-color: var(--paper); }
 .footer-bottom {
   border-top: 1px solid var(--rule-on-dark);
   padding-block: 18px;
@@ -347,22 +347,17 @@ h3 { font-size: var(--step-3); line-height: 1.2; }
 
 /* ---------- Dark Mode ---------- */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-custom-bg]) {
     /* Use actual values to avoid circular reference issues in same block */
     --color-bg: #14050c;
     --color-text: #E6DED4;
     --color-muted: #A79D98;
     --color-rule: rgba(230, 222, 212, 0.22);
+    --color-red: var(--red-on-ink); /* 5.3:1 on ink; #BB241D is 3.2:1 there */
+    --color-blue: #8FB1EA; /* #154492 is 2.2:1 on ink */
     --color-red-on-dark: #FF6B6B; /* Lighter red for dark mode contrast */
   }
-  .site-footer { background: var(--color-bg); color: var(--color-text); border-top: 1px solid var(--color-rule); }
-  .footer-brand p { color: var(--color-muted); }
-  .footer-col a { color: var(--color-text); }
-  .footer-col a:hover { color: var(--color-red); }
   .footer-col-title { color: var(--color-red-on-dark); }
-  .footer-bottom { border-top: 1px solid var(--color-rule); color: var(--color-muted); }
-  .site-footer :focus-visible { outline-color: var(--color-blue); }
-  .search-page input[type="search"] { background: var(--paper-deep); border-color: var(--color-rule); }
   .search-page button { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
   .search-page button:hover { background: var(--color-red); border-color: var(--color-red); }
   /* Ensure focus outlines work in dark mode */
