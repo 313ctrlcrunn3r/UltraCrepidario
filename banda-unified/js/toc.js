@@ -34,7 +34,7 @@
     });
 
     // Build TOC HTML
-    var tocHtml = '<nav class="toc" aria-label="Indice degli argomenti">';
+    var tocHtml = '<nav class="toc" aria-label="Indice">';
     tocHtml += '<button class="toc-toggle" aria-expanded="false" aria-controls="toc-list">';
     tocHtml += '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
     tocHtml += '<span>Indice</span></button>';

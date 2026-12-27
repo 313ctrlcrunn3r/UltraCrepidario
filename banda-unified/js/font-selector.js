@@ -117,6 +117,34 @@
     return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
   }
 
+  // Avatar/profile-image src the page should show for the active scheme.
+  // Dark surfaces get the white mark; light surfaces get the black one.
+  function pickAvatarSrc(scheme) {
+    return scheme === 'dark'
+      ? '../assets/img/logo/Mark_white.png'
+      : '../assets/img/logo/Mark_black.png';
+  }
+
+  // Readable indicator of whether the active background is dark. Either the
+  // custom background (when set) or the OS dark/light preference.
+  function effectiveDark(settings) {
+    if (settings.bg && /^#[0-9a-fA-F]{6}$/.test(settings.bg)) {
+      // readablePair returns 'dark' scheme when the background is dark
+      // (paper text chosen) and 'light' when it is light (ink text chosen).
+      return readablePair(settings.bg).scheme === 'dark';
+    }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function toggleAvatarSrc(settings) {
+    var dark = effectiveDark(settings);
+    var src = pickAvatarSrc(dark ? 'dark' : 'light');
+    var imgs = document.querySelectorAll('img.avatar, .author-head .avatar');
+    for (var i = 0; i < imgs.length; i++) {
+      if (imgs[i].getAttribute('src') !== src) imgs[i].setAttribute('src', src);
+    }
+  }
+
   // Pick ink or paper text, whichever reads better on the chosen background.
   function readablePair(bgHex) {
     var bg = hexToRgb(bgHex);
@@ -170,9 +198,11 @@
       root.style.setProperty('--color-blue', pair.blue);
       root.style.setProperty('color-scheme', pair.scheme);
       root.setAttribute('data-custom-bg', '');
+      toggleAvatarSrc(settings);
     } else {
       THEME_VARS.forEach(function(p) { root.style.removeProperty(p); });
       root.removeAttribute('data-custom-bg');
+      toggleAvatarSrc(settings);
     }
 
     if (settings.gfonts && /^https:\/\/fonts\.googleapis\.com\/css/.test(settings.gfonts)) {
@@ -384,9 +414,24 @@
   }
 
   // Initialize when DOM is ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
+  function boot() {
     init();
+    // Re-apply custom background whenever the OS dark/light preference flips,
+    // so the panel re-tokens shadows and form controls against the new theme.
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onThemeChange = function() {
+      var settings = getSettings();
+      applySettings(settings);
+    };
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onThemeChange);
+    } else if (typeof mq.addListener === 'function') {
+      mq.addListener(onThemeChange);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 })();
