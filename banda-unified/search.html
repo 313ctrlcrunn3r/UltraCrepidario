@@ -3,23 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14050c">
+<meta name="theme-color" content="#E6DED4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14050c" media="(prefers-color-scheme: dark)">
 <title>Cerca — La Zona Rivista</title>
+<link rel="icon" type="image/png" href="../assets/img/logo/Mark+Type_Orange_Header.png">
+<meta property="og:title" content="Cerca — La Zona Rivista">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cerca — La Zona Rivista">
+<meta property="og:description" content="Cerca nella rivista.">
+<meta name="twitter:description" content="Cerca nella rivista.">
 <meta name="description" content="Cerca nella rivista.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
-<link rel="alternate" type="application/rss+xml" title="La Zona Rivista RSS Feed" href="/feed.xml">
-<link rel="alternate" type="application/feed+json" title="La Zona Rivista JSON Feed" href="/feed.json">
 <script src="js/font-selector.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Salta al contenuto</a>
 <header class="site-header">
   <div class="logo-band">
-    <!-- TODO: Convert to WebP/AVIF with <picture> fallback for better compression -->
-    <img src="../assets/img/logo/Mark+Type_Orange_Header.png" alt="La Zona Rivista" width="700" height="496">
+    <a href="index.html" aria-label="La Zona Rivista — home"><img src="../assets/img/logo/Mark+Type_Orange_Header.png" alt="La Zona Rivista" width="700" height="496"></a>
   </div>
 </header>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -33,7 +38,7 @@
       <li><a href="archivio.html">Archivio</a></li>
     </ul>
     <details class="nav-menu">
-      <summary>Menu</summary>
+      <summary>Menu <svg class="menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="prosa.html">Prosa</a></li>
@@ -48,13 +53,14 @@
 <main id="contenuto" role="main">
 <div class="shell">
     <section class="search-page">
-      <span class="kicker">Cerca</span>
       <h1>Cerca nella rivista</h1>
-      <form action="search.html" method="get">
-        <input type="search" name="q" placeholder="Titolo, autore, parola chiave" aria-label="Cerca">
-        <button type="submit">Cerca</button>
+      <form action="search.html" method="get" id="search-form" novalidate>
+        <input type="search" id="search-input" name="q" placeholder="Titolo, autore, parola chiave" aria-label="Cerca" enterkeyhint="search" autocomplete="off">
+        <button type="submit" id="search-submit" disabled>Cerca</button>
       </form>
-      <p class="search-note">Cerca tra tutti gli articoli, gli autori e gli archivi. La ricerca è una demo statica: non restituisce risultati reali.</p>
+      <p class="search-note" id="search-note">Cerca tra tutti gli articoli, gli autori e gli archivi. La ricerca è una demo statica: non restituisce risultati reali.</p>
+      <p class="search-status" id="search-status" role="status" aria-live="polite" hidden></p>
+      <p class="search-fallback"><a href="archivio.html">Sfoglia l'archivio</a></p>
     </section>
   </div>
 </main>
@@ -63,7 +69,6 @@
   <div class="shell">
     <div class="footer-grid">
       <div class="footer-brand">
-        <!-- TODO: Convert to WebP/AVIF with <picture> fallback for better compression -->
         <img src="../assets/img/logo/Type_White_Epigrafe.png" alt="La Zona Rivista" width="420" height="152">
         <p>Rivista indipendente di politica, prosa e poesia. Pubblicazione trimestrale, priva di finanziamenti pubblici e commerciali.</p>
       </div>
@@ -83,7 +88,7 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 La Zona Rivista. Tutti i diritti riservati.</span>
-      <span>redazione@lazonarivista.example</span>
+      <a href="mailto:redazione@lazonarivista.example">redazione@lazonarivista.example</a>
     </div>
   </div>
 </footer>
@@ -103,6 +108,49 @@
       window.addEventListener('scroll', updateProgress, { passive: true });
     }
     updateProgress();
+  })();
+</script>
+<script>
+  (function() {
+    var form = document.getElementById('search-form');
+    var input = document.getElementById('search-input');
+    var submit = document.getElementById('search-submit');
+    var status = document.getElementById('search-status');
+    if (!form || !input || !submit) return;
+
+    function syncSubmit() {
+      submit.disabled = input.value.trim().length === 0;
+      if (submit.disabled) {
+        status.hidden = true;
+      }
+    }
+
+    input.addEventListener('input', syncSubmit);
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && submit.disabled) {
+        e.preventDefault();
+        status.textContent = 'Scrivi qualcosa da cercare prima di premere «Cerca».';
+        status.hidden = false;
+      }
+    });
+
+    form.addEventListener('submit', function(e) {
+      var q = input.value.trim();
+      if (!q) {
+        e.preventDefault();
+        submit.disabled = true;
+        status.textContent = 'Scrivi qualcosa da cercare prima di premere «Cerca».';
+        status.hidden = false;
+        return;
+      }
+      e.preventDefault();
+      // Demo: show a controlled result state instead of submitting.
+      status.textContent = 'Demo statica: la ricerca di «' + q + '» non restituisce risultati reali. Prova a sfogliare l\u2019archivio.';
+      status.hidden = false;
+      input.setAttribute('aria-invalid', 'false');
+    });
+
+    syncSubmit();
   })();
 </script>
 </body>
